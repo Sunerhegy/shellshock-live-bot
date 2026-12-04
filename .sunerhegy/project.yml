@@ -11,3 +11,4 @@ tech: [python, opencv, windows]
 status: active
 order: 2
 showcase: .sunerhegy/showcase.png
+showcase_alt: "Illustration: simulated shots and the chosen bounce shot off the wall"
