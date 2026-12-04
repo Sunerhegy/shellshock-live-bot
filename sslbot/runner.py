@@ -2281,7 +2281,7 @@ class Runner:
             self.log("debug", "zielen", f"{ex}")
 
     def _wrack_ziele_weg(self, lage) -> None:
-        """(25.11. Flotte 124602): Namensschild des toten Archimedes überlappte das des lebenden BitMaster -> ein
+        """(25.11. Flotte 124602): Namensschild des toten <Spieler> überlappte das des lebenden <Spieler> -> ein
         „Gegner“ stand genau auf dem Wrack (x 785–811), Schuss schlug wie geplant dort ein, 0 XP. Gegner auf einem
         bestätigten Wrack (letzte 15 min) sind keine Ziele."""
         try:
@@ -2554,7 +2554,7 @@ class Runner:
         return img2, l2, p2, p2.winkel, p2.staerke
 
     def _banden_bewegung(self, lage):
-        """(26.11. 10:38–10:43 Duell gegen Eric: Orbitale/BFG-9000 mit Härte 3/4 trafen 0 XP, im Folgebild stehen die
+        """(26.11. 10:38–10:43 Duell gegen <Spieler>: Orbitale/BFG-9000 mit Härte 3/4 trafen 0 XP, im Folgebild stehen die
         Ringe doppelt – der Ring war beim Aufschlag 40–60 px weiter als bei der Planung): Banden zwischen zwei Lesungen
         im selben Zug (<= 8 s) vergleichen und Bewegung messen. Erst Messung/Log; self._banden_v = (Zeit, max px/s)."""
         jetzt = time.time()
