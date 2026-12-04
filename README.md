@@ -31,6 +31,30 @@ An XP-farming bot for ShellShock Live on Steam. It joins or hosts XP-farm lobbie
 
 The bot captures the game window with `PrintWindow`, so the game keeps running normally. It reads the image, decides, and sends mouse and keyboard input to the window.
 
+### What it sees
+
+Every turn starts with one frame. The bot finds the tanks by their name tags, fits the bounce walls as circles and lines, measures the ground column by column and reads the wind. Black holes, crates, damage bubbles and wrecks change the plan, so it looks for those too.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".sunerhegy/sees.svg" />
+    <img src=".sunerhegy/sees-light.svg" alt="Stylised battlefield with everything the bot detects: own tank, enemies, bounce walls, ground line, wind, crate, black hole, x2 bubble, wreck and the planned bounce shot" width="100%" />
+  </picture>
+</p>
+
+### One turn, step by step
+
+In the XP-farm lobby every shot has to touch a wall first, otherwise it earns nothing. That rule shapes every step below.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".sunerhegy/turn.svg" />
+    <img src=".sunerhegy/turn-light.svg" alt="One turn in six steps with what the bot checks in each: wait for a still field, read the field, choose a spot, pick a weapon, aim, fire and learn" width="100%" />
+  </picture>
+</p>
+
+### Under the hood
+
 | Part | Technique |
 |:--|:--|
 | Capture | Win32 `PrintWindow` on the game window, client coordinates scaled from a 1875×1360 reference |

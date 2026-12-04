@@ -31,6 +31,30 @@ Ein XP-Farm-Bot für ShellShock Live auf Steam. Er tritt XP-Farm-Lobbys bei oder
 
 Der Bot holt das Bild des Spielfensters per `PrintWindow`, das Spiel läuft dabei normal weiter. Er wertet das Bild aus, entscheidet und schickt Maus- und Tastatureingaben an das Fenster.
 
+### Was er sieht
+
+Jeder Zug beginnt mit einem Bild. Der Bot findet die Panzer über ihre Namensschilder, erkennt die Banden als Kreise und Strecken, misst den Boden Spalte für Spalte und liest den Wind. Schwarze Löcher, Kisten, Schadensblasen und Wracks ändern den Plan, deshalb sucht er auch danach.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".sunerhegy/sees-de.svg" />
+    <img src=".sunerhegy/sees-de-light.svg" alt="Stilisiertes Spielfeld mit allem, was der Bot erkennt: eigener Panzer, Gegner, Banden, Bodenlinie, Wind, Kiste, Schwarzes Loch, x2-Blase, Wrack und der geplante Bandenschuss" width="100%" />
+  </picture>
+</p>
+
+### Ein Zug Schritt für Schritt
+
+In der XP-Farm-Lobby muss jeder Schuss zuerst eine Bande berühren, sonst bringt er nichts. Diese Regel bestimmt jeden Schritt unten.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".sunerhegy/turn-de.svg" />
+    <img src=".sunerhegy/turn-de-light.svg" alt="Ein Zug in sechs Schritten und worauf der Bot jeweils achtet: auf ruhiges Feld warten, Feld lesen, Platz wählen, Waffe wählen, zielen, feuern und lernen" width="100%" />
+  </picture>
+</p>
+
+### Technik
+
 | Teil | Technik |
 |:--|:--|
 | Bild | Win32 `PrintWindow` auf das Spielfenster, Koordinaten umgerechnet von einer Referenz mit 1875×1360 |

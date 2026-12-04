@@ -9,6 +9,8 @@ highlights:
   - Reads the game via screenshots and Windows OCR
 tech: [python, opencv, windows]
 status: active
+platform: desktop           # profile diagram: desktop | android | both
+diagram_sub: "Python · Steam"
 order: 2
 showcase: .sunerhegy/showcase.png
 showcase_alt: "Illustration: simulated shots and the chosen bounce shot off the wall"
