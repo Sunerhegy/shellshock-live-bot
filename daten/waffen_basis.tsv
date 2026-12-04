@@ -1,0 +1,438 @@
+air0	Air Strike	Luftangriff	0x72c6de
+air1	Helicopter Strike	Helikopter-Schlag	0x72c7ca
+air3	Artillery	Artillerie	0x72c9a2
+area0	Sinkhole	Krater	0x72bae2
+area1	Area Strike	Flächenangriff	0x72bbce
+area2	Area Attack	Flächenangriff	0x72bcba
+arrow0	Arrow	Pfeil	0x73144e
+arrow1	Bow & Arrow	Pfeil und Bogen	0x73153a
+arrow2	Flaming Arrow	Brandpfeil	0x731626
+asteroid0	Asteroids	Asteroiden	0x735972
+asteroid1	Comets	Kometen	0x735a5e
+asteroid2	Asteroid Storm	Asteroidenhagel	0x735b4a
+backroll0	Back-Roller	Rückroller	0x72a786
+backroll1	Heavy Back-Roller	Schwerer Rückroller	0x72a872
+backroll2	Back-Groller	Wachsender Rückroller	0x72a95e
+banana0	Banana	Banane	0x72d102
+banana1	Banana Split	Bananensplit	0x72d1ee
+banana2	Banana Bunch	Bananenstaude	0x72d2da
+batterram0	Battering Ram	Rammbock	0x7355c2
+batterram1	Double Ram	Rammbock-Duo	0x7356ae
+batterram2	Ram-Squad	Rammtrupp	0x73579a
+batterram3	Double Ram-Squad	Rammtrupp-Duo	0x735886
+beacon0	Beacon	Leuchtfeuer	0x73bc16
+beacon1	Beaconator	Mega-Leuchtfeuer	0x73bd02
+blackhole0	Black Hole	Schwarzes Loch	0x7383da
+blackhole1	Cosmic Rift	Kosmischer Riss	0x7384c6
+boomerang0	Boomerang	Bumerang	0x7304a2
+boomerang1	BigBoomerang	Großer Bumerang	0x73058e
+bounce0	One-Bounce	Einmal-Hüpfer	0x72942a
+bounce1	Three-Bounce	Dreimal-Hüpfer	0x729516
+bounce2	Five-Bounce	Fünfmal-Hüpfer	0x729602
+bounce3	Seven-Bounce	Siebenmal-Hüpfer	0x7296ee
+bound0	Bounder	Hopser	0x73230e
+bound1	Double Bounder	Zweifach-Hopser	0x7323fa
+bound2	Triple Bounder	Dreifach-Hopser	0x7324e6
+bounsplode0	Bounsplode	Hüpfplosion	0x72d94e
+bounsplode1	Double-Bounsplode	Zweifach-Hüpfplosion	0x72da3a
+bounsplode2	Triple-Bounsplode	Dreifach-Hüpfplosion	0x72db26
+bounstrike0	Bounstrike	Hüpfangriff	0x736f92
+bounstrike1	Bounstream	Hüpfschwall	0x73707e
+bounstrike2	Bounstorm	Hüpfsturm	0x73716a
+break0	Breaker	Zerbrecher	0x72adfa
+break1	Double-Breaker	Doppelzerbrecher	0x72aee6
+break2	Super-Breaker	Superzerbrecher	0x72afd2
+break3	BreakerChain	Zerbrecherkette	0x72b0be
+breakermadness0	BreakerMadness	Zerbrecherwahnsinn	0x7385b2
+breakermadness1	BreakerMania	Zerbrecherwahn	0x73869e
+build0	Builder	Bauarbeiter	0x72e45e
+build1	MegaBuilder	Mega-Bauarbeiter	0x72e54a
+bulge0	Bulger	Aufschütter	0x72b90a
+bulge1	Big Bulger	Großer Aufschütter	0x72b9f6
+cactus0	Cactus	Kaktus	0x72b732
+cactus1	Cactus Strike	Kakteenhagel	0x72b81e
+carpetbomb0	Carpet Bomb	Bombenteppich	0x73443e
+carpetbomb1	Carpet Fire	Riesenbombenteppich	0x73452a
+carpetbomb2	Incendiary Bombs	Feuerbomben	0x734616
+cat0	Cat	Katze	0x73964a
+cat1	Kittens	Kätzchen	0x739736
+cat2	SuperCat	Superkatze	0x739822
+cat3	Cats and Dogs	Katzen und Hunde	0x73990e
+chance0	Clover	Kleeblatt	0x736482
+chance1	Four Leaf Clover	Vierblättriges Kleeblatt	0x73656e
+chicken0	Chicken-Fling	Hähnchenschleuder	0x73b2de
+chicken1	Chicken-Hurl	Hähnchenkatapult	0x73b3ca
+chicken2	Chicken-Launch	Hähnchenabschuss	0x73b4b6
+chopper0	Chopper	Helikopter	0x73c0b2
+chopper1	Apache	Apache	0x73c19e
+chunk0	Chunklet	Bröckchen	0x73503a
+chunk1	Chunker	Brocken	0x735126
+cluster0	Wacky Cluster	Bizarrer Klumpen	0x73a332
+cluster1	Kooky Cluster	Absurder Klumpen	0x73a41e
+cluster2	Crazy Cluster	Verrückter Klumpen	0x73a50a
+count0	Counter 3000	Zähler 3000	0x72ead2
+count1	Counter 4000	Zähler 4000	0x72ebbe
+count2	Counter 5000	Zähler 5000	0x72ecaa
+count3	Counter 6000	Zähler 6000	0x72ed96
+crazyball0	Sillyballs	Alberne Bälle	0x7331ce
+crazyball1	Wackyballs	Verrückte Bälle	0x7332ba
+crazyball2	Crazyballs	Wahnsinnige Bälle	0x7333a6
+dead0	Dead Weight	Tödlicher Fall	0x72ded6
+dead1	Dead Riser	Tödlicher Aufstieg	0x72dfc2
+deceiver0	Puzzler	Verblüffer	0x73878a
+deceiver1	Deceiver	Täuscher	0x738876
+deceiver2	Baffler	Verwirrer	0x738962
+dig0	Digger	Bagger	0x7297da
+dig1	Mega-Digger	Mega-Bagger	0x7298c6
+dig2	Excavation	Ausgrabung	0x7299b2
+disco0	Disco Ball	Diskokugel	0x7302ca
+disco1	Groovy Ball	Dufte Diskokugel	0x7303b6
+drill0	Driller	Bohrer	0x731712
+drill1	Slammer	Stampfer	0x7317fe
+dropper0	Payload	Bombenladung	0x733dca
+dropper1	Magic Shower	Magischer Schauer	0x733eb6
+dualroller0	Dual-Roller	Dualroller	0x7376f2
+dualroller1	Spreader	Verteiler	0x7377de
+fighter0	Fighter Jet	Kampfjet	0x736dba
+fighter1	Heavy Jet	Schwerer Kampfjet	0x736ea6
+fire0	Flame	Flamme	0x72a1fe
+fire1	Blaze	Brand	0x72a2ea
+fire2	Inferno	Inferno	0x72a3d6
+fireworks0	Fireworks	Feuerwerk	0x730cee
+fireworks1	Grand Finale	Großes Finale	0x730dda
+fireworks2	Pyrotechnics	Pyrotechnik	0x730ec6
+fish0	Guppies	Guppys	0x72cc66
+fish1	Minnows	Bitterfische	0x72cd52
+fish2	Goldfish	Goldfische	0x72ce3e
+fleet0	Fleet	Flotte	0x732c46
+fleet1	Heavy Fleet	Große Flotte	0x732d32
+fleet2	Super Fleet	Superflotte	0x732e1e
+fleet3	Squadron	Geschwader	0x732f0a
+flower0	Flower	Blume	0x72ca8e
+flower1	Bouquet	Blumenstrauß	0x72cb7a
+fountain0	Fountain	Brunnen	0x73ac6a
+fountain1	Waterworks	Springbrunnen	0x73ad56
+fountain2	Sprinkler	Rasensprenger	0x73ae42
+frog0	Tadpoles	Kaulquappen	0x73067a
+frog1	Frogs	Frösche	0x730766
+frog2	Bullfrog	Ochsenfrösche	0x730852
+geo0	Square	Quadrat	0x73a06e
+geo1	Hexagon	Sechseck	0x73a15a
+geo2	Octagon	Achteck	0x73a246
+ghost0	Ghost Bomb	Geisterbombe	0x7399fa
+ghost1	Ghostlets	Gespenster	0x739ae6
+godrays0	God Rays	Göttliche Strahlen	0x73cbc2
+godrays1	Deity	Gottheit	0x73ccae
+gravits0	Gravies	Gräberchen	0x72ff1a
+gravits1	Gravits	Gräber	0x730006
+gull0	Baby Seagull	Babymöwe	0x734702
+gull1	Seagull	Möwe	0x7347ee
+gull2	Mama Seagull	Mamamöwe	0x7348da
+hidblade0	Hidden Blade	Versteckte Klinge	0x73cd9a
+hidblade1	Secret Blade	Geheime Klinge	0x73ce86
+hidblade2	Concealed Blade	Verborgene Klinge	0x73cf72
+hive0	Bee Hive	Bienenstock	0x73742e
+hive1	Killer Bees	Killerbienen	0x73751a
+hive2	Wasps	Wespen	0x737606
+horizon0	Horizon	Horizont	0x72c506
+horizon1	Sweeper	Feger	0x72c5f2
+hover0	Hover-Ball	Schwebeball	0x72ee82
+hover1	Heavy Hover-Ball	Schwerer Schwebeball	0x72ef6e
+jack0	Jack-o-Lantern	Kürbislaterne	0x73df1e
+jack1	Jack-o-Vomit	Kotzende Kürbislaterne	0x73e00a
+jackpot0	Jackpot	Jackpot	0x738fd6
+jackpot1	Mega-Jackpot	Mega-Jackpot	0x7390c2
+jackpot2	Ultra-Jackpot	Ultra-Jackpot	0x7391ae
+jackpot3	Lottery	Lotterie	0x73929a
+jam0	Jammer	Gedudel	0x734d76
+jam1	Jiver	Mucke	0x734e62
+jam2	Rocker	Rock ‘n‘ Roll	0x734f4e
+jump0	Jumper	Springer	0x731ac2
+jump1	Triple-Jumper	Dreifach-Springer	0x731bae
+kamikaze0	Kamikaze	Kamikaze	0x73802a
+kamikaze1	Suicide Bomber	Selbstmordattentäter	0x738116
+laserbeam0	Laser Beam	Laser	0x738a4e
+laserbeam1	Great Beam	Großer Laser	0x738b3a
+laserbeam2	Ultra Beam	Ultra-Laser	0x738c26
+laserbeam3	Master Beam	Mega-Laser	0x738d12
+madbirds0	Mad Birds	Wütende Vögel	0x73b5a2
+madbirds1	Furious Birds	Verärgerte Vögel	0x73b68e
+madbirds2	Livid Birds	Zornige Vögel	0x73b77a
+magnet0	Magnets	Magnete	0x731276
+magnet1	Attractoids	Magnetoide	0x731362
+minion0	Minions	Lakaien	0x7353ea
+minion1	Many-Minions	Lakaienhorde	0x7354d6
+mole0	Molehill	Maulwurfshügel	0x72e8fa
+mole1	Moles	Maulwürfe	0x72e9e6
+money0	Fat Stacks	Fette Kohle	0x73c8fe
+money1	Dolla Bills	Dollarnoten	0x73c9ea
+money2	Make-It-Rain	Geldregen	0x73cad6
+moons0	Moons	Monde	0x72f4f6
+moons1	Orbitals	Orbitale	0x72f5e2
+multiball0	Three-Ball	III-Ball	0x72907a
+multiball1	Five-Ball	V-Ball	0x729166
+multiball2	Eleven-Ball	XI-Ball	0x729252
+multiball3	TwentyFive-Ball	XXV-Ball	0x72933e
+nade0	Grenade	Granate	0x729a9e
+nade1	Tri-Nade	Trinate	0x729b8a
+nade2	Multi-Nade	Multinate	0x729c76
+nade3	Grenade Storm	Granatenhagel	0x729d62
+napalm0	Napalm	Napalm	0x733492
+napalm1	Heavy Napalm	Heftiges Napalm	0x73357e
+napalm2	FireStorm	Feuersturm	0x73366a
+needle0	Needler	Nadelwerfer	0x73ba3e
+needle1	Dual Needler	Dual-Nadelwerfer	0x73bb2a
+nuke0	Nuke	Atombombe	0x738202
+nuke1	MegaNuke	Mega-Atombombe	0x7382ee
+palm0	Palm	Palme	0x73a7ce
+palm1	Double Palm	Doppelpalme	0x73a8ba
+palm2	Triple Palm	Dreierpalme	0x73a9a6
+partition0	Partition	Zwischenwand	0x7378ca
+partition1	Division	Raumteiler	0x7379b6
+penetrate0	Penetrator	Eindringling	0x734b9e
+penetrate1	Penetrator v2	Eindringling v2	0x734c8a
+pinata0	Pinata	Pinata	0x731f5e
+pinata1	Fiesta	Fiesta	0x73204a
+ping0	Mini-Pinger	Mini-Pinger	0x72f6ce
+ping1	Pinger	Pinger	0x72f7ba
+ping2	Ping Flood	Pingflut	0x72f8a6
+pinpoint0	Pinpoint	Nadelspitzen	0x73c63a
+pinpoint1	Needles	Nadeln	0x73c726
+pinpoint2	Pins and Needles	Stifte und Nadeln	0x73c812
+pixel0	Pixel	Pixel	0x72e0ae
+pixel1	Mega-Pixel	Megapixel	0x72e19a
+pixel2	Super-Pixel	Superpixel	0x72e286
+pixel3	Ultra-Pixel	Ultrapixel	0x72e372
+popcorn0	Kernels	Körner	0x73bdee
+popcorn1	Popcorn	Popcorn	0x73beda
+popcorn2	Burnt Popcorn	Verbranntes Popcorn	0x73bfc6
+portal0	Portal Gun	Portal Gun	0x73d05e
+portal1	ASHPD	ASHPD	0x73d05e
+quake0	Earthquake	Erdbeben	0x72cf2a
+quake1	Mega-Quake	Mega-Beben	0x72d016
+quicksand0	Quicksand	Treibsand	0x7318ea
+quicksand1	Desert	Wüste	0x7319d6
+rain0	Rain	Regen	0x732ff6
+rain1	Hail	Hagel	0x7330e2
+rainbow0	Rainbow	Regenbogen	0x72f31e
+rainbow1	MegaRainbow	Mega-Regenbogen	0x72f40a
+rampage0	Rampage	Wutanfall	0x735fe6
+rampage1	Riot	Randale	0x7360d2
+rapid0	RapidFire	Schnellfeuer	0x72bda6
+rapid1	Shotgun	Schrotflinte	0x72be92
+rapid2	Burst-Fire	Geschosssalven	0x72bf7e
+rapid3	Gatling Gun	Repetiergeschütz	0x72c06a
+ringer0	Ringer	Ringer	0x72f05a
+ringer1	Heavy Ringer	Schwerer Ringer	0x72f146
+ringer2	Olympic Ringer	Olympischer Ringer	0x72f232
+rock0	Stone	Stein	0x739386
+rock1	Boulder	Felsbrocken	0x739472
+rock2	Fireball	Feuerball	0x73955e
+roll0	Roller	Roller	0x72a4c2
+roll1	Heavy Roller	Schwerer Roller	0x72a5ae
+roll2	Groller	Wachsender Roller	0x72a69a
+salt0	Pepper	Pfeffer	0x73b866
+salt1	Salt and Pepper	Salz und Pfeffer	0x73b952
+satellite0	Satellite	Satellit	0x73a5f6
+satellite1	UFO	UFO	0x73a6e2
+sawblade0	Saw Blade	Sägeblatt	0x733756
+sawblade1	Rip Saw	Schlitzsäge	0x733842
+sawblade2	Diamond Blade	Diamantsäge	0x73392e
+shadow0	Shadow	Schatten	0x733fa2
+shadow1	Darkshadow	Finsterschatten	0x73408e
+shadow2	Deathshadow	Todesschatten	0x73417a
+shank0	Shank	Messer	0x72f992
+shank1	Dagger	Dolch	0x72fa7e
+shank2	Sword	Schwert	0x72fb6a
+shell1	ShockShell Trio	Schockpanzer-Trio	0x73ab7e
+shockwave0	Shockwave	Schockwelle	0x732136
+shockwave1	Sonic Pulse	Schallwelle	0x732222
+shot0	Shot	Schuss	0x728cca
+shot1	Big Shot	Großer Schuss	0x728db6
+shot2	Heavy Shot	Heftiger Schuss	0x728ea2
+shot3	Massive Shot	Massiver Schuss	0x728f8e
+shrap0	Shrapnel	Splittergranate	0x7349c6
+shrap1	Shredders	Schreddergranate	0x734ab2
+skeet0	Skeet	Tontaubenschießen	0x73d6d2
+skeet1	Olympic Skeet	Olympisches Tontaubenschießen	0x73d7be
+skel0	SkullShot	Schädelschuss	0x73c462
+skel1	Skeleton	Skelett	0x73c54e
+snake0	Snake	Schlange	0x72d3c6
+snake1	Python	Python	0x72d4b2
+snake2	Cobra	Kobra	0x72d59e
+snipe0	Sniper	Sniper	0x72b46e
+snipe1	Sub-Sniper	Sub-Sniper	0x72b55a
+snipe2	SmartSnipe	SmartSnipe	0x72b646
+snow0	Snowball	Schneeball	0x73691e
+snow1	Snowstorm	Schneesturm	0x736a0a
+spaz0	Spaz	Zuckung	0x731c9a
+spaz1	Spazzer	Spasmus	0x731d86
+spaz2	Spaztastic	Fantasmus	0x731e72
+spider0	Spider	Spinne	0x735c36
+spider1	Tarantula	Tarantel	0x735d22
+spider2	Daddy Longlegs	Opa Langbein	0x735e0e
+spider3	Black Widow	Schwarze Witwe	0x735efa
+spike0	Spiker	Dornen	0x7300f2
+spike1	Super Spiker	Superdornen	0x7301de
+split0	Splitter	Spalter	0x72aa4a
+split1	Double-Splitter	Doppelspalter	0x72ab36
+split2	Super-Splitter	Super-Spalter	0x72ac22
+split3	SplitterChain	Spalterkette	0x72ad0e
+spotter0	Spotter	Aufklärer	0x736af6
+spotter1	Spotter XL	Aufklärer XL	0x736be2
+spotter2	Spotter XXL	Aufklärer XXL	0x736cce
+sprout0	Sprouter	Keimling	0x739e96
+sprout1	Blossom	Blüte	0x739f82
+star0	StarFire	Sternenfeuer	0x737256
+star1	Shooting Star	Sternschnuppe	0x737342
+static0	Static	Störung	0x72e636
+static1	Static Link	Störungskombi	0x72e722
+static2	Static Chain	Störungskette	0x72e80e
+stickybomb0	Sticky Bomb	Haftbombe	0x732896
+stickybomb1	Sticky Trio	Haftbomben Trio	0x732982
+stickybomb2	Mine Layer	Minenleger	0x732a6e
+stickybomb3	Sticky Rain	Haftbomben-Regen	0x732b5a
+storm0	Bolt	Blitz	0x72fc56
+storm1	Lightning	Blitze	0x72fd42
+stream0	Stream	Strom	0x729e4e
+stream1	Creek	Bach	0x729f3a
+stream2	River	Fluss	0x72a026
+stream3	Tsunami	Tsunami	0x72a112
+strobe0	Flasher	Blitzer	0x739bd2
+strobe1	Strobie	Strobo	0x739cbe
+strobe2	Rave	Rave	0x739daa
+summon0	Summoner	Beschwörer	0x73db6e
+summon1	Mage	Magier	0x73dc5a
+sunburst0	Sunburst	Sonnensalve	0x733a1a
+sunburst1	Solar Flare	Sonneneruption	0x733b06
+superball0	Bouncy Ball	Flummi	0x735212
+superball1	Super Ball	Superflummi	0x7352fe
+sync0	Synclets	Synchros	0x733bf2
+sync1	Super-Synclets	Super-Synchros	0x733cde
+tangent0	Tangent Fire	Tangentenschuss	0x73d8aa
+tangent1	Tangent Attack	Tangentenangriff	0x73d996
+tangent2	Tangent Assault	Tangentensturmangriff	0x73da82
+terra0	Flattener	Plätter	0x73af2e
+terra1	Wall	Wand	0x73b01a
+terra2	Fortress	Festung	0x73b106
+terra3	Funnel	Trichter	0x73b1f2
+through0	Flintlock	Muskete	0x73c28a
+through1	Blunderbuss	Donnerbüchse	0x73c376
+throwstar0	Throwing Star	Wurfstern	0x73d40e
+throwstar1	Multi-Star	Multistern	0x73d4fa
+throwstar2	Ninja	Ninja	0x73d5e6
+train0	Train	Zug	0x737c7a
+train1	Express	Schnellzug	0x737d66
+travel0	Travelers	Reisende	0x73dd46
+travel1	Scavengers	Plünderer	0x73de32
+tunnel0	Tunneler	Tunneler	0x72c156
+tunnel1	Torpedoes	Torpedos	0x72c242
+tunnel2	Tunnel Strike	Tunnelsalve	0x72c32e
+tunnel3	MegaTunneler	Mega-Tunneler	0x72c41a
+turret0	Mini-Turret	Mini-Geschütz	0x737e52
+turret1	TurretMob	Geschützmeute	0x737f3e
+twink0	Twinkler	Glänzer	0x72b1aa
+twink1	Sparkler	Funkler	0x72b296
+twink2	Crackler	Knisterer	0x72b382
+v0	Mini-V	Kleines V	0x73093e
+v1	Flying-V	Fliegendes V	0x730a2a
+volcano0	Volcano	Vulkan	0x73d236
+volcano1	Eruption	Eruption	0x73d322
+waterballoons0	Water Balloon	Wasserbombe	0x730fb2
+waterballoons1	Water Trio	Wasserbomben-Trio	0x73109e
+waterballoons2	Water Fight	Wasserschlacht	0x73118a
+witch0	Wicked Witch	Böse Hexe	0x73e0f6
+witch1	Witches Broom	Hexenbesen	0x73e1e2
+witch2	Ghouls	Ghule	0x73e2ce
+x0	X Attack	X-Angriff	0x734266
+x1	O Attack	O-Angriff	0x734352
+yinyang0	Yin Yang	Yin Yang	0x730b16
+yinyang1	Yin Yang Yong	Yin Yang Yong	0x730c02
+zip0	Zipper	Zipper	0x72d68a
+zip1	Double Zipper	Doppelzipper	0x72d776
+zip2	Zipper Quad	Zipper-Quartett	0x72d862
+bfg0	BFG-1000	BFG-IOOO	0x0
+wander0	Wanderer	Wanderer	0x0
+wander1	Double Wanderer	Double Wanderer	0x0
+bumper1	Bumper Array	Bumper Array	0x0
+radar0	Radar	Radar	0x0
+botherer0	Botherer	Botherer	0x0
+restrictedbar0	Restricted Bar	Restricted Bar	0x0
+zweitausendzwoelf0	2012	2012	0x0
+tormentor0	Tormentor	Tormentor	0x0
+punisher0	Punisher	Punisher	0x0
+acidrain0	Acid Rain	Acid Rain	0x0
+acidrain1	Acid Hail	Acid Hail	0x0
+air4	AC-130	AC-130	0x0
+bfg1	BFG-9000	BFG-9000	0x0
+build2	Construction	Construction	0x0
+bumper0	Bumper Bombs	Bumper Bombs	0x0
+bumper2	Bumper Assault	Bumper Assault	0x0
+restrictedbar1	CensorBar	CensorBar	0x0
+restrictedbar2	RedactedBar	RedactedBar	0x0
+confuser0	Confuser	Confuser	0x0
+confuser1	Super-Confuser	Super-Confuser	0x0
+confuser2	Mega-Confuser	Mega-Confuser	0x0
+cropduster0	CropDuster	CropDuster	0x0
+cropduster1	NoxiousDuster	NoxiousDuster	0x0
+cropduster2	ToxicDuster	ToxicDuster	0x0
+earlybird0	Early Bird	Early Bird	0x0
+earlybird1	Early Worm	Early Worm	0x0
+fury0	Fury	Fury	0x0
+fury1	Rage	Rage	0x0
+glock0	Glock	Glock	0x0
+glock1	M9	M9	0x0
+glock2	Desert Eagle	Desert Eagle	0x0
+healthaura0	Health Aura	Health Aura	0x0
+healthaura1	Health Aura+	Health Aura+	0x0
+healthaura2	Health Aura++	Health Aura++	0x0
+homing0	Homing Missile	Homing Missile	0x0
+homing1	Homing Rockets	Homing Rockets	0x0
+imploder0	Imploder	Imploder	0x0
+imploder1	Ultimate Imploder	Ultimate Imploder	0x0
+kiss0	Kiss	Kiss	0x0
+kiss1	French Kiss	French Kiss	0x0
+kiss2	Smooch	Smooch	0x0
+rifle0	M4	M4	0x0
+rifle1	M16	M16	0x0
+rifle2	AK-47	AK-47	0x0
+pentagram0	Pentagram	Pentagram	0x0
+pentagram1	Pentaslam	Pentaslam	0x0
+salt2	Paprika	Paprika	0x0
+salt3	Cayenne	Cayenne	0x0
+permaroller0	Permaroller	Permaroller	0x0
+permaroller1	Heavy Permaroller	Heavy Permaroller	0x0
+pongslam0	PongSlam	PongSlam	0x0
+pongslam1	PyroSlam	PyroSlam	0x0
+radar1	Sonar	Sonar	0x0
+radar2	Lidar	Lidar	0x0
+recruiter0	Recruiter	Recruiter	0x0
+recruiter1	Enroller	Enroller	0x0
+recruiter2	Enlister	Enlister	0x0
+relocator0	Relocator	Relocator	0x0
+relocator1	Displacement Bomb	Displacement Bomb	0x0
+rocketfire0	Rocket Fire	Rocket Fire	0x0
+rocketfire1	Rocket Cluster	Rocket Cluster	0x0
+rocketfire2	Flurry	Flurry	0x0
+sausage0	Sausage	Sausage	0x0
+sausage1	Bratwurst	Bratwurst	0x0
+sausage2	Kielbasa	Kielbasa	0x0
+potion0	Small Potion	Small Potion	0x0
+potion1	Medium Potion	Medium Potion	0x0
+potion2	Large Potion	Large Potion	0x0
+potion3	Huge Potion	Huge Potion	0x0
+sunflower0	Sunflower	Sunflower	0x0
+sunflower1	Helianthus	Helianthus	0x0
+taser0	Taser	Taser	0x0
+taser1	Heavy Taser	Heavy Taser	0x0
+tweeter0	Tweeter	Tweeter	0x0
+tweeter1	Squawker	Squawker	0x0
+tweeter2	Woofer	Woofer	0x0
+uzi0	UZI	UZI	0x0
+uzi1	MP5	MP5	0x0
+uzi2	P90	P90	0x0
+wander2	Triple Wanderer	Triple Wanderer	0x0
+oddball0	Oddball	Oddball	0x0
+oddball1	Oddbomb	Oddbomb	0x0
+drone0	Drone	Drohne	-
+drone1	Heavy Drone	Heavy Drone	-

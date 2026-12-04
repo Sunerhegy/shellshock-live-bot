@@ -1,0 +1,96 @@
+<p align="center">
+  <img src=".sunerhegy/banner.svg" alt="ShellShock Live Bot" width="100%" />
+</p>
+
+<p align="center"><samp>Windows 10/11 · Python 3.11+ · Steam · MIT · 100% vibe coded</samp></p>
+<p align="center"><samp><a href="README.md">English</a> · <b>Deutsch</b></samp></p>
+
+Ein XP-Farm-Bot für ShellShock Live auf Steam. Er tritt XP-Farm-Lobbys bei oder eröffnet sie, zielt selbst, auch mit Bandenschüssen, sammelt Kisten ein und wählt die Waffen nach erwarteten XP. Er läuft im [Bot Control Center](https://github.com/Sunerhegy/bot-control-center). Fehlt das Dashboard, richtet der Installer es zuerst ein.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".sunerhegy/aim.svg" />
+    <img src=".sunerhegy/aim-light.svg" alt="Illustration: Der Bot simuliert viele Schüsse und wählt einen Bandenschuss, der über die Wand im Ziel landet" width="100%" />
+  </picture>
+</p>
+
+> [!NOTE]
+> Dieses Projekt steht in keiner Verbindung zu kChamp Games und wird von dort nicht unterstützt. Ein Spiel zu automatisieren kann gegen dessen Nutzungsbedingungen verstoßen und zu Kontosperren führen. Benutzung auf eigene Gefahr.
+
+## Was es kann
+
+- **Lobbys.** Tritt der XP-Farm-Lobby bei oder erstellt sie, wirft nicht bereite Spieler nach einer einstellbaren Zeit raus und drückt nach dem Kampf 3-fach-Tempo.
+- **Zielen.** Simuliert alle Paare aus Winkel und Stärke auf einmal (Schwerkraft, Wind, Banden) und nimmt den Schuss mit den meisten erwarteten Treffern. Nach jedem Schuss gleicht er das Modell an der gesehenen Flugbahn neu ab.
+- **Waffenwahl.** Eine Datenbank mit 438 Waffenstufen (Schaden, Flugart, Aufteilung, Radius) ordnet die Waffen auf der Hand nach erwarteten XP.
+- **Fahren.** Fährt zu Rundenbeginn Richtung Kartenrand und zu einem besseren Platz, wenn von seinem Standort kein sicherer Bandenschuss geht.
+- **Kisten.** Sammelt Kisten ein, sobald sie erreichbar sind.
+- **Steuerung im Dashboard.** Start und Stopp, Live-Bild, Ablaufgrafik, Verlauf und alle Einstellungen im Bot Control Center, dazu ein Einrichtungs-Assistent für den ersten Start.
+- **Gibt nie etwas aus.** Keine Käufe, nie Ranked, nie Zahnräder wetten.
+
+## So funktioniert es
+
+Der Bot holt das Bild des Spielfensters per `PrintWindow`, das Spiel läuft dabei normal weiter. Er wertet das Bild aus, entscheidet und schickt Maus- und Tastatureingaben an das Fenster.
+
+| Teil | Technik |
+|:--|:--|
+| Bild | Win32 `PrintWindow` auf das Spielfenster, Koordinaten umgerechnet von einer Referenz mit 1875×1360 |
+| Erkennung | Farbmasken für Panzer, Banden und Gelände; OpenCV-Vorlagenvergleich für Ziffern |
+| Text | eingebaute Windows-OCR (Deutsch) über `winrt` für Menüs, Namen, Wind und Zugzeit |
+| Physik | vektorisierte Flugbahn-Simulation in NumPy: Schwerkraft, Wind, Abprall an Banden, Bodenaufschlag. Die Konstanten stehen in `daten/kalibrierung.json` und werden nach jedem Schuss neu angepasst |
+| Entscheidung | Waffenrangliste aus `daten/waffen_db.json`, Prüfung gegen kleine Zielfehler, Zeitgrenze je Zug |
+| Eingabe | Win32 `mouse_event` und `keybd_event` |
+
+## Installation
+
+1. Das neueste [Release](../../releases/latest) herunterladen (oder *Code → Download ZIP*) und entpacken.
+2. `Install.bat` doppelklicken und den eigenen Spielernamen genau so eingeben, wie das Spiel ihn zeigt.
+3. Das Bot Control Center öffnen und auf die Kachel ShellShock Live klicken. Der Einrichtungs-Assistent prüft Steam, öffnet die Installation des Spiels, lässt dich das Spiel einmal auf Deutsch stellen und bestätigt deinen Spielernamen.
+
+**Voraussetzungen:** Windows 10/11, [Python](https://www.python.org) 3.11+ und [Node.js](https://nodejs.org) 20+ (der Installer bietet beides über `winget` an), ShellShock Live über Steam mit Spielsprache Deutsch.
+
+Der Installer prüft das Dashboard (1.0.0 oder neuer) und installiert es bei Bedarf: aus einem Ordner `Dashboard` neben diesem, wenn beide Repos nebeneinander entpackt sind, sonst als Download von GitHub. Danach kopiert er den Bot nach `<Dashboard>\bots\shellshock-live`, legt eine eigene Python-Umgebung an und meldet den Bot an, die Kachel erscheint sofort. Ein erneuter Aufruf aktualisiert den Bot und behält, was er gelernt hat (Kalibrierung, Waffenwerte). `Uninstall.bat` entfernt den Bot, mit `-VaultLoeschen` auch seine Daten im Vault.
+
+## Benutzung
+
+1. Im Dashboard startet **Just Play** mit den Standardwerten. Unter **Custom** stellst du Lobby, Zugdauer, Rauswurf, 3-fach-Tempo, Zielen und mehr ein.
+2. Während der Bot spielt, Maus und Tastatur nicht anfassen, denn er steuert das Spielfenster. Zum Beenden im Dashboard **Stopp** drücken.
+3. Nach jedem Rundenstart schreibt der Bot einmal „gl hf Sunerhegy“ in den Spielchat. Das ist das Wasserzeichen des Projekts.
+
+## Einstellungen
+
+Alle Einstellungen findest du im Dashboard unter **Custom**.
+
+| Einstellung | Standard | Bedeutung |
+|:--|:--|:--|
+| `lobby.name` | `4,08x XP farm` | Name der Lobby, die gesucht oder erstellt wird |
+| `lobby.zugdauer` | `30` | Zugdauer in Sekunden |
+| `lobby.kick_nach_s` | `20` | nicht bereite Spieler nach so vielen Sekunden rauswerfen (volle Lobby) |
+| `spiel.name` | fragt der Installer ab | dein Spielername, daran erkennt der Bot den eigenen Panzer |
+| `spiel.rechenzeit_s` | `10` | längste Rechenzeit je Schuss in Sekunden |
+| `spiel.tempo3` | `true` | nach dem Kampf 3-fach-Tempo drücken |
+| `spiel.lernen` | `true` | Flugbahn nach jedem Schuss neu abgleichen |
+| `bericht.ntfy_thema` | leer | eigenes [ntfy](https://ntfy.sh)-Thema für einen stündlichen Push-Bericht; leer heißt aus |
+
+## Aufbau
+
+```text
+shellshock-live-bot/
+├─ sslbot/          Bot-Logik: Ablauf, Erkennung, Physik, OCR, Menüs, Waffen, Dashboard-Beschreibung
+├─ daten/           Kalibrierung, Waffendatenbank und -profile, Ziffern-Vorlagen
+├─ installer/       install.ps1 und uninstall.ps1
+├─ main.py          Einstieg, wird vom Dashboard gestartet
+└─ Install.bat
+```
+
+Die Spieltexte, die der Bot liest, sind bisher deutsch. Das Spiel muss deshalb auf Deutsch laufen.
+
+## Danke
+
+- Den Mitwirkenden am [ShellShock Live Wiki](https://shellshocklive.fandom.com), Quelle der Waffenwerte und -beschreibungen in `daten/` (CC BY-SA 3.0, siehe [DATA-LICENSE.md](DATA-LICENSE.md))
+- [OpenCV](https://opencv.org) (Apache-2.0), [NumPy](https://numpy.org) (BSD), [Pillow](https://python-pillow.org) (MIT-CMU), [PyYAML](https://pyyaml.org) (MIT), [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT)
+
+## Lizenz
+
+Code: MIT © 2026 Sunerhegy, siehe [LICENSE](LICENSE). Die Waffendaten aus dem Wiki bleiben unter CC BY-SA 3.0, siehe [DATA-LICENSE.md](DATA-LICENSE.md).
+
+<p align="center"><sub><a href="https://github.com/Sunerhegy">Sunerhegy</a> · Don't play. Manage your games.</sub></p>

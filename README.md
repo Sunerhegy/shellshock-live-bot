@@ -1,0 +1,96 @@
+<p align="center">
+  <img src=".sunerhegy/banner.svg" alt="ShellShock Live Bot" width="100%" />
+</p>
+
+<p align="center"><samp>Windows 10/11 · Python 3.11+ · Steam · MIT · 100% vibe coded</samp></p>
+<p align="center"><samp><b>English</b> · <a href="README.de.md">Deutsch</a></samp></p>
+
+An XP-farming bot for ShellShock Live on Steam. It joins or hosts XP-farm lobbies, aims its own shots including bounce shots off the walls, picks up crates and chooses weapons by expected XP. It runs inside the [Bot Control Center](https://github.com/Sunerhegy/bot-control-center); if the dashboard is missing, the installer sets it up first.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".sunerhegy/aim.svg" />
+    <img src=".sunerhegy/aim-light.svg" alt="Illustration: the bot simulates many shots and picks a bounce shot off the wall that lands on the target" width="100%" />
+  </picture>
+</p>
+
+> [!NOTE]
+> This project is not affiliated with or endorsed by kChamp Games. Automating a game can break its terms of service and lead to account restrictions. Use it at your own risk.
+
+## What it does
+
+- **Lobbies.** Joins or creates the XP-farm lobby, kicks players who are not ready after a set time and presses 3x speed after the battle.
+- **Aiming.** Simulates every angle and power pair at once (gravity, wind, bounce walls) and takes the shot with the most expected hits. After each shot it re-fits the model to the flight path it saw.
+- **Weapon choice.** A database of 438 weapon levels (damage, flight type, splits, radius) ranks the weapons in hand by expected XP.
+- **Movement.** Drives towards the map edge at round start, and to a better spot when no safe bounce shot is possible from where it stands.
+- **Crates.** Collects crates whenever they are reachable.
+- **Dashboard control.** Start and stop, live view, flow graph, history and every setting in the Bot Control Center, with a setup assistant for the first start.
+- **Never spends.** No purchases, never plays Ranked, never bets gears.
+
+## How it works
+
+The bot captures the game window with `PrintWindow`, so the game keeps running normally. It reads the image, decides, and sends mouse and keyboard input to the window.
+
+| Part | Technique |
+|:--|:--|
+| Capture | Win32 `PrintWindow` on the game window, client coordinates scaled from a 1875×1360 reference |
+| Vision | colour masks for tanks, bounce walls and terrain; OpenCV template matching for digits |
+| Text | built-in Windows OCR (German) through `winrt` for menus, names, wind and turn timer |
+| Physics | vectorised trajectory simulation in NumPy: gravity, wind, wall reflections, ground impact. Constants live in `daten/kalibrierung.json` and are re-fitted after each shot |
+| Decisions | weapon ranking from `daten/waffen_db.json`, robustness checks against small aiming errors, a time limit per turn |
+| Input | Win32 `mouse_event` and `keybd_event` |
+
+## Install
+
+1. Download the latest [release](../../releases/latest) (or *Code → Download ZIP*) and unzip it.
+2. Double-click `Install.bat` and enter your player name exactly as the game shows it.
+3. Open the Bot Control Center and click the ShellShock Live tile. The setup assistant checks Steam, opens the game install, has you switch the game to German once and confirms your player name.
+
+**Requirements:** Windows 10/11, [Python](https://www.python.org) 3.11+ and [Node.js](https://nodejs.org) 20+ (the installer offers both through `winget`), ShellShock Live on Steam with the game language set to German.
+
+The installer checks for the dashboard (1.0.0 or newer) and installs it when needed: from a `Dashboard` folder next to this one if you unzipped both repos side by side, otherwise as a download from GitHub. It then copies the bot to `<dashboard>\bots\shellshock-live`, creates a private Python environment and registers the bot, so the tile appears right away. Running it again updates the bot and keeps what it learned (calibration, weapon values). `Uninstall.bat` removes the bot; `-VaultLoeschen` also deletes its data in the vault.
+
+## Use
+
+1. In the dashboard, **Just Play** starts with the defaults. **Custom** lets you change lobby, turn time, kicking, 3x speed, aiming and more.
+2. While the bot plays, leave mouse and keyboard alone, because it controls the game window. Press **Stop** in the dashboard to end it.
+3. After each round start the bot writes "gl hf Sunerhegy" once in the game chat. That is the project's watermark.
+
+## Configuration
+
+Every setting is under **Custom** in the dashboard.
+
+| Setting | Default | Meaning |
+|:--|:--|:--|
+| `lobby.name` | `4,08x XP farm` | lobby name to look for or create |
+| `lobby.zugdauer` | `30` | turn time in seconds |
+| `lobby.kick_nach_s` | `20` | kick players who are not ready after this many seconds (full lobby) |
+| `spiel.name` | asked by the installer | your player name, used to find your own tank |
+| `spiel.rechenzeit_s` | `10` | longest calculation time per shot in seconds |
+| `spiel.tempo3` | `true` | press 3x speed after the battle |
+| `spiel.lernen` | `true` | re-fit the trajectory after every shot |
+| `bericht.ntfy_thema` | empty | your own [ntfy](https://ntfy.sh) topic for an hourly push report; empty means off |
+
+## Project structure
+
+```text
+shellshock-live-bot/
+├─ sslbot/          bot logic: runner, vision, physics, OCR, menus, weapons, dashboard description
+├─ daten/           calibration, weapon database and profiles, digit templates
+├─ installer/       install.ps1 and uninstall.ps1
+├─ main.py          entry point, started by the dashboard
+└─ Install.bat
+```
+
+The game texts the bot reads are German today, so the game has to run in German.
+
+## Thanks
+
+- [ShellShock Live Wiki](https://shellshocklive.fandom.com) contributors, source of the weapon stats and descriptions in `daten/` (CC BY-SA 3.0, see [DATA-LICENSE.md](DATA-LICENSE.md))
+- [OpenCV](https://opencv.org) (Apache-2.0), [NumPy](https://numpy.org) (BSD), [Pillow](https://python-pillow.org) (MIT-CMU), [PyYAML](https://pyyaml.org) (MIT), [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT)
+
+## License
+
+Code: MIT © 2026 Sunerhegy, see [LICENSE](LICENSE). The weapon data taken from the wiki stays under CC BY-SA 3.0, see [DATA-LICENSE.md](DATA-LICENSE.md).
+
+<p align="center"><sub><a href="https://github.com/Sunerhegy">Sunerhegy</a> · Don't play. Manage your games.</sub></p>

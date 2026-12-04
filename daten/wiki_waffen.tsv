@@ -1,0 +1,449 @@
+# Wiki-Auswertung (shellshocklive.fandom.com, alle 165 Familien / 442 Stufen, Rohtext je Seite gelesen)
+# Name(EN)|Potenzial|Radius PU|Flug
+# Potenzial = realistischer Schaden auf EINEN Gegner bei gut geplantem Treffer (Streuwaffen ~50-60 % der Summe,
+#   Entfernungsschaden ~Maximalwert, Zufallswaffen = Erwartungswert). Radius PU aus dem Wiki (leer = unbekannt).
+# Flug: normal | gerade (keine Schwerkraft) | durch (geht durch Gelände) | flare (Leuchtkugel, Angriff von oben)
+#   | smart (sucht Gegner selbst) | zufall | nah (nur Gegner nahe bei mir) | fern (Schaden steigt mit Entfernung)
+#   | direkt (nur Volltreffer zählt) | roller | global | heilt | selbst (trifft mich mit)
+Shot|10|20|normal
+Big Shot|20|26|normal
+Heavy Shot|30|37|normal
+Massive Shot|40|49|normal
+Three-Ball|40|30|fern
+Five-Ball|55|25|fern
+Eleven-Ball|50|20|fern
+TwentyFive-Ball|60||fern
+One-Bounce|30|30|normal
+Three-Bounce|45|30|normal
+Five-Bounce|60|30|normal
+Seven-Bounce|75||normal
+Digger|50|25|normal
+Mega-Digger|60|30|normal
+Excavation|120|20|zufall
+Grenade|50|40|normal
+Tri-Nade|75|25|normal
+Multi-Nade|90|25|normal
+Grenade Storm|80|60|flare
+Stream|40||normal
+Creek|60||normal
+River|80||normal
+Tsunami|70||normal
+Flame|25||normal
+Blaze|45||normal
+Inferno|65||normal
+Roller|20|15|roller
+Heavy Roller|40|30|roller
+Groller|35|25|roller
+Back-Roller|20|15|roller
+Heavy Back-Roller|40|25|roller
+Back-Groller|35|25|roller
+Splitter|20|20|normal
+Double-Splitter|30|15|fern
+Super-Splitter|50|10|fern
+SplitterChain|60|12|normal
+Breaker|30|30|normal
+Double-Breaker|45|25|normal
+Super-Breaker|70||normal
+BreakerChain|70||normal
+Twinkler|35||zufall
+Sparkler|50||zufall
+Crackler|65||zufall
+Sniper|85||fern
+Sub-Sniper|100||fern
+Smart Snipe|90||smart
+Cactus|60|15|normal
+Cactus Strike|80|15|flare
+Bulger|20|50|normal
+Big Bulger|30|85|normal
+Sinkhole|60|10|normal
+Area Strike|50|30|normal
+Area Attack|60|40|normal
+RapidFire|25|20|fern
+Shotgun|40|20|nah
+Burst-Fire|50|5|fern
+Gatling Gun|70|3|fern
+Tunneler|30|40|normal
+Torpedoes|50|30|normal
+Tunnel Strike|80|25|flare
+Mega Tunneler|60|75|normal
+Horizon|30|10|normal
+Sweeper|60||normal
+Air Strike|45|25|flare
+Helicopter Strike|80|15|flare
+AC-130|70|25|flare
+Artillery|60|70|flare
+Flower|90|20|normal
+Bouquet|120|25|normal
+Guppies|30||fern
+Minnows|40||fern
+Goldfish|45|4|fern
+Earthquake|10||global
+Mega-Quake|15||global
+Banana|60|15|normal
+Banana Split|60|15|normal
+Banana Bunch|60|15|normal
+Snake|40|15|zufall
+Python|60|20|zufall
+Cobra|80|20|zufall
+Zipper|32|55|normal
+Double Zipper|32|75|normal
+Zipper Quad|40||normal
+Bounsplode|50|30|normal
+Double-Bounsplode|70|27|normal
+Triple-Bounsplode|90|25|normal
+Glock|30||gerade
+M9|40||gerade
+Desert Eagle|54||gerade
+Dead Weight|25|25|smart
+Dead Riser|35|25|smart
+Pixel|35|40|normal
+Mega-Pixel|40|40|normal
+Super-Pixel|45|40|normal
+Ultra-Pixel|50|40|normal
+Builder|30|40|normal
+Mega Builder|40|60|normal
+Construction|30||zufall
+Static|30|50|smart
+Static Link|35|50|smart
+Static Chain|40|50|smart
+Molehill|30|50|zufall
+Moles|40|45|zufall
+Counter 3000|30||fern
+Counter 4000|35||fern
+Counter 5000|45||fern
+Counter 6000|50||fern
+Hover-Ball|50|37|normal
+Heavy Hover-Ball|70|37|normal
+Ringer|40|35|normal
+Heavy Ringer|50|70|normal
+Olympic Ringer|60|50|normal
+Rainbow|35|4|durch
+MegaRainbow|70|10|durch
+Moons|30|30|zufall
+Orbitals|35|30|zufall
+Mini-Pinger|15|15|zufall
+Pinger|30|15|zufall
+Ping Flood|45|15|zufall
+Shank|80|29|nah
+Dagger|80|46|nah
+Sword|80|63|nah
+Bolt|30||flare
+Lightning|50||flare
+2012|90|40|flare
+Gravies|50|30|fern
+Gravits|60|30|fern
+Spiker|60|25|normal
+Super Spiker|80|25|normal
+Disco Ball|40|7|flare
+Groovy Ball|60|35|flare
+Boomerang|50|30|fern
+Big Boomerang|60|50|fern
+Tadpoles|40|10|normal
+Frogs|50|15|normal
+Bullfrog|70|25|normal
+Mini-V|45|30|normal
+Flying-V|60|30|normal
+Yin Yang|20|30|normal
+Yin Yang Yong|30|30|normal
+Fireworks|60|15|normal
+Grand Finale|90|15|normal
+Pyrotechnics|120|20|normal
+Water Balloon|30||zufall
+Water Trio|50||zufall
+Water Fight|70||zufall
+Magnets|60|15|normal
+Attractoids|40|15|smart
+Arrow|80||direkt
+Bow & Arrow|90||direkt
+Flaming Arrow|100||direkt
+Driller|56|30|normal
+Slammer|66|50|normal
+Quicksand|30|15|durch
+Desert|35|17|durch
+Jumper|30|30|normal
+Triple-Jumper|45|30|normal
+Spaz|40|50|zufall
+Spazzer|45|55|zufall
+Spaztastic|50|60|zufall
+Pinata|40|15|flare
+Fiesta|60|15|flare
+Shockwave|40|85|nah
+Sonic Pulse|40|95|nah
+Bounder|35|30|smart
+Double Bounder|40|30|smart
+Triple Bounder|45|30|smart
+UZI|40||gerade
+MP5|50||gerade
+P90|55||gerade
+Sticky Bomb|30|50|normal
+Sticky Trio|45|50|normal
+Mine Layer|60|50|normal
+Sticky Rain|90|20|flare
+Fleet|35|15|fern
+Heavy Fleet|45|15|fern
+Super Fleet|50|15|fern
+Squadron|55|15|fern
+Rain|45||flare
+Hail|55||flare
+Sillyballs|35|15|normal
+Wackyballs|40|15|normal
+Crazyballs|45|15|normal
+Napalm|50||normal
+Heavy Napalm|75||normal
+FireStorm|120|30|flare
+Saw Blade|30||roller
+Rip Saw|35||roller
+Diamond Blade|40||roller
+Sunburst|30||normal
+Solar Flare|50||normal
+Synclets|50||normal
+Super-Synclets|65||normal
+Payload|60|20|normal
+Magic Shower|50|20|normal
+Shadow|40|55|normal
+Darkshadow|45|65|normal
+Deathshadow|50|75|normal
+X Attack|45|17|nah
+O Attack|60|17|nah
+Carpet Bomb|50|70|flare
+Carpet Fire|65|75|flare
+Incendiary Bombs|90|75|flare
+Baby Seagull|40|30|normal
+Seagull|50|35|normal
+Mama Seagull|60|40|normal
+Shrapnel|70|12|normal
+Shredders|90|12|normal
+Penetrator|30|27|normal
+Penetrator v2|40|27|normal
+Jammer|35|15|normal
+Jiver|40|15|normal
+Rocker|45||normal
+Chunklet|45|20|normal
+Chunker|50|30|normal
+Bouncy Ball|60|40|normal
+Super Ball|80|40|normal
+Minions|30|15|roller
+Many-Minions|45|15|roller
+Battering Ram|45|25|fern
+Double Ram|55|25|fern
+Ram-Squad|50||fern
+Double Ram-Squad|60||fern
+Asteroids|50|27|normal
+Comets|70|27|normal
+Asteroid Storm|80|40|flare
+Spider|60||zufall
+Tarantula|70||zufall
+Daddy Longlegs|60||zufall
+Black Widow|80||zufall
+Rampage|30||durch
+Riot|40||durch
+M4|48||gerade
+M16|60||gerade
+AK-47|72||gerade
+Clover|25|45|zufall
+Four Leaf Clover|35|55|zufall
+3D-Bomb|50|50|durch
+2x3D|60|50|durch
+3x3D|75|50|durch
+Snowball|60||normal
+Snowstorm|80||flare
+Spotter|40||normal
+Spotter XL|50||normal
+Spotter XXL|60||normal
+Fighter Jet|70|40|smart
+Heavy Jet|95|40|smart
+Bounstrike|50|10|flare
+Bounstream|60||flare
+Bounstorm|70||flare
+StarFire|70|15|fern
+Shooting Star|110|45|flare
+Bee Hive|50||durch
+Killer Bees|60||durch
+Wasps|70||durch
+Dual-Roller|40|15|roller
+Spreader|60|15|flare
+Partition|60||normal
+Division|66||normal
+BFG-1000|55|30|fern
+BFG-9000|75|35|fern
+Train|40||roller
+Express|50||roller
+Mini-Turret|60|40|smart
+Turret Mob|70|40|smart
+Kamikaze|90|50|flare
+Suicide Bomber|110|50|flare
+Nuke|80|55|normal
+MegaNuke|100|70|normal
+Black Hole|80||normal
+Cosmic Rift|100||normal
+Bumper Bombs|50|32|normal
+Bumper Array|55|27|normal
+Bumper Assault|60||normal
+BreakerMadness|70|20|normal
+BreakerMania|80|20|normal
+Homing Missile|70|40|smart
+Homing Rockets|60||smart
+Puzzler|50||zufall
+Deceiver|60||zufall
+Baffler|70||zufall
+Rocket Fire|50|37|normal
+Rocket Cluster|60|37|normal
+Flurry|70|37|normal
+Pentagram|80|30|normal
+Pentaslam|100|55|normal
+Radar|50|33|smart
+Sonar|50|33|smart
+Lidar|60|33|smart
+Laser Beam|65||durch
+Great Beam|70||durch
+Ultra Beam|75||durch
+Master Beam|80||durch
+Tweeter|65|26|fern
+Squawker|70||fern
+Woofer|72||fern
+Acid Rain|60||flare
+Acid Hail|80||flare
+Sunflower|70||normal
+Helianthus|90||normal
+Taser|75||normal
+Heavy Taser|85||normal
+Sausage|80||durch
+Bratwurst|90||durch
+Kielbasa|100||durch
+Jackpot|50||zufall
+Mega-Jackpot|55||zufall
+Ultra-Jackpot|60||zufall
+Lottery|65||zufall
+Early Bird|100||nah
+Early Worm|100||nah
+Recruiter|70||flare
+Enroller|85||flare
+Enlister|100||flare
+Fury|60||normal
+Rage|75||normal
+Relocator|60|45|normal
+Displacement Bomb|60|90|normal
+Imploder|120|85|selbst
+Ultimate Imploder|120|110|selbst
+Stone|40|27|normal
+Boulder|60|27|normal
+Fireball|90|30|normal
+Cat|40|40|normal
+Kittens|50|20|normal
+Super Cat|55|62|normal
+Cats and Dogs|60|12|flare
+Ghost Bomb|30|55|normal
+Ghostlets|30|100|normal
+Flasher|56|55|normal
+Strobie|72|70|normal
+Rave|88|82|normal
+Sprouter|40|15|normal
+Blossom|60|20|normal
+Square|60|40|normal
+Hexagon|75|35|normal
+Octagon|90|27|normal
+Wacky Cluster|60|27|normal
+Kooky Cluster|65|27|normal
+Crazy Cluster|80||normal
+Satellite|50|40|flare
+UFO|50|50|flare
+Palm|40|15|normal
+Double Palm|55|15|normal
+Triple Palm|70|15|normal
+ShockShell|35||roller
+ShockShell Trio|45||roller
+Fountain|40|15|normal
+Waterworks|55|15|normal
+Sprinkler|60||normal
+Flattener|20|65|normal
+Wall|35|15|normal
+Fortress|40|50|normal
+Funnel|60|80|normal
+Chicken-Fling|40|27|zufall
+Chicken-Hurl|50|27|zufall
+Chicken-Launch|60|27|zufall
+Mad Birds|40|45|normal
+Furious Birds|60|45|normal
+Livid Birds|70|55|normal
+Pepper|20|5|normal
+Salt and Pepper|30|5|normal
+Paprika|40||normal
+Cayenne|45||normal
+Needler|50||fern
+Dual Needler|65||fern
+Beacon|45|25|flare
+Beaconator|60|25|flare
+Kernels|40||flare
+Popcorn|50||flare
+Burnt Popcorn|60||flare
+Chopper|50|22|smart
+Apache|65|29|smart
+Flintlock|70|10|durch
+Blunderbuss|90|10|durch
+SkullShot|50|27|normal
+Skeleton|50|22|normal
+Pinpoint|35|3|flare
+Needles|45|6|flare
+Pins and Needles|55|6|flare
+Fat Stacks|35||gerade
+Dolla Bills|45||gerade
+Make-It-Rain|50||gerade
+God Rays|60||flare
+Deity|80||flare
+Hidden Blade|40||normal
+Secret Blade|45||normal
+Concealed Blade|50||normal
+Portal Gun|50|40|normal
+ASHPD|60|40|normal
+Drone|32||smart
+Heavy Drone|40||smart
+Volcano|30|75|normal
+Eruption|40|75|normal
+Throwing Star|60|15|normal
+Multi-Star|70|15|normal
+Ninja|80|15|normal
+Skeet|50|15|normal
+Olympic Skeet|60|15|normal
+Tangent Fire|50|30|normal
+Tangent Attack|60|30|normal
+Tangent Assault|70|30|normal
+Summoner|50||normal
+Mage|60||normal
+Travelers|50||zufall
+Scavengers|80||zufall
+Jack-o-Lantern|60||normal
+Jack-o-Vomit|70||normal
+Wicked Witch|66|35|normal
+Witches Broom|70|35|normal
+Ghouls|90|35|normal
+Botherer|100||smart
+Tormentor|110||smart
+Punisher|120||smart
+Oddball|50||normal
+Oddbomb|60||normal
+Permaroller|70||roller
+Heavy Permaroller|90||roller
+CropDuster|40||normal
+NoxiousDuster|50||normal
+ToxicDuster|60||normal
+PongSlam|45||normal
+PyroSlam|65||normal
+Small Potion|0||heilt
+Medium Potion|0||heilt
+Large Potion|0||heilt
+Huge Potion|0||heilt
+Health Aura|0|28|heilt
+Health Aura+|0|34|heilt
+Health Aura++|0||heilt
+Wanderer|80||zufall
+Double Wanderer|80||zufall
+Triple Wanderer|80||zufall
+CensorBar|40||normal
+RestrictedBar|50||normal
+RedactedBar|55||normal
+Kiss|25||normal
+French Kiss|30||normal
+Smooch|35||normal
+Confuser|60||normal
+Super-Confuser|65||normal
+Mega-Confuser|80||normal

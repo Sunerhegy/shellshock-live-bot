@@ -1,0 +1,13 @@
+# Project card for the Sunerhegy GitHub profile (public). English only, nothing private.
+name: ShellShock Live Bot
+slug: shellshock-live-bot
+category: game-automation
+tagline: XP-farming bot for ShellShock Live with bounce-shot aiming.
+highlights:
+  - Trajectory solver with wind, gravity and bounce walls
+  - Weapon database with 438 weapon levels
+  - Reads the game via screenshots and Windows OCR
+tech: [python, opencv, windows]
+status: active
+order: 2
+showcase: .sunerhegy/showcase.png

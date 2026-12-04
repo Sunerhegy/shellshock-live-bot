@@ -1,0 +1,400 @@
+# Wiki (API-Rohtext aller Waffenseiten): Name(EN)|Typ|Geschosse|Radius|Skalierung
+# Typen laut Wiki: Direct Impact = Wirkung beim Aufschlag; Airburst = teilt sich kurz vor dem Aufschlag;
+#   Flares = Markierung springt weiter, Angriff erst wo sie LIEGEN BLEIBT; Rollers = rollen am Boden weiter;
+#   Straight Shot = ohne Schwerkraft; Enemy Impact = ignoriert Gelände, explodiert nur an Gegnern;
+#   Impact Effect = beim Aufschlag passiert etwas (Teilung, Geschütz ...); Smart = sucht Gegner selbst.
+2x3D|Straight Shot|2|2*20(50 PU)|
+3x3D|Straight Shot|3|3*20(50 PU)|
+Acid Rain|Flares|20|?|
+Acid Hail|Flares|11|?|
+Air Strike|Flares|3|25|
+Helicopter Strike|Flares|9|15|
+AC-130|Flares|3|25|
+Artillery|Flares||70|
+Asteroids|Direct Impact|4|11 (27.5 PU)|
+Comets|Direct Impact|5|11 (27.5 PU)|
+Asteroid Storm|Flares|4|16 (40 PU)|
+Baby Seagull|Airburst Direct Impact||20 Poop|
+Seagull|Airburst Direct Impact||25 Poop|
+Mama Seagull|Airburst Direct Impact||30 Poop|
+Back-Roller|Rollers||15|
+Heavy Back-Roller|Rollers||25|
+Back-Groller|Rollers Impact Effect||1>10>15>20>25|Rolled Distance
+Banana|Airburst / Direct Impact||Banana 6(15PU)|
+Banana Split|Airburst / Direct Impact|2|Banana 6(15PU)|
+Banana Bunch|Airburst / Direct Impact|5|Banana 6(15PU)|
+Battering Ram|Direct Impact||10 (25PU)|
+Double Ram|Direct Impact||10 (25PU)|
+Ram-Squad|Direct Impact||?|
+Double Ram-Squad|Direct Impact||?|
+Beacon|Flares|10|10(25PU) - Beacon|
+Beaconator|Flares|11|10(25PU) - Beacon|
+Bee Hive|Direct Impact|12|?|
+Killer Bees|Direct Impact|15||
+Wasps|Direct Impact|18||
+BFG-1000|Direct Impact||12 (30 PU)|
+BFG-9000|Direct Impact||14 (35 PU)|
+Bolt|Flares|||
+Lightning|Flares|3||
+2012|Flares||comets 16(40PU)|
+Boomerang|Direct Impact||12 (30PU)|
+Big Boomerang|Direct Impact||20 (50PU)|
+Super Ball|Bounces > Direct Impact||16 (40PU)|
+Bounsplode|Direct Impact||12 (30PU)|
+Double-Bounsplode|Direct Impact||11 (27.5PU)|
+Triple-Bounsplode|Direct Impact||10 (25PU)|
+Bounstrike|Flares / Bounce > Direct Impact|8|8*4(10 PU)|
+Bounstream|Flares / Bounce > Direct Impact|12|?|
+Bounstorm|Flares / Bounce > Direct Impact|16|?|
+Breaker|Impact Effect|2|12 (30 PU)|
+Double-Breaker|Impact Effect|4|10 (25 PU)|
+Super-Breaker|Impact Effect|9|?|
+BreakerChain|Multistage Impact Effect|2>4>8|?|
+BreakerMadness|Impact Effect|2>4>8>16>32|32*8(20 PU)|
+BreakerMania|Impact Effect|2>4>8>16>32>64|64*8(20PU)|
+Builder|Direct Impact||18 (40PU)|
+Mega Builder|Direct Impact||24 (60PU)|
+Construction|Direct Impact|12||
+Bumper Bombs||12|12*13(32.5 PU)|
+Bumper Array||14|11(27.5PU)|
+Bumper Assault||16|?|
+Cactus|Airburst/ Direct Impact|12|6 (15 PU)|
+Cactus Strike|Flares: 4*Multiple Direct Impact|4 * 6 each|6 (15 PU)|
+Cat|Direct Impact||16 (40 PU)|
+Kittens|Direct Impact|10|10*8(20 PU)|
+Super Cat|Direct Impact||25 (62.5 PU)|
+Cats and Dogs|Flares|14|1-4 (3-12PU)|
+CensorBar|Direct Impact||?|
+RestrictedBar|Direct Impact|||
+RedactedBar|Direct Impact|||
+Chicken-Hurl|Direct Impact|4|11 (27.5 PU)|
+Chicken-Launch|Direct Impact|5|11 (27.5 PU)|
+Chopper|Smart|∞|22 PU|
+Apache|Smart|∞|29 PU|
+Chunklet|Direct Impact||8 (20 PU)|
+Chunker|Direct Impact||12 (30 PU)|
+Clover|Direct Impact||roughly 40-50PU~|
+Four Leaf Clover|||roughly 50-60PU~|
+Confuser|Direct Impact||?|
+Super-Confuser|Direct Impact||?|
+Mega-Confuser|Direct Impact||?|
+Counter 3000|Direct Impact|6|?|
+Counter 4000|Direct Impact|10|?|
+Counter 5000|Direct Impact|15|?|
+Counter 6000|Direct Impact|21|?|
+CropDuster|Direct Impact||?|
+NoxiousDuster|Direct Impact||?|
+ToxicDuster|Direct Impact||?|
+Dead Weight|Smart||10 (25 PU)|
+Dead Riser|Smart||10 (25 PU)|
+Digger|Jumping||10 (25PU)|
+Mega-Digger|Jumping||12 (30PU)|
+Excavation|Jumping|12|8 (20PU)|
+Disco Ball|Flares|20|aprox 6-7PU (2-3)|
+Groovy Ball|Flares|20|35PU Ball (13)|
+Driller|Direct Impact||12>8>4>2 (30PU>20PU>10PU>5PU)|
+Slammer|Direct Impact||12(30PU) on Impact|
+Dual-Roller|Direct Impact > Rollers||3*6(15 PU)|
+Spreader|Flares > Rollers|9|9*6(15 PU)|
+Early Bird|Airburst|||
+Early Worm|Airburst|||
+Earthquake|Damages enemies||∞|
+Mega-Quake|Damages everyone||∞|
+Fat Stacks|Direct Impact|10|?|
+Dolla Bills|Direct Impact|15|?|
+Fighter Jet|Smart||Jet: 16 (40 PU)|
+Heavy Jet|Smart||Jet: 16 (40 PU)|
+Fireworks|Direct Impact|36|6 (15PU)|
+Grand Finale|Direct Impact|60|6 (15PU)|
+Pyrotechnics|Direct Impact|69|30 per sparking projectile|
+Flame|Direct Impact (delayed)|12||
+Blaze|Direct Impact (delayed)|15||
+Inferno|Direct Impact (delayed)|15||
+Strobie|Direct Impact||28 (70 PU)|
+Rave|Direct Impact||33 (82.5 PU)|
+Flattener|Direct Impact||26 (65 PU)|
+Wall|Direct Impact||6 (15 PU)|
+Fortress|Direct Impact||20 (50 PU)|
+Funnel|Direct Impact||32 (80 PU)|
+Fleet|Direct Impact|11|6 (15PU)|
+Heavy Fleet|Direct Impact|20|6 (15PU)|
+Super Fleet|Direct Impact|27|6 (15PU)|
+Squadron|Direct Impact|32|6 (15PU)|
+Flintlock|Direct Impact|8|4 (10 PU) per hit|
+Blunderbuss|?|12|4 (10 PU) per hit|
+Flower|Direct Impact|1|8 (20PU)|
+Bouquet|Direct Impact|1|4(10PU) then 10(25PU)|
+Fountain|Direct Impact|9|6 (15 PU)|
+Waterworks|Direct Impact|17|6 (15 PU)|
+Sprinkler|Impact Effect|3x 12||
+Fury|Impact Effect|25|?|
+Rage|Impact Effect|5 blue projectiles|?|
+Ghost Bomb|Direct Impact||22 (55 PU)|
+Ghostlets|Direct Impact|5|5*40(100 PU)|
+Glock|Straight Shot|3||
+M9|Straight Shot|5||
+Desert Eagle|Straight Shot|3||
+God Rays|Flares|36||
+Deity|Flares|60||
+Gravies|Direct Impact|4|12 (30 PU)|
+Gravits|Direct Impact|6|12 (30 PU)|
+Grenade|Flare Explosion||16 (40PU)|
+Tri-Nade|Flare Effect / Direct Impact||4*10 (4*25PU)|
+Multi-Nade|Flare Effect / Direct Impact||6*10 (6*25PU)|
+Grenade Storm|Flares: 15*Flare Explosion||24 (60PU)|
+Guppies|Direct Impact|5 + 5|0.5, (1PU) + contact only|
+Minnows|Direct Impact|5 + 5|1 (2PU) + contact only|
+Goldfish|Direct Impact|8 + 8|2~ (4PU) + 1 (2PU)|
+Health Aura|?||28|
+Health Aura+|||34|
+Health Aura++||||
+Hidden Blade|Direct Impact|||
+Secret Blade|Direct Impact|||
+Concealed Blade|Direct Impact|||
+Homing Missile|Smart||16 (40 PU)|
+Homing Rockets|Smart|2|?|
+Horizon|Impact Effect||10*4 (10*10 PU)|
+Sweeper|Impact Effect -> Enemy Impact||?|
+Hover-Ball|Direct Impact||15 (37.5 PU)|
+Heavy Hover-Ball|Direct Impact||15 (37.5 PU)|
+Imploder|||34 (85 PU)|
+Ultimate Imploder|||44 (110 PU)|
+Jack-o-Vomit|Flares|6(fire) + 6(seed)}}|?|
+Jackpot|Direct Impact||?|
+Mega-Jackpot|Direct Impact||?|
+Ultra-Jackpot|Direct Impact||?|
+Lottery|Direct Impact||?|
+Jammer|Direct Impact|14|14*6(15 PU)|
+Jiver|Direct Impact|17|17*6(15 PU)|
+Rocker|Direct Impact|20|?|
+Jumper|Airburst Direct Impact|2|12 (30PU)|
+Triple-Jumper|Airburst Direct Impact|4|12 (30PU)|
+Kamikaze|Flares||Shots: 7 (17.5 PU)|
+Suicide Bomber|Flares||Shots: 7 (17.5 PU)|
+Kernels|Flares|15|?|
+Popcorn|Flares|15|?|
+Burnt Popcorn|Flares|15|?|
+Kiss|Direct Impact|||
+French Kiss|Direct Impact|||
+Smooch|Direct Impact|||
+Laser Beam|Enemy Impact|||
+Great Beam|Enemy Impact|||
+Ultra Beam|Enemy Impact|||
+Master Beam|Enemy Impact|||
+M4|Straight Shot|8||
+M16|Straight Shot|6||
+AK-47|Straight Shot|8||
+Magnets|Direct Impact|11|6 (15PU)|
+Attractoids|Direct Impact Smart|20|6 (15PU)|
+Mini-Pinger|Direct Impact|3|15PU (6~)|
+Pinger|Direct Impact|3 Yellow|15PU (6~)|
+Ping Flood|Direct Impact|3x3|15PU (6~)|
+Mini-Turret|Direct Impact / Smart||Shots: 15*2 (5 PU)|
+Turret Mob|Direct Impact / Smart|3|Shots: 18*2 (5 PU)|
+Mini-V|Direct Impact|6|12 (30PU)|
+Flying-V|Direct Impact|10|12 (30PU)|
+Minions|Rollers|4|6 (15PU)|
+Many-Minions|Rollers|6|6 (15PU)|
+Moons|Direct Impact|5|12 (30PU)|
+Orbitals|Direct Impact|9|12 (30PU)|
+Napalm|Airburst Direct Impact|11||
+Heavy Napalm|Airburst Direct Impact|11||
+FireStorm|Flares Direct Impact|20 Meteors|Meteors: 18*12(30 PU)|
+Needler|Direct Impact|15||
+Dual Needler|Direct Impact|20||
+Nuke|Direct Impact||22 (55 PU)|
+MegaNuke|Direct Impact||28 (70 PU)|
+One-Bounce|Harmless Bounce / Direct Impact||12 (30PU)|
+Three-Bounce|Harmless Bounce / Direct Impact||12 (30PU)|
+Five-Bounce|Harmless Bounce / Direct Impact||12 (30PU)|
+Seven-Bounce|Harmless Bounce / Direct Impact||?|
+Palm|Direct Impact / Airburst|5|5*6(15 PU)|
+Double Palm|Direct Impact / Airburst|10|10*6(15 PU)|
+Triple Palm|Direct Impact / Airburst|15|15*6(15 PU)|
+Partition|Direct Impact / Smart|||
+Division|Direct Impact / Smart|||
+Payload|Airburst Direct Impact||Shot - 30PU|
+Magic Shower|Airburst Direct Impact||Shot - 30PU|
+Penetrator|Direct Impact|5|5*11(27.5 PU)|
+Penetrator v2|Direct Impact|7|7*11(27.5 PU)|
+Pentagram|Impact Effect|1|30|
+Pentaslam|Impact Effect|1|30 (Ball) 55 (Pentagram)|
+Pepper|Direct Impact|10|10*2(5 PU)|
+Salt and Pepper|Direct Impact|20 (10 pepper, then 10 salt)|20*2(5 PU)|
+Paprika|Direct Impact|12||
+Cayenne|Direct Impact|12||
+Permaroller|Impact Effect|||
+Heavy Permaroller|Impact Effect|||
+Pinata|Flares / Direct Impact|16|6 (15PU)|
+Fiesta|Flares / Direct Impact|3x 10|6 (15PU)|
+Pinpoint|Flares|15|1 (3PU)|
+Needles|Flares|20|2.5 (6PU~)|
+Pins and Needles|Flares|25|2.5 (6PU~)|
+Pixel|Direct Impact||16 (40 PU)|
+Mega-Pixel|Direct Impact||16 (40 PU)|
+Super-Pixel|Direct Impact||16 (40 PU)|
+Ultra-Pixel|Direct Impact||16 (40 PU)|
+PongSlam|Direct Impact|||
+PyroSlam|Direct Impact|||
+Portal Gun|Impact Effect||16 (40PU)|
+ASHPD|Impact Effect||16 (40PU)|
+Puzzler|Direct Impact||?|
+Deceiver|Direct Impact||?|
+Baffler|Direct Impact||?|
+Quicksand|Underground Impact|30|6 (15PU)|
+Desert|Underground Impact|35|7 (17.5PU)|
+Radar|Smart||~15 (33PU)|
+Sonar|Smart||~15 (33PU)|
+Lidar|Smart||~15 (33PU)|
+Rain|Flares|30||
+Hail|Flares|15||
+Rainbow|Enemy Impact|6|1.6 (4PU)|
+MegaRainbow|Enemy Impact|6|4 (10PU)|
+Rampage|Direct Impact|4|?|
+Riot|Direct Impact|6||
+RapidFire|Direct Impact|10|8 (20PU)|
+Shotgun|Direct Impact|14|8 (20PU)|
+Burst-Fire|Direct Impact|3*6 (spread)|2 (5PU)|
+Gatling Gun|Direct Impact|40|1.5 (3PU~)|
+Recruiter|Flare||12?|
+Enroller|Flare||?|
+Enlister|Flare||?|
+Relocator|Impact Effect||18 (45 PU)|
+Displacement Bomb|Impact Effect||36 (90 PU)|
+Ringer|Impact Effect|||
+Heavy Ringer|Impact Effect|||
+Olympic Ringer|Impact Effect|||
+Rocket Fire|Direct Impact|4|15 (37.5 PU)|
+Rocket Cluster|Direct Impact|8|15 (37.5 PU)|
+Flurry|Direct Impact|16|15 (37.5 PU)|
+Roller|Roller||6 (15PU)|
+Heavy Roller|Roller||12 (30PU)|
+Groller|Roller||4-10 (10PU-25PU)|Rolled Distance
+Sausage|??||?|
+Bratwurst|??||?|
+Kielbasa|??||?|
+Saw Blade|Rollers|||
+Rip Saw|Rollers|||
+Diamond Blade|Rollers|||
+Shadow|Direct Impact||22 (55 PU)|
+Darkshadow|Direct Impact||26 (65 PU)|
+Deathshadow|Direct Impact||30 (75 PU)|
+Shank|Straight Shot|||
+Dagger|Straight Shot|||
+Sword|Straight Shot|||
+Shockwave|Smart|||
+Sonic Pulse|Smart|||
+Shot|Direct Impact||10 (20PU)|
+Big Shot|Direct Impact||12 (26PU)|
+Heavy Shot|Direct Impact||16 (37PU)|
+Massive Shot|Direct Impact||22 (49PU)|
+Shrapnel|Flares|30|30*5 (30*12.5 PU)|
+Shredders|Direct Impact|40|40*5 (40*12.5 PU)|
+Sillyballs|Bounce > Direct Impact|9|6 (15PU)|
+Wackyballs|Bounce > Direct Impact|12|6 (15PU)|
+Crazyballs|Bounce > Direct Impact|16|6 (15PU)|
+Sinkhole|Impact Effect||30*4 (30*10 PU)|
+Area Strike|Impact Effect||10*12 (10*30 PU)|
+Area Attack|Impact Effect||10*16 (10*40 PU)|
+Skeet|Airburst|3*7 (21)|6 (15PU)|
+Olympic Skeet|Airburst|3*9 (27)|6 (15PU)|
+Small Potion||||
+Medium Potion||||
+Large Potion||||
+Huge Potion||||
+Snake|Direct Impact||6 (15PU)|
+Python|Direct Impact||8 (20PU)|
+Cobra|Direct Impact||8 (20PU)|
+Sniper|Direct Impact|||Distance
+Sub-Sniper|Direct Impact|||Distance
+Smart Snipe|Direct Impact / Smart|||
+Snowball|Bounce > Direct Impact||?|
+Snowstorm|Flares / Bounce > Direct Impact||?|
+Spaz|Direct Impact||0-40 (0-100 PU)|
+Spazzer|Direct Impact||0-45 (0-110 PU)|
+Spaztastic|Direct Impact||0-50 (0-120 PU)|
+Spider|Direct Impact|1>3>6>12|?|
+Tarantula|Direct Impact|1>3>9>18|?|
+Daddy Longlegs|Direct Impact|1>5>25|?|
+Black Widow|Direct Impact|1>3>9>18>36|?|
+Spiker|Direct Impact|6|10 (25 PU)|
+Super Spiker|Direct Impact|10|10 (25 PU)|
+Splitter|Airburst / Direct Impact|2|20|
+Double-Splitter|Airburst / Direct Impact|4|15|Distance
+Super-Splitter|Airburst / Direct Impact|9|10|Distance
+SplitterChain|Multi-Stage Airburst / Direct Impact|2>4>8|12|
+Spotter|Direct Impact|16||
+Spotter XL|Direct Impact|19||
+Spotter XXL|Direct Impact|22||
+Sprouter|Direct Impact|8|Initial Shot: 4 (10 PU)|
+Blossom|Direct Impact|16|Initial Shot: 4 (10 PU)|
+Square|Airburst / Direct Impact|4|4*16(40 PU)|
+Hexagon|Airburst / Direct Impact|6|6*14(35 PU)|
+Octagon|Airburst / Direct Impact|8|8*11(27.5 PU)|
+StarFire|Direct Impact|6|6*6(15 PU)|
+Shooting Star|Flares / Direct Impact||18 (45 PU)|
+Sticky Bomb|Direct Impact||20 (50 PU)|
+Sticky Trio|Direct Impact|3|20 (50 PU)|
+Mine Layer|Direct Impact > Bounce||20 (50 PU)|
+Sticky Rain|Flare||8 (20PU)|
+Stone|Direct Impact||11 (27.5 PU)|
+Boulder|Direct Impact||11 (27.5 PU)|
+Fireball|Direct Impact||12 (30 PU)|
+Summoner|Impact Effect|10||
+Mage|Impact Effect|20||
+Sunburst|Direct Impact|24 in a circle||
+Solar Flare|Direct Impact / Straight Shot|24 of each type||
+Sunflower|Direct Impact|1 > 3 > 9 > 27|?|
+Helianthus|Direct Impact|1 > 2 > 4 > 8 > 16 > 32|?|
+Synclets|Air Pause|12||
+Super-Synclets|Air Pause|16||
+Tadpoles|Direct Impact|12|4 (10PU)|
+Frogs|Direct Impact|15|6 (15PU)|
+Bullfrog|Direct Impact|12|6(15PU),10(25PU)|
+Tangent Fire|Airburst|∞|12(30PU) - Shot|
+Tangent Attack|Airburst|∞|12(30PU) - Shot|
+Tangent Assault|Airburst|∞|12(30PU) - Shot|
+Taser|Impact Effect||?|
+Heavy Taser|Impact Effect|||
+Three-Ball|Direct Impact|3|12 (30PU)|
+Five-Ball|Direct Impact|5|10 (25PU)|
+Eleven-Ball|Direct Impact|11|8 (20PU)|
+TwentyFive-Ball|Direct Impact|25|?|
+Throwing Star|Impact Effect|8|6 (15PU)|
+Multi-Star|Impact Effect|10|6 (15PU)|
+Ninja|Impact Effect|12|6 (15PU)|
+Train|Rollers|8|?|
+Express|Rollers|12|?|
+Travelers|Impact Effect|5||
+Scavengers|Direct Impact|10||
+Tunneler|Direct Impact||16 (40PU)|
+Torpedoes|Direct Impact|9|12 (30PU)|
+Tunnel Strike|Flares|9|10 (25PU)|
+Mega Tunneler|Direct Impact||30 (75PU)|
+Tweeter|Impact Effect||~12 (26PU)|
+Squawker|Impact Effect||?|
+Woofer|Impact Effect||?|
+Twinkler|Impact Effect|15|?|
+Sparkler|Impact Effect|17|?|
+Crackler|Impact Effect|19|?|
+UZI|Straight Shot|10||
+MP5|Straight Shot|12||
+P90|Straight Shot|18||
+Wacky Cluster|???||6*11(27.5 PU)|
+Kooky Cluster|???||Shot: 11 (27.5 PU)Breaker: 2*11(27.5 PU)Splitter: 2*11(27.5 PU)One-Bounce: 11 (27.5 PU)Roller: 7 (17.5 PU)|
+Crazy Cluster|???||?|
+Wanderer||||
+Double Wanderer||||
+Triple Wanderer||||
+Water Balloon|Flares|1 then 10||
+Water Trio|Flares|3 splitting into 10 each||
+Water Fight|Flares|10 then 5 each||
+Wicked Witch|Direct Impact||14 (35PU)|
+Witches Broom|Direct Impact|3|14 (35PU)|
+Ghouls|Direct Impact|5|14 (35PU)|
+X Attack|Direct Impact|13|7 (17.5PU)|
+O Attack|Direct Impact|16|7 (17.5PU)|
+Yin Yang|Direct Impact|2|2*12(30PU)|
+Yin Yang Yong|Direct Impact / Enemy Impact|3|2*12(30PU) / ∞|
+Zipper|Impact Effect|||
+Double Zipper|Impact Effect|||

@@ -1,0 +1,439 @@
+id|DE|Flug|direkt|Schaden wann|Schaden je Treffer|max|Teilung|Radius px|Rollen|Sprünge|Quote|Lücken
+air0|Luftangriff|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x20|60.0|wo die Markierung liegen bleibt (von oben) [3]|137.5|2||0.5|
+air1|Helikopter-Schlag|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x20|180.0|wo die Markierung liegen bleibt (von oben) [9]|82.5|2||0.33|
+air3|Artillerie|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x25|25.0||385.0|2||1.0|
+area0|Krater|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|30x4|120.0|beim Aufschlag|22.0|||0.38|
+area1|Flächenangriff|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|10x12|120.0|beim Aufschlag|66.0|||0.61|
+area2|Flächenangriff|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|10x15|150.0|beim Aufschlag|88.0||||
+arrow0|Pfeil|parabel|ja|sofort beim Aufschlag|1x80|80.0||22.0|||0.36|
+arrow1|Pfeil und Bogen|parabel|ja|sofort beim Aufschlag|1x80|80.0||23.8|||0.67|
+arrow2|Brandpfeil|parabel|ja|sofort beim Aufschlag|1x80|80.0||25.5|||0.5|
+asteroid0|Asteroiden|parabel|ja|sofort beim Aufschlag|1x18|72.0|gleich beim Abschuss (Salve/Fächer) [4]|60.5|||0.57|
+asteroid1|Kometen|parabel|ja|sofort beim Aufschlag|1x20|100.0|gleich beim Abschuss (Salve/Fächer) [5]|60.5|||0.33|
+asteroid2|Asteroidenhagel|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x30|120.0|wo die Markierung liegen bleibt (von oben) [4]|88.0|2||0.13|
+backroll0|Rückroller|parabel|nein|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x20|20.0||82.5|-1||0.71|
+backroll1|Schwerer Rückroller|parabel|nein|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x40|40.0||137.5|-1||0.64|
+backroll2|Wachsender Rückroller|parabel|nein|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x5|5.0|beim Aufschlag|137.5|-1||0.8|
+banana0|Banane|parabel|ja|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x45 + 1x15|60.0|in der Luft kurz vor dem Aufschlag|77.0|||0.25|
+banana1|Bananensplit|parabel|ja|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x25|50.0|in der Luft kurz vor dem Aufschlag [2]|77.0|||0.69|
+banana2|Bananenstaude|parabel|ja|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x15|75.0|in der Luft kurz vor dem Aufschlag [5]|55.0|||0.5|
+batterram0|Rammbock|parabel|ja|sofort beim Aufschlag|1x50|50.0||55.0|||0.5|
+batterram1|Rammbock-Duo|parabel|ja|sofort beim Aufschlag|1x35|35.0||55.0|||0.11|
+batterram2|Rammtrupp|parabel|ja|sofort beim Aufschlag|1x15|15.0||52.2|||0.5|
+batterram3|Rammtrupp-Duo|parabel|ja|sofort beim Aufschlag|1x10|10.0||55.8||||
+beacon0|Leuchtfeuer|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x20|200.0|wo die Markierung liegen bleibt (von oben) [10]|55.0|2||0.4|
+beacon1|Mega-Leuchtfeuer|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x20|220.0|wo die Markierung liegen bleibt (von oben) [11]|55.0|2||0.5|
+blackhole0|Schwarzes Loch|parabel|ja|sofort beim Aufschlag|4x20|80.0||90.0|||0.25|
+blackhole1|Kosmischer Riss|parabel|ja|sofort beim Aufschlag|4x25|100.0||97.2|||1.0|
+boomerang0|Bumerang|parabel|ja|sofort beim Aufschlag|1x50|50.0||66.0|||0.33|
+boomerang1|Großer Bumerang|parabel|ja|sofort beim Aufschlag|1x60|60.0||110.0|||0.69|
+bounce0|Einmal-Hüpfer|parabel|nein|Sprünge harmlos, Explosion am Ende bzw. bei Panzerkontakt|1x30|30.0||66.0|||0.0|
+bounce1|Dreimal-Hüpfer|parabel|nein|Sprünge harmlos, Explosion am Ende bzw. bei Panzerkontakt|1x45|45.0||66.0||3|0.22|
+bounce2|Fünfmal-Hüpfer|parabel|nein|Sprünge harmlos, Explosion am Ende bzw. bei Panzerkontakt|1x60|60.0||66.0||5|0.38|
+bounce3|Siebenmal-Hüpfer|parabel|nein|Sprünge harmlos, Explosion am Ende bzw. bei Panzerkontakt|1x75|75.0||74.4|||0.0|
+bound0|Hopser|sucht_gegner|nein|1. Aufschlag harmlos – springt dann zum nächsten Gegner und explodiert dort (Gelände, Banden, Portale auf dem Sprungweg werden NICHT beachtet)|1x35|35.0||66.0|||0.83|
+bound1|Zweifach-Hopser|sucht_gegner|nein|1. Aufschlag harmlos – springt dann zum nächsten Gegner und explodiert dort (Gelände, Banden, Portale auf dem Sprungweg werden NICHT beachtet)|1x20|40.0|gleich beim Abschuss (Salve/Fächer) [2]|66.0|||0.71|
+bound2|Dreifach-Hopser|sucht_gegner|nein|1. Aufschlag harmlos – springt dann zum nächsten Gegner und explodiert dort (Gelände, Banden, Portale auf dem Sprungweg werden NICHT beachtet)|1x15|45.0|gleich beim Abschuss (Salve/Fächer) [3]|66.0|||0.69|
+bounsplode0|Hüpfplosion|parabel|ja|sofort beim Aufschlag|9x10|90.0||66.0||9|0.14|
+bounsplode1|Zweifach-Hüpfplosion|parabel|ja|sofort beim Aufschlag|2x7|14.0||60.5||7|0.44|
+bounsplode2|Dreifach-Hüpfplosion|parabel|ja|sofort beim Aufschlag|3x6|18.0||55.0||6|0.82|
+bounstrike0|Hüpfangriff|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x11|88.0|wo die Markierung liegen bleibt (von oben) [8]|22.0|||0.91|Wiki: Aufschlag harmlos, Teile machen Schaden – Planer wertet Aufschlag
+bounstrike1|Hüpfschwall|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x9|108.0|wo die Markierung liegen bleibt (von oben) [12]|64.8|||0.88|Wiki: Aufschlag harmlos, Teile machen Schaden – Planer wertet Aufschlag
+bounstrike2|Hüpfsturm|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x7|112.0|wo die Markierung liegen bleibt (von oben) [16]|69.6|||0.5|Wiki: Aufschlag harmlos, Teile machen Schaden – Planer wertet Aufschlag
+break0|Zerbrecher|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x20|40.0|beim Aufschlag [2]|66.0|||0.2|
+break1|Doppelzerbrecher|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x18|72.0|beim Aufschlag [4]|55.0|||0.67|
+break2|Superzerbrecher|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x15|135.0|beim Aufschlag [9]|63.8|||0.7|
+break3|Zerbrecherkette|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x18|144.0|mehrstufig beim Aufschlag [2, 4, 8]|68.2|||1.0|
+breakermadness0|Zerbrecherwahnsinn|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x6|192.0|mehrstufig beim Aufschlag [2, 4, 8, 16, 32]|44.0|||0.36|
+breakermadness1|Zerbrecherwahn|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x4|256.0|mehrstufig beim Aufschlag [2, 4, 8, 16, 32, 64]|44.0|||0.0|
+build0|Bauarbeiter|parabel|ja|sofort beim Aufschlag|5x12|60.0||88.0|||0.6|
+build1|Mega-Bauarbeiter|parabel|ja|sofort beim Aufschlag|4x18|72.0||132.0|||0.67|
+bulge0|Aufschütter|parabel|ja|sofort beim Aufschlag – baut einen Hügel statt eines Kraters|1x20|20.0||110.0|||0.2|
+bulge1|Großer Aufschütter|parabel|ja|sofort beim Aufschlag – baut einen Hügel statt eines Kraters|1x30|30.0||187.0|||0.85|
+cactus0|Kaktus|parabel|ja|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x10|120.0|in der Luft kurz vor dem Aufschlag [12]|33.0|||0.75|
+cactus1|Kakteenhagel|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x10|240.0|mehrstufig beim Aufschlag [4, 6]|33.0|2||0.73|
+carpetbomb0|Bombenteppich|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x7|105.0|wo die Markierung liegen bleibt (von oben) [15]|154.0|2||0.67|
+carpetbomb1|Riesenbombenteppich|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x7|140.0|wo die Markierung liegen bleibt (von oben) [20]|165.0|2||0.4|
+carpetbomb2|Feuerbomben|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x7|180.0|wo die Markierung liegen bleibt (von oben) [20]|165.0|2||0.55|
+cat0|Katze|parabel|ja|sofort beim Aufschlag|1x40|40.0||88.0|||0.4|
+cat1|Kätzchen|parabel|ja|sofort beim Aufschlag|1x12|120.0|gleich beim Abschuss (Salve/Fächer) [10]|44.0|||0.0|
+cat2|Superkatze|parabel|ja|sofort beim Aufschlag|1x55|55.0||137.5|||0.5|
+cat3|Katzen und Hunde|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x12|168.0|wo die Markierung liegen bleibt (von oben) [14]|26.4|2||0.0|
+chance0|Kleeblatt|parabel|ja|beim Aufschlag, aber Glückssache: Kleeblatt explodiert nur selten (Vierblättrig ~40 %), sonst 5 Schaden|1x5|5.0||110.0|||0.17|
+chance1|Vierblättriges Kleeblatt|parabel|ja|beim Aufschlag, aber Glückssache: Kleeblatt explodiert nur selten (Vierblättrig ~40 %), sonst 5 Schaden|1x5|5.0||132.0|||0.53|
+chicken0|Hähnchenschleuder|parabel|ja|sofort beim Aufschlag|1x22|22.0|gleich beim Abschuss (Salve/Fächer) [3]|60.5|||0.38|
+chicken1|Hähnchenkatapult|parabel|ja|sofort beim Aufschlag|1x22|88.0|gleich beim Abschuss (Salve/Fächer) [4]|60.5|||0.5|
+chicken2|Hähnchenabschuss|parabel|ja|sofort beim Aufschlag|1x22|110.0|gleich beim Abschuss (Salve/Fächer) [5]|60.5|||0.33|
+chopper0|Helikopter|sucht_gegner|nein|Hubschrauber fliegt langsam, beschießt laufend den nächsten Panzer, am Ende Absturz-Explosion|1x4 + 1x20|24.0||48.4||||
+chopper1|Apache|sucht_gegner|nein|Hubschrauber fliegt langsam, beschießt laufend den nächsten Panzer, am Ende Absturz-Explosion|1x5 + 1x25|30.0||63.8||||
+chunk0|Bröckchen|parabel|ja|sofort beim Aufschlag|1x45|45.0||44.0|||0.5|
+chunk1|Brocken|parabel|ja|sofort beim Aufschlag|1x50|50.0||66.0|||0.72|
+cluster0|Bizarrer Klumpen|parabel|ja|Salve aus verschiedenen Geschossen (Schuss, Splitter, Brecher, Einmal-Abpraller; +Roller; +Gräber) mit reduziertem Schaden – jedes Teil hat sein eigenes Verhalten, aus der Nähe am besten|||gleich beim Abschuss (verschiedene Geschosse)|60.5|||0.5|
+cluster1|Absurder Klumpen|parabel|ja|Salve aus verschiedenen Geschossen (Schuss, Splitter, Brecher, Einmal-Abpraller; +Roller; +Gräber) mit reduziertem Schaden – jedes Teil hat sein eigenes Verhalten, aus der Nähe am besten|||gleich beim Abschuss (verschiedene Geschosse)|60.5|||0.57|
+cluster2|Verrückter Klumpen|parabel|ja|Salve aus verschiedenen Geschossen (Schuss, Splitter, Brecher, Einmal-Abpraller; +Roller; +Gräber) mit reduziertem Schaden – jedes Teil hat sein eigenes Verhalten, aus der Nähe am besten|||gleich beim Abschuss (verschiedene Geschosse)|63.8|||0.6|
+count0|Zähler 3000|parabel|ja|sofort beim Aufschlag|1x8 + 1x6|48.0|gleich beim Abschuss (Salve/Fächer) [6]|40.0|||0.33|
+count1|Zähler 4000|parabel|ja|sofort beim Aufschlag|1x5|50.0|gleich beim Abschuss (Salve/Fächer) [10]|43.2|||0.5|
+count2|Zähler 5000|parabel|ja|sofort beim Aufschlag|1x4|60.0|gleich beim Abschuss (Salve/Fächer) [15]|46.4|||0.67|
+count3|Zähler 6000|parabel|ja|sofort beim Aufschlag|1x6 + 1x3|126.0|gleich beim Abschuss (Salve/Fächer) [21]|49.6||||
+crazyball0|Alberne Bälle|parabel|nein|Sprünge harmlos, Explosion am Ende bzw. bei Panzerkontakt|1x7|63.0|gleich beim Abschuss (Salve/Fächer) [9]|33.0|||0.5|Wiki: Aufschlag harmlos, Teile machen Schaden – Planer wertet Aufschlag
+crazyball1|Verrückte Bälle|parabel|nein|Sprünge harmlos, Explosion am Ende bzw. bei Panzerkontakt|1x6|72.0|gleich beim Abschuss (Salve/Fächer) [12]|33.0|||0.93|
+crazyball2|Wahnsinnige Bälle|parabel|nein|Sprünge harmlos, Explosion am Ende bzw. bei Panzerkontakt|1x5|80.0|gleich beim Abschuss (Salve/Fächer) [16]|33.0|||0.86|
+dead0|Tödlicher Fall|sucht_gegner|ja|stoppt senkrecht ÜBER einem Gegner und fällt auf ihn (nur wenn Winkel/Stärke reichen)|1x25|25.0||55.0|||0.33|
+dead1|Tödlicher Aufstieg|sucht_gegner|ja|muss erst unter die Erde, stoppt senkrecht UNTER einem Gegner und steigt in ihn auf|1x35|35.0||55.0|||0.55|
+deceiver0|Verblüffer|parabel|ja|sofort beim Aufschlag|1x100|100.0||50.0|||0.38|
+deceiver1|Täuscher|parabel|ja|sofort beim Aufschlag|1x115|115.0||54.0|||0.67|
+deceiver2|Verwirrer|parabel|ja|sofort beim Aufschlag|1x140|140.0||58.0||||
+dig0|Bagger|parabel|ja|bei JEDEM Aufschlag (springt weiter)|5x12|60.0||55.0|||0.5|
+dig1|Mega-Bagger|parabel|ja|bei JEDEM Aufschlag (springt weiter)|4x18|72.0||66.0|||0.64|
+dig2|Ausgrabung|parabel|ja|bei JEDEM Aufschlag (springt weiter)|4x6|288.0|gleich beim Abschuss (Salve/Fächer) [12]|44.0|||0.64|
+disco0|Diskokugel|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x6|120.0|wo die Markierung liegen bleibt (von oben) [20]|15.4|2||0.93|
+disco1|Dufte Diskokugel|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x25|25.0|wo die Markierung liegen bleibt (von oben) [20]|77.0|2||0.56|
+drill0|Bohrer|parabel|ja|sofort beim Aufschlag|4x14|56.0||66.0|||0.7|
+drill1|Stampfer|parabel|ja|sofort beim Aufschlag|1x20|20.0||110.0|||0.52|
+dropper0|Bombenladung|parabel|nein|lässt am Scheitel der Bahn eine Ladung (60) fallen – der Scheitel muss genau über dem Ziel liegen|1x60|60.0|in der Luft kurz vor dem Aufschlag|66.0|||0.38|Wiki: Aufschlag harmlos, Teile machen Schaden – Planer wertet Aufschlag
+dropper1|Magischer Schauer|parabel|nein|lässt während des ganzen Flugs laufend Ladungen fallen – hoch und stark genau über das Ziel schießen (max 300 auf einen Gegner)||300.0|in der Luft kurz vor dem Aufschlag|66.0|||0.89|
+dualroller0|Dualroller|parabel|ja|sofort beim Aufschlag|1x20|20.0|beim Aufschlag|33.0|0||0.67|
+dualroller1|Verteiler|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x15|135.0|wo die Markierung liegen bleibt (von oben) [9]|33.0|0||0.82|
+fighter0|Kampfjet|sucht_gegner|nein|Jet fliegt wie ein Schuss, am Scheitel feuert er 4 Raketen nacheinander, jede auf den Gegner, der dem Jet gerade am nächsten ist (Hindernisse blocken)|4x20|80.0|am Scheitel (4 Raketen) [4]|88.0|||0.5|
+fighter1|Schwerer Kampfjet|sucht_gegner|nein|Jet fliegt wie ein Schuss, am Scheitel feuert er 4 Raketen nacheinander, jede auf den Gegner, der dem Jet gerade am nächsten ist (Hindernisse blocken)|4x26.5|106.0|am Scheitel (4 Raketen) [4]|88.0|||0.5|
+fire0|Flamme|parabel|ja|beim Aufschlag, aber verzögert|1x3|36.0|gleich beim Abschuss (Salve/Fächer) [12]|70.0|||1.0|
+fire1|Brand|parabel|ja|beim Aufschlag, aber verzögert|2x2|60.0|gleich beim Abschuss (Salve/Fächer) [15]|75.6|||0.78|
+fire2|Inferno|parabel|ja|beim Aufschlag, aber verzögert|2x3|90.0|gleich beim Abschuss (Salve/Fächer) [15]|81.2|||0.54|
+fireworks0|Feuerwerk|parabel|ja|sofort beim Aufschlag|1x8|288.0|gleich beim Abschuss (Salve/Fächer) [36]|33.0|||0.5|
+fireworks1|Großes Finale|parabel|ja|sofort beim Aufschlag|1x8|480.0|gleich beim Abschuss (Salve/Fächer) [60]|33.0|||0.56|
+fireworks2|Pyrotechnik|parabel|ja|sofort beim Aufschlag|1x15|1035.0|in der Luft kurz vor dem Aufschlag [69]|165.0|||0.94|
+fish0|Guppys|parabel|ja|sofort beim Aufschlag|1x10 + 1x1|50.0|mehrstufig beim Aufschlag [5, 5]|2.2|||0.89|
+fish1|Bitterfische|parabel|ja|sofort beim Aufschlag|1x12 + 1x1|60.0|mehrstufig beim Aufschlag [5, 5]|4.4|||0.33|
+fish2|Goldfische|parabel|ja|sofort beim Aufschlag|1x10 + 1x1|80.0|mehrstufig beim Aufschlag [8, 8]|8.8|||0.57|
+fleet0|Flotte|parabel|ja|sofort beim Aufschlag|1x5|55.0|gleich beim Abschuss (Salve/Fächer) [11]|33.0|||0.6|
+fleet1|Große Flotte|parabel|ja|sofort beim Aufschlag|1x4|80.0|gleich beim Abschuss (Salve/Fächer) [20]|33.0|||0.8|
+fleet2|Superflotte|parabel|ja|sofort beim Aufschlag|1x3|81.0|gleich beim Abschuss (Salve/Fächer) [27]|33.0|||0.5|
+fleet3|Geschwader|parabel|ja|sofort beim Aufschlag|1x3|96.0|gleich beim Abschuss (Salve/Fächer) [32]|33.0||||
+flower0|Blume|parabel|ja|sofort beim Aufschlag|15x8|120.0||44.0|||0.45|
+flower1|Blumenstrauß|parabel|ja|sofort beim Aufschlag|8x10|80.0||55.0|||0.75|
+fountain0|Brunnen|parabel|nein|beim Aufschlag entsteht eine Fontäne – Schaden durch die herabfallenden Tropfen in der Nähe|||gleich beim Abschuss (Salve/Fächer) [9]|33.0|||1.0|
+fountain1|Springbrunnen|parabel|nein|beim Aufschlag entsteht eine Fontäne – Schaden durch die herabfallenden Tropfen in der Nähe|||gleich beim Abschuss (Salve/Fächer) [17]|33.0|||0.71|
+fountain2|Rasensprenger|parabel|nein|beim Aufschlag entsteht eine Fontäne – Schaden durch die herabfallenden Tropfen in der Nähe|1x10|120.0|mehrstufig beim Aufschlag [3, 12]|63.8|||0.67|
+frog0|Kaulquappen|parabel|ja|sofort beim Aufschlag|1x7|84.0|gleich beim Abschuss (Salve/Fächer) [12]|22.0|||1.0|
+frog1|Frösche|parabel|ja|sofort beim Aufschlag|1x7|105.0|gleich beim Abschuss (Salve/Fächer) [15]|33.0|||0.5|
+frog2|Ochsenfrösche|parabel|ja|sofort beim Aufschlag|1x7 + 1x40|84.0|gleich beim Abschuss (Salve/Fächer) [12]|55.0|||0.78|
+geo0|Quadrat|parabel|ja|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x30|120.0|in der Luft kurz vor dem Aufschlag [4]|88.0|||0.5|
+geo1|Sechseck|parabel|ja|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x30|180.0|in der Luft kurz vor dem Aufschlag [6]|77.0|||0.5|
+geo2|Achteck|parabel|ja|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x30|240.0|in der Luft kurz vor dem Aufschlag [8]|60.5|||0.56|
+ghost0|Geisterbombe|parabel|ja|sofort beim Aufschlag|1x30|30.0||121.0|||0.62|
+ghost1|Gespenster|parabel|ja|sofort beim Aufschlag|1x8|40.0|gleich beim Abschuss (Salve/Fächer) [5]|220.0|||0.88|
+godrays0|Göttliche Strahlen|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x6|216.0|wo die Markierung liegen bleibt (von oben) [36]|40.0|2||0.4|
+godrays1|Gottheit|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x5|300.0|wo die Markierung liegen bleibt (von oben) [60]|43.2|2||0.73|
+gravits0|Gräberchen|parabel|ja|sofort beim Aufschlag|1x20|80.0|gleich beim Abschuss (Salve/Fächer) [4]|66.0|||0.5|
+gravits1|Gräber|parabel|ja|sofort beim Aufschlag|1x18|108.0|gleich beim Abschuss (Salve/Fächer) [6]|66.0|||0.67|
+gull0|Babymöwe|parabel|ja|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x15|15.0|in der Luft kurz vor dem Aufschlag|165.0|||0.67|
+gull1|Möwe|parabel|ja|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x18|18.0|in der Luft kurz vor dem Aufschlag|192.5|||0.43|
+gull2|Mamamöwe|parabel|ja|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x21|21.0|in der Luft kurz vor dem Aufschlag|220.0|||0.25|
+hidblade0|Versteckte Klinge|parabel|ja|sofort beim Aufschlag|1x40|40.0||35.0||||
+hidblade1|Geheime Klinge|parabel|ja|sofort beim Aufschlag|1x45|45.0||37.8||||
+hidblade2|Verborgene Klinge|parabel|ja|sofort beim Aufschlag|1x50|50.0||40.6|||0.0|
+hive0|Bienenstock|parabel|ja|sofort beim Aufschlag|1x10|120.0|gleich beim Abschuss (Salve/Fächer) [12]|45.0|||0.75|
+hive1|Killerbienen|parabel|ja|sofort beim Aufschlag|1x10|150.0|gleich beim Abschuss (Salve/Fächer) [15]|48.6|||0.6|
+hive2|Wespen|parabel|ja|sofort beim Aufschlag|1x10|180.0|gleich beim Abschuss (Salve/Fächer) [18]|52.2|||0.8|
+horizon0|Horizont|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|10x10|100.0|beim Aufschlag|22.0|||0.4|
+horizon1|Feger|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|30x2|60.0|beim Aufschlag|97.2|||0.5|Wiki: Aufschlag harmlos, Teile machen Schaden – Planer wertet Aufschlag
+hover0|Schwebeball|parabel|ja|sofort beim Aufschlag|1x50|50.0||82.5|||0.25|
+hover1|Schwerer Schwebeball|parabel|ja|sofort beim Aufschlag|1x70|70.0||82.5|||0.14|
+jack0|Kürbislaterne|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|3x3 + 1x40 + 1x10|59.0|mehrstufig [6, 6]|55.0|||0.5|Wiki: Aufschlag harmlos, Teile machen Schaden – Planer wertet Aufschlag
+jack1|Kotzende Kürbislaterne|leuchtkugel|nein|Kürbis spuckt vorher eine Salve Kerne (bremst dabei), danach Explosion||||59.4|2||0.0|
+jackpot0|Jackpot|parabel|ja|sofort beim Aufschlag|1x100|100.0||50.0||||
+jackpot1|Mega-Jackpot|parabel|ja|sofort beim Aufschlag|1x110|110.0||54.0||||
+jackpot2|Ultra-Jackpot|parabel|ja|sofort beim Aufschlag|1x120|120.0||58.0|||0.0|
+jackpot3|Lotterie|parabel|ja|sofort beim Aufschlag|1x130|130.0||62.0||||
+jam0|Gedudel|parabel|ja|sofort beim Aufschlag|1x5|70.0|gleich beim Abschuss (Salve/Fächer) [14]|33.0|||0.8|
+jam1|Mucke|parabel|ja|sofort beim Aufschlag|1x5|85.0|gleich beim Abschuss (Salve/Fächer) [17]|33.0|||0.75|
+jam2|Rock ‘n‘ Roll|parabel|ja|sofort beim Aufschlag|1x5|100.0|gleich beim Abschuss (Salve/Fächer) [20]|69.6|||0.38|
+jump0|Springer|parabel|ja|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x20|40.0|in der Luft kurz vor dem Aufschlag [2]|66.0|||0.29|
+jump1|Dreifach-Springer|parabel|ja|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x20|80.0|in der Luft kurz vor dem Aufschlag [4]|66.0|||0.36|
+kamikaze0|Kamikaze|leuchtkugel|nein|nach der Markierung Kugelhagel von oben (je 15), danach stürzt das Flugzeug in der Nähe ab|1x15|15.0||110.0|||0.33|
+kamikaze1|Selbstmordattentäter|leuchtkugel|nein|nach der Markierung Kugelhagel von oben (je 15), danach stürzt das Flugzeug in der Nähe ab|1x15|15.0||110.0|||0.6|
+laserbeam0|Laser|durch_gelände|ja|nur beim Kontakt mit einem Gegner (Gelände egal)|1x65|65.0||25.0||||
+laserbeam1|Großer Laser|durch_gelände|ja|nur beim Kontakt mit einem Gegner (Gelände egal)|1x70|70.0||27.0||||
+laserbeam2|Ultra-Laser|durch_gelände|ja|nur beim Kontakt mit einem Gegner (Gelände egal)|1x75|75.0||29.0||||
+laserbeam3|Mega-Laser|durch_gelände|ja|nur beim Kontakt mit einem Gegner (Gelände egal)|1x80|80.0||31.0||||
+madbirds0|Wütende Vögel|parabel|ja|sofort beim Aufschlag|1x40|40.0||99.0|||0.75|
+madbirds1|Verärgerte Vögel|parabel|ja|roter Vogel (30) direkt, dann blauer Vogel, der sich in 3 teilt|||in der Luft kurz vor dem Aufschlag|99.0|||0.5|
+madbirds2|Zornige Vögel|parabel|ja|roter Vogel (20), blauer Vogel (3x10), gelber Vogel (40) nacheinander|1x20 + 3x10 + 1x40|90.0|in der Luft kurz vor dem Aufschlag|121.0|||0.88|
+magnet0|Magnete|parabel|ja|sofort beim Aufschlag|1x14|154.0|gleich beim Abschuss (Salve/Fächer) [11]|33.0|||1.0|
+magnet1|Magnetoide|sucht_gegner|ja|sofort beim Aufschlag|1x3|60.0|gleich beim Abschuss (Salve/Fächer) [20]|33.0||||
+minion0|Lakaien|parabel|nein|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x10|40.0|gleich beim Abschuss (Salve/Fächer) [4]|33.0|||0.44|Wiki: Roller – Planer rechnet kein Rollen; Wiki: Aufschlag harmlos, Teile machen Schaden – Planer wertet Aufschlag
+minion1|Lakaienhorde|parabel|nein|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x10|60.0|gleich beim Abschuss (Salve/Fächer) [6]|33.0|||0.79|Wiki: Roller – Planer rechnet kein Rollen; Wiki: Aufschlag harmlos, Teile machen Schaden – Planer wertet Aufschlag
+mole0|Maulwurfshügel|parabel|ja|beim Aufschlag entsteht ein Maulwurfshügel/Maulwurf, der Schaden in der Nähe macht|1x50|50.0||110.0|||0.31|
+mole1|Maulwürfe|parabel|?|beim Aufschlag entstehen 3 Maulwürfe, die je 25 Schaden machen|3x25|75.0|gleich beim Abschuss (Salve/Fächer) [3]|99.0|||0.33|
+money0|Fette Kohle|parabel|ja|sofort beim Aufschlag|1x7|70.0|gleich beim Abschuss (Salve/Fächer) [10]|40.0|||0.25|
+money1|Dollarnoten|parabel|ja|sofort beim Aufschlag|1x6|90.0|gleich beim Abschuss (Salve/Fächer) [15]|43.2||||
+money2|Geldregen|parabel|ja|sofort beim Aufschlag|1x5|100.0|gleich beim Abschuss (Salve/Fächer) [20]|46.4||||
+moons0|Monde|parabel|ja|sofort beim Aufschlag|1x22|110.0|gleich beim Abschuss (Salve/Fächer) [5]|66.0|||0.36|
+moons1|Orbitale|parabel|ja|sofort beim Aufschlag|1x17|153.0|gleich beim Abschuss (Salve/Fächer) [9]|66.0|||0.22|
+multiball0|III-Ball|parabel|ja|sofort beim Aufschlag|1x20|60.0|gleich beim Abschuss (Salve/Fächer) [3]|66.0|||1.0|
+multiball1|V-Ball|parabel|ja|sofort beim Aufschlag|1x20|100.0|gleich beim Abschuss (Salve/Fächer) [5]|55.0|||0.67|
+multiball2|XI-Ball|parabel|ja|sofort beim Aufschlag|1x10|110.0|gleich beim Abschuss (Salve/Fächer) [11]|44.0|||0.67|
+multiball3|XXV-Ball|parabel|ja|sofort beim Aufschlag|1x6|150.0|gleich beim Abschuss (Salve/Fächer) [25]|68.2|||0.33|
+nade0|Granate|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x50|50.0||88.0|2|4|0.43|
+nade1|Trinate|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x25 + 3x25|100.0||55.0|2||0.6|
+nade2|Multinate|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x20 + 5x20|120.0||55.0|2||0.7|
+nade3|Granatenhagel|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|14x8 + 1x50|162.0||132.0|2||0.62|
+napalm0|Napalm|parabel|ja|zerplatzt kurz vor dem Boden in 11 Flammen (Schrotfächer)|||in der Luft kurz vor dem Aufschlag [11]|80.0|||0.7|
+napalm1|Heftiges Napalm|parabel|ja|zerplatzt kurz vor dem Boden in 11 Flammen (Schrotfächer)|||in der Luft kurz vor dem Aufschlag [11]|86.4|||1.0|
+napalm2|Feuersturm|leuchtkugel|ja|zerplatzt kurz vor dem Boden in 11 Flammen (Schrotfächer)|1x6|12.0|in der Luft kurz vor dem Aufschlag [11]|66.0|2||0.53|
+needle0|Nadelwerfer|parabel|ja|sofort beim Aufschlag|1x10|150.0|gleich beim Abschuss (Salve/Fächer) [15]|35.0|||0.55|
+needle1|Dual-Nadelwerfer|parabel|ja|sofort beim Aufschlag|1x10|200.0|gleich beim Abschuss (Salve/Fächer) [20]|37.8|||0.79|
+nuke0|Atombombe|parabel|ja|sofort beim Aufschlag|1x80|80.0||121.0|||0.5|
+nuke1|Mega-Atombombe|parabel|ja|sofort beim Aufschlag|1x100|100.0||154.0|||1.0|
+palm0|Palme|parabel|ja|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x15|75.0|in der Luft kurz vor dem Aufschlag [5]|33.0|||0.36|
+palm1|Doppelpalme|parabel|ja|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x12|120.0|in der Luft kurz vor dem Aufschlag [10]|33.0|||0.54|
+palm2|Dreierpalme|parabel|ja|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x10|150.0|in der Luft kurz vor dem Aufschlag [15]|33.0|||0.67|
+partition0|Zwischenwand|sucht_gegner|ja|sofort beim Aufschlag|6x10|60.0|||||0.64|
+partition1|Raumteiler|sucht_gegner|ja|sofort beim Aufschlag|6x11|66.0|||||0.78|
+penetrate0|Eindringling|parabel|ja|sofort beim Aufschlag|1x20|100.0|beim Aufschlag [5]|60.5|||0.42|
+penetrate1|Eindringling v2|parabel|ja|sofort beim Aufschlag|1x20|140.0|gleich beim Abschuss (Salve/Fächer) [7]|60.5|||0.38|
+pinata0|Pinata|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x6|96.0|wo die Markierung liegen bleibt (von oben) [16]|33.0|2||0.6|
+pinata1|Fiesta|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x5|50.0|mehrstufig beim Aufschlag [3, 10]|33.0|2||0.54|
+ping0|Mini-Pinger|parabel|ja|Salve kleiner Geschosse in ZUFÄLLIGEN Winkeln, windanfällig – Glückssache|1x10|30.0|gleich beim Abschuss (Salve/Fächer) [3]|33.0|||0.4|
+ping1|Pinger|parabel|ja|Salve kleiner Geschosse in ZUFÄLLIGEN Winkeln, windanfällig – Glückssache|||mehrstufig beim Aufschlag [3, 3]|33.0|||0.75|
+ping2|Pingflut|parabel|ja|Salve kleiner Geschosse in ZUFÄLLIGEN Winkeln, windanfällig – Glückssache|||mehrstufig beim Aufschlag [3, 3]|33.0|||0.43|
+pinpoint0|Nadelspitzen|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x4|60.0|wo die Markierung liegen bleibt (von oben) [15]|6.6|2||0.12|
+pinpoint1|Nadeln|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x4|80.0|wo die Markierung liegen bleibt (von oben) [20]|13.2|2||0.12|
+pinpoint2|Stifte und Nadeln|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x4|100.0|wo die Markierung liegen bleibt (von oben) [25]|13.2|2||0.0|
+pixel0|Pixel|parabel|ja|sofort beim Aufschlag|1x35|35.0||88.0|||0.75|
+pixel1|Megapixel|parabel|ja|sofort beim Aufschlag|1x40|40.0||88.0|||0.5|
+pixel2|Superpixel|parabel|ja|sofort beim Aufschlag|1x45|45.0||88.0|||0.83|
+pixel3|Ultrapixel|parabel|ja|sofort beim Aufschlag|1x50|50.0||88.0|||0.4|
+popcorn0|Körner|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x8|120.0|wo die Markierung liegen bleibt (von oben) [15]|55.0|2||0.4|
+popcorn1|Popcorn|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x1|15.0|wo die Markierung liegen bleibt (von oben) [15]|59.4|2||0.54|
+popcorn2|Verbranntes Popcorn|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x2|30.0|wo die Markierung liegen bleibt (von oben) [15]|63.8|2||1.0|
+portal0|Portal Gun|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x50|50.0|beim Aufschlag|88.0|||0.64|
+portal1|ASHPD|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x60|60.0|beim Aufschlag|88.0|||0.25|
+quake0|Erdbeben|global|ja|sofort ohne Zielen: trifft ALLE Gegner auf der Karte (auch durch Schilde), Mega-Beben auch dich selbst|1x10|10.0||90.0||||
+quake1|Mega-Beben|global|ja|sofort ohne Zielen: trifft ALLE Gegner auf der Karte (auch durch Schilde), Mega-Beben auch dich selbst|1x15|15.0||97.2|||1.0|
+quicksand0|Treibsand|unterirdisch|nein|viele Sandkörner fliegen durchs Gelände und explodieren unterirdisch – Schaden an Panzern darüber (je 3)|30x3|90.0|gleich beim Abschuss (Salve/Fächer) [30]|33.0|||0.68|Wiki: Aufschlag harmlos, Teile machen Schaden – Planer wertet Aufschlag
+quicksand1|Wüste|unterirdisch|nein|viele Sandkörner fliegen durchs Gelände und explodieren unterirdisch – Schaden an Panzern darüber (je 3)|35x3|105.0|gleich beim Abschuss (Salve/Fächer) [35]|38.5|||0.5|
+rain0|Regen|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x3|90.0|wo die Markierung liegen bleibt (von oben) [30]|70.0|2||0.57|
+rain1|Hagel|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x7|105.0|wo die Markierung liegen bleibt (von oben) [15]|75.6|2||0.5|
+rainbow0|Regenbogen|durch_gelände|ja|nur beim Kontakt mit einem Gegner (Gelände egal)|1x10|60.0|gleich beim Abschuss (Salve/Fächer) [6]|8.8|||0.42|
+rainbow1|Mega-Regenbogen|durch_gelände|ja|nur beim Kontakt mit einem Gegner (Gelände egal)|1x20|120.0|gleich beim Abschuss (Salve/Fächer) [6]|22.0|||0.39|
+rampage0|Wutanfall|parabel|ja|sofort beim Aufschlag|1x15|60.0|gleich beim Abschuss (Salve/Fächer) [4]|60.0||||
+rampage1|Randale|parabel|ja|sofort beim Aufschlag|1x15|90.0|gleich beim Abschuss (Salve/Fächer) [6]|64.8||||
+rapid0|Schnellfeuer|parabel|ja|sofort beim Aufschlag|1x5|50.0|gleich beim Abschuss (Salve/Fächer) [10]|44.0|||0.25|
+rapid1|Schrotflinte|parabel|ja|sofort beim Aufschlag|1x6|84.0|gleich beim Abschuss (Salve/Fächer) [14]|44.0|||0.6|
+rapid2|Geschosssalven|parabel|ja|sofort beim Aufschlag|1x7|42.0|mehrstufig beim Aufschlag [3, 6]|11.0|||0.82|
+rapid3|Repetiergeschütz|parabel|ja|sofort beim Aufschlag|1x4|160.0|gleich beim Abschuss (Salve/Fächer) [40]|6.6|||0.8|
+ringer0|Ringer|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x40|40.0|beim Aufschlag|77.0|||0.4|
+ringer1|Schwerer Ringer|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x50|50.0|beim Aufschlag|154.0|||0.88|
+ringer2|Olympischer Ringer|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|5x15|75.0|beim Aufschlag|110.0|||0.56|
+rock0|Stein|parabel|ja|sofort beim Aufschlag|1x20|58.0||60.5|||0.5|
+rock1|Felsbrocken|parabel|ja|sofort beim Aufschlag|1x28|110.0||60.5|||0.5|
+rock2|Feuerball|parabel|ja|springt wie ein Stein, Schaden bei JEDEM Aufschlag, hinterlässt jedes Mal Feuer (Zusatzschaden)||186.0||66.0|||0.79|
+roll0|Roller|parabel|nein|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x20|20.0||33.0|1||0.5|
+roll1|Schwerer Roller|parabel|nein|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x40|40.0||66.0|1||0.78|
+roll2|Wachsender Roller|parabel|nein|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x48|48.0||55.0|1||0.67|
+salt0|Pfeffer|parabel|ja|sofort beim Aufschlag|1x3|30.0|gleich beim Abschuss (Salve/Fächer) [10]|11.0|||0.5|
+salt1|Salz und Pfeffer|parabel|ja|sofort beim Aufschlag|1x3 + 1x2|30.0|mehrstufig beim Aufschlag [20, 10, 10]|11.0|||0.57|
+satellite0|Satellit|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x50|50.0||88.0|2||0.23|
+satellite1|UFO|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x50|50.0||110.0|2||0.33|
+sawblade0|Sägeblatt|parabel|nein|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x30|30.0||45.0|1||0.75|
+sawblade1|Schlitzsäge|parabel|nein|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x35|35.0||48.6|1||0.6|
+sawblade2|Diamantsäge|parabel|nein|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x40|40.0||52.2|1||0.82|
+shadow0|Schatten|parabel|ja|sofort beim Aufschlag|1x40|40.0||121.0|||0.75|
+shadow1|Finsterschatten|parabel|ja|sofort beim Aufschlag|1x45|45.0||143.0|||0.86|
+shadow2|Todesschatten|parabel|ja|sofort beim Aufschlag|1x50|50.0||165.0|||0.54|
+shank0|Messer|gerade|ja|Klinge kommt aus dem Rohr, geht durchs Gelände, trifft jeden Gegner auf der Linie – aber nur in kurzer Reichweite (Messer ~29, Dolch ~46, Schwert ~63 PU)|1x80|80.0||63.8||||Wiki: Straight Shot – Planer rechnet mit Schwerkraft
+shank1|Dolch|gerade|ja|Klinge kommt aus dem Rohr, geht durchs Gelände, trifft jeden Gegner auf der Linie – aber nur in kurzer Reichweite (Messer ~29, Dolch ~46, Schwert ~63 PU)|1x80|80.0||101.2||||Wiki: Straight Shot – Planer rechnet mit Schwerkraft
+shank2|Schwert|gerade|ja|Klinge kommt aus dem Rohr, geht durchs Gelände, trifft jeden Gegner auf der Linie – aber nur in kurzer Reichweite (Messer ~29, Dolch ~46, Schwert ~63 PU)|1x80|80.0||138.6|||0.0|Wiki: Straight Shot – Planer rechnet mit Schwerkraft
+shell1|Schockpanzer-Trio|parabel|nein|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x15|45.0|gleich beim Abschuss (Salve/Fächer) [3]|59.4|||1.0|Wiki: Roller – Planer rechnet kein Rollen
+shockwave0|Schockwelle|sucht_gegner|ja|geht vom EIGENEN Panzer aus, trifft Panzer in Reichweite und springt über Panzer (auch tote) als Kette weiter – 40 je Panzer, mehrere Ziele möglich|1x40|40.0||187.0||||
+shockwave1|Schallwelle|sucht_gegner|ja|geht vom EIGENEN Panzer aus, trifft Panzer in Reichweite und springt über Panzer (auch tote) als Kette weiter – 40 je Panzer, mehrere Ziele möglich|1x40|40.0||209.0||||
+shot0|Schuss|parabel|ja|sofort beim Aufschlag|1x10|10.0||44.0|||0.5|
+shot1|Großer Schuss|parabel|ja|sofort beim Aufschlag|1x20|20.0||57.2|||1.0|
+shot2|Heftiger Schuss|parabel|ja|sofort beim Aufschlag|1x30|30.0||81.4|||0.0|
+shot3|Massiver Schuss|parabel|ja|sofort beim Aufschlag|1x40|40.0||107.8|||0.83|
+shrap0|Splittergranate|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x10|300.0|wo die Markierung liegen bleibt (von oben) [30]|27.5|2||0.46|
+shrap1|Schreddergranate|parabel|ja|sofort beim Aufschlag|1x10|400.0|gleich beim Abschuss (Salve/Fächer) [40]|27.5|||0.39|
+skeet0|Tontaubenschießen|parabel|ja|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x10|210.0|mehrstufig [3, 7, 21]|33.0|||0.0|
+skeet1|Olympisches Tontaubenschießen|parabel|ja|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x10|270.0|mehrstufig [3, 9, 27]|33.0||||
+skel0|Schädelschuss|parabel|ja|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x20|20.0|in der Luft kurz vor dem Aufschlag [3]|60.5|||0.0|
+skel1|Skelett|parabel|ja|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x10|10.0|in der Luft kurz vor dem Aufschlag [7]|49.5||||
+snake0|Schlange|parabel|ja|sofort beim Aufschlag|15x10|150.0||33.0|||0.64|
+snake1|Python|parabel|ja|sofort beim Aufschlag|25x10|250.0||44.0|||0.38|
+snake2|Kobra|parabel|ja|sofort beim Aufschlag|35x10|350.0||44.0|||0.71|
+snipe0|Sniper|parabel|ja|sofort beim Aufschlag|1x100|100.0||25.0|||0.0|
+snipe1|Sub-Sniper|parabel|ja|sofort beim Aufschlag|1x120|120.0||27.0|||0.5|
+snipe2|SmartSnipe|sucht_gegner|ja|sofort beim Aufschlag|1x100|100.0||29.0|||0.5|
+snow0|Schneeball|parabel|nein|Sprünge harmlos, Explosion am Ende bzw. bei Panzerkontakt|1x5|5.0||55.0|||0.38|
+snow1|Schneesturm|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|3x5|15.0||59.4|||0.58|
+spaz0|Zuckung|parabel|ja|sofort beim Aufschlag|1x79|79.0||220.0|||0.0|
+spaz1|Spasmus|parabel|ja|sofort beim Aufschlag|1x89|89.0||242.0|||0.33|
+spaz2|Fantasmus|parabel|ja|sofort beim Aufschlag|1x99|99.0||264.0|||0.56|
+spider0|Spinne|parabel|ja|sofort beim Aufschlag|1x25|300.0|mehrstufig beim Aufschlag [1, 3, 6, 12]|45.0|||1.0|
+spider1|Tarantel|parabel|ja|sofort beim Aufschlag|1x20|360.0|mehrstufig beim Aufschlag [1, 3, 9, 18]|48.6|||0.71|
+spider2|Opa Langbein|parabel|ja|sofort beim Aufschlag|1x22|550.0|mehrstufig beim Aufschlag [1, 5, 25]|52.2|||0.82|
+spider3|Schwarze Witwe|parabel|ja|sofort beim Aufschlag|1x14|504.0|mehrstufig beim Aufschlag [1, 3, 9, 18, 36]|55.8|||0.86|
+spike0|Dornen|parabel|ja|sofort beim Aufschlag|1x20|120.0|beim Aufschlag [6]|55.0|||0.57|
+spike1|Superdornen|parabel|ja|sofort beim Aufschlag|1x20|200.0|gleich beim Abschuss (Salve/Fächer) [10]|55.0|||0.44|
+split0|Spalter|parabel|ja|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x20|40.0|in der Luft kurz vor dem Aufschlag [2]|110.0|||0.86|
+split1|Doppelspalter|parabel|ja|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x18|72.0|in der Luft kurz vor dem Aufschlag [4]|82.5|||1.0|
+split2|Super-Spalter|parabel|ja|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x15|135.0|in der Luft kurz vor dem Aufschlag [9]|55.0|||0.57|
+split3|Spalterkette|parabel|ja|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x18|144.0|mehrstufig beim Aufschlag [2, 4, 8]|66.0|||0.4|
+spotter0|Aufklärer|parabel|ja|sofort beim Aufschlag|1x6|96.0|gleich beim Abschuss (Salve/Fächer) [16]|35.0|||0.55|
+spotter1|Aufklärer XL|parabel|ja|sofort beim Aufschlag|1x6|114.0|gleich beim Abschuss (Salve/Fächer) [19]|37.8|||0.43|
+spotter2|Aufklärer XXL|parabel|ja|sofort beim Aufschlag|1x6|132.0|gleich beim Abschuss (Salve/Fächer) [22]|40.6|||0.65|
+sprout0|Keimling|parabel|ja|Aufschlag + je 4 Teile fliegen zu beiden Seiten raus und explodieren beim Landen (Wind!)|||beim Aufschlag [8]|33.0|||0.82|
+sprout1|Blüte|parabel|ja|wie Keimling, am Scheitel der Teile kommt eine zweite Welle – mehr Schaden, weiter im Wind|||beim Aufschlag, dann am Scheitel der Teile [8, 16]|44.0|||0.73|
+star0|Sternenfeuer|parabel|ja|sofort beim Aufschlag|1x18|108.0|gleich beim Abschuss (Salve/Fächer) [6]|33.0|||0.5|
+star1|Sternschnuppe|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x110|110.0||99.0|2||0.39|
+static0|Störung|sucht_gegner|ja|sofort beim Aufschlag|1x25|25.0||110.0|||0.33|
+static1|Störungskombi|sucht_gegner|ja|sofort beim Aufschlag|1x25|25.0||110.0|||0.75|
+static2|Störungskette|sucht_gegner|ja|sofort beim Aufschlag|1x25|25.0||110.0|||0.62|
+stickybomb0|Haftbombe|parabel|ja|sofort beim Aufschlag|1x30|30.0||110.0|||0.5|
+stickybomb1|Haftbomben Trio|parabel|ja|sofort beim Aufschlag|1x20|60.0|gleich beim Abschuss (Salve/Fächer) [3]|110.0|||0.5|
+stickybomb2|Minenleger|parabel|ja|sofort beim Aufschlag|1x20|20.0||110.0|||0.33|
+stickybomb3|Haftbomben-Regen|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|9x20|180.0||44.0|2||0.0|
+storm0|Blitz|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x30|30.0||60.0|2||0.71|
+storm1|Blitze|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x20|60.0|wo die Markierung liegen bleibt (von oben) [3]|64.8|2||0.67|
+stream0|Strom|parabel|ja|sofort beim Aufschlag|1x4|80.0|gleich beim Abschuss (Salve/Fächer) [20]|50.0|||0.0|
+stream1|Bach|parabel|ja|sofort beim Aufschlag|1x6|120.0|gleich beim Abschuss (Salve/Fächer) [20]|54.0|||0.83|
+stream2|Fluss|parabel|ja|sofort beim Aufschlag|1x8|160.0|gleich beim Abschuss (Salve/Fächer) [20]|58.0|||0.67|
+stream3|Tsunami|parabel|ja|sofort beim Aufschlag|1x3|144.0|gleich beim Abschuss (Salve/Fächer) [48]|62.0|||0.67|
+strobe0|Blitzer|parabel|ja|sofort beim Aufschlag|1x4|4.0||121.0|||0.29|
+strobe1|Strobo|parabel|ja|sofort beim Aufschlag|1x4|4.0||154.0|||0.67|
+strobe2|Rave|parabel|ja|sofort beim Aufschlag|1x4|4.0||181.5|||0.89|
+summon0|Beschwörer|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x10|100.0|beim Aufschlag [10]|40.0||||Wiki: Aufschlag harmlos, Teile machen Schaden – Planer wertet Aufschlag
+summon1|Magier|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x6|120.0|beim Aufschlag [20]|43.2||||
+sunburst0|Sonnensalve|parabel|ja|sofort beim Aufschlag|1x8|120.0|mehrstufig beim Aufschlag [24, 1, 15]|55.0|||0.43|
+sunburst1|Sonneneruption|gerade|ja|Strahlen fliegen gerade bis zum Treffer, prallen am Rand ab; zusätzlich Funken weit hinaus|||mehrstufig beim Aufschlag [24, 1, 15]|59.4|||0.46|Wiki: Straight Shot – Planer rechnet mit Schwerkraft
+superball0|Flummi|parabel|nein|Sprünge harmlos, Explosion am Ende bzw. bei Panzerkontakt|1x100|100.0||88.0|||0.33|
+superball1|Superflummi|parabel|nein|Sprünge harmlos, Explosion am Ende bzw. bei Panzerkontakt|1x140|140.0||88.0|||0.12|
+sync0|Synchros|parabel|ja|Schwarm grüner Geschosse hält kurz vor dem Boden in der Luft an, bis alle stehen, dann fallen alle zusammen weiter (je 10)|1x10|120.0|gleich beim Abschuss (Salve/Fächer) [12]|45.0|||0.47|
+sync1|Super-Synchros|parabel|ja|Schwarm grüner Geschosse hält kurz vor dem Boden in der Luft an, bis alle stehen, dann fallen alle zusammen weiter (je 10)|1x10|160.0|gleich beim Abschuss (Salve/Fächer) [16]|48.6|||0.81|
+tangent0|Tangentenschuss|parabel|ja|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x20|20.0|in der Luft kurz vor dem Aufschlag|66.0|||0.87|
+tangent1|Tangentenangriff|parabel|ja|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x20|20.0|in der Luft kurz vor dem Aufschlag|66.0|||0.5|
+tangent2|Tangentensturmangriff|parabel|ja|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x20|20.0|in der Luft kurz vor dem Aufschlag|66.0|||0.0|
+terra0|Plätter|parabel|ja|sofort beim Aufschlag|1x20|20.0||143.0|||0.73|
+terra1|Wand|parabel|ja|sofort beim Aufschlag|1x35|35.0||33.0|||0.57|
+terra2|Festung|parabel|ja|sofort beim Aufschlag|1x40|40.0||110.0|||0.58|
+terra3|Trichter|parabel|ja|sofort beim Aufschlag|1x20|20.0||176.0||||
+through0|Muskete|parabel|ja|Kugeln fliegen durchs Gelände und machen nur an Gegnern Schaden|1x15|120.0|gleich beim Abschuss (Salve/Fächer) [8]|22.0||||
+through1|Donnerbüchse|parabel|ja|Kugeln fliegen durchs Gelände und machen nur an Gegnern Schaden|1x15|180.0|gleich beim Abschuss (Salve/Fächer) [12]|22.0|||0.0|
+throwstar0|Wurfstern|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x20|160.0|beim Aufschlag [8]|33.0|||0.69|
+throwstar1|Multistern|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x20|200.0|beim Aufschlag [10]|33.0|||0.44|
+throwstar2|Ninja|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x20|240.0|beim Aufschlag [12]|33.0|||0.7|
+train0|Zug|parabel|nein|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x7|56.0|gleich beim Abschuss (Salve/Fächer) [8]|60.0|1||0.78|
+train1|Schnellzug|parabel|nein|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x6|72.0|gleich beim Abschuss (Salve/Fächer) [12]|64.8|1||0.61|
+travel0|Reisende|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x8|40.0|beim Aufschlag [5]|45.0|||0.89|
+travel1|Plünderer|parabel|ja|sofort beim Aufschlag|1x5|50.0|gleich beim Abschuss (Salve/Fächer) [10]|48.6|||0.75|
+tunnel0|Tunneler|parabel|ja|sofort beim Aufschlag|1x30|30.0||88.0|||1.0|
+tunnel1|Torpedos|parabel|ja|sofort beim Aufschlag|1x11|99.0|gleich beim Abschuss (Salve/Fächer) [9]|66.0|||0.6|
+tunnel2|Tunnelsalve|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x20|180.0|wo die Markierung liegen bleibt (von oben) [9]|55.0|2||0.56|
+tunnel3|Mega-Tunneler|parabel|ja|sofort beim Aufschlag|1x60|60.0||165.0|||0.14|
+turret0|Mini-Geschütz|sucht_gegner|nein|baut beim Aufschlag ein Geschütz, das 3 Salven à 5 Schuss auf den nächsten Gegner feuert (ungenau)||||88.0|||0.64|
+turret1|Geschützmeute|sucht_gegner|nein|baut 3 Mini-Geschütze (je etwas schwächer) – nah an einem Gegner oder an 3 verteilten Gegnern|||gleich beim Abschuss (Salve/Fächer) [3]|88.0|||0.62|Wiki: Aufschlag harmlos, Teile machen Schaden – Planer wertet Aufschlag
+twink0|Glänzer|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x5|75.0|beim Aufschlag [15]|50.0|||0.43|
+twink1|Funkler|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x7|119.0|beim Aufschlag [17]|54.0|||0.67|
+twink2|Knisterer|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x9|171.0|beim Aufschlag [19]|58.0|||0.71|
+v0|Kleines V|parabel|ja|sofort beim Aufschlag|1x15|90.0|gleich beim Abschuss (Salve/Fächer) [6]|66.0|||0.75|
+v1|Fliegendes V|parabel|ja|sofort beim Aufschlag|1x15|150.0|gleich beim Abschuss (Salve/Fächer) [10]|66.0|||0.77|
+volcano0|Vulkan|parabel|ja|sofort beim Aufschlag|1x20|20.0|gleich beim Abschuss (Salve/Fächer) [6]|165.0|||1.0|
+volcano1|Eruption|parabel|ja|sofort beim Aufschlag|1x20|20.0|gleich beim Abschuss (Salve/Fächer) [10]|165.0|||1.0|
+waterballoons0|Wasserbombe|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x8|80.0|mehrstufig [1, 10]|55.0|2||0.29|
+waterballoons1|Wasserbomben-Trio|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x7|70.0|mehrstufig [3, 10]|59.4|2||1.0|
+waterballoons2|Wasserschlacht|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x6|30.0|mehrstufig [10, 5]|63.8|2||0.6|
+witch0|Böse Hexe|parabel|ja|sofort beim Aufschlag|1x66|66.0||77.0|||0.43|
+witch1|Hexenbesen|parabel|ja|sofort beim Aufschlag|1x77 + 1x11|88.0|gleich beim Abschuss (Salve/Fächer) [3]|77.0|||0.44|
+witch2|Ghule|parabel|ja|sofort beim Aufschlag|1x110 + 1x22 + 1x11|143.0|gleich beim Abschuss (Salve/Fächer) [5]|77.0|||0.64|
+x0|X-Angriff|parabel|ja|sofort beim Aufschlag|1x8|104.0|gleich beim Abschuss (Salve/Fächer) [13]|38.5|||0.5|
+x1|O-Angriff|parabel|ja|sofort beim Aufschlag|1x10|160.0|gleich beim Abschuss (Salve/Fächer) [16]|38.5|||0.71|
+yinyang0|Yin Yang|parabel|ja|sofort beim Aufschlag|1x20|40.0|gleich beim Abschuss (Salve/Fächer) [2]|66.0|||0.53|
+yinyang1|Yin Yang Yong|durch_gelände|ja|nur beim Kontakt mit einem Gegner (Gelände egal)|1x20|60.0|gleich beim Abschuss (Salve/Fächer) [3]|66.0|||0.59|Wiki: Enemy Impact – Planer lässt Gelände stoppen
+zip0|Zipper|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|8x4|32.0|beim Aufschlag|121.0|||0.6|
+zip1|Doppelzipper|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|16x2|32.0|beim Aufschlag|165.0|||0.33|
+zip2|Zipper-Quartett|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|16x2 + 8x1|40.0|beim Aufschlag|58.0|||0.4|
+bfg0|BFG-IOOO|parabel|ja|sofort beim Aufschlag|1x60|60.0||66.0|||0.23|
+wander0|Wanderer|parabel|nein|wandert nach der Landung ein paar Sekunden zufällig herum, dann kleine Explosion – Glückssache|1x100|100.0||50.0|||0.22|
+wander1|Double Wanderer|parabel|nein|wandert nach der Landung ein paar Sekunden zufällig herum, dann kleine Explosion – Glückssache|2x55|110.0|beim Aufschlag|54.0|||0.4|
+bumper1|Bumper Array|parabel|ja|Geschosse fliegen gespiegelt ZU DIR zurück und prallen kurz vor deinem Panzer an einer unsichtbaren Einmal-Bande ab – erst dann treffen sie|1x12|168.0|gleich beim Abschuss (Salve/Fächer) [14]|60.5|||1.0|
+radar0|Radar|sucht_gegner|nein|fliegt normal und scannt mit einer weißen Linie; trifft die Linie einen Gegner, haftet eine grüne Kugel an ihm und explodiert nach wenigen Sekunden|1x50|50.0||72.6|||1.0|
+botherer0|Botherer|sucht_gegner|ja|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x1|30.0|in der Luft kurz vor dem Aufschlag [30]|55.0|||0.5|
+restrictedbar0|Restricted Bar|parabel|ja|sofort beim Aufschlag|1x0|||50.0|||0.57|
+zweitausendzwoelf0|2012|leuchtkugel|nein|Leuchtkugel: 3 Blitze + Flammen + Asteroiden von oben, wo die Markierung liegen bleibt||||88.0|2||0.67|
+tormentor0|Tormentor|sucht_gegner|ja|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x1|1.0|in der Luft kurz vor dem Aufschlag [40]|55.0|||0.43|
+punisher0|Punisher|sucht_gegner|ja|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x1|1.0|in der Luft kurz vor dem Aufschlag [60]|55.0|||0.67|
+acidrain0|Acid Rain|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x3|60.0|wo die Markierung liegen bleibt (von oben) [20]|45.0|2||0.67|
+acidrain1|Acid Hail|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x3|33.0|wo die Markierung liegen bleibt (von oben) [11]|48.6|2||1.0|
+air4|AC-130|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x30|90.0|wo die Markierung liegen bleibt (von oben) [3]|137.5|2||0.5|
+bfg1|BFG-9000|parabel|ja|sofort beim Aufschlag|1x80|80.0||77.0|||0.0|
+build2|Construction|parabel|ja|sofort beim Aufschlag|6x4|48.0|gleich beim Abschuss (Salve/Fächer) [12]||||0.78|
+bumper0|Bumper Bombs|parabel|ja|Geschosse fliegen gespiegelt ZU DIR zurück und prallen kurz vor deinem Panzer an einer unsichtbaren Einmal-Bande ab – erst dann treffen sie|1x12|144.0|gleich beim Abschuss (Salve/Fächer) [12]|71.5|||0.5|
+bumper2|Bumper Assault|parabel|ja|Geschosse fliegen gespiegelt ZU DIR zurück und prallen kurz vor deinem Panzer an einer unsichtbaren Einmal-Bande ab – erst dann treffen sie|1x12|192.0|gleich beim Abschuss (Salve/Fächer) [16]|58.0||||
+restrictedbar1|CensorBar|parabel|ja|sofort beim Aufschlag|1x0|||54.0|||0.8|
+restrictedbar2|RedactedBar|parabel|ja|sofort beim Aufschlag|1x0|||58.0||||
+confuser0|Confuser|parabel|ja|sofort beim Aufschlag|1x60|60.0||70.0|||1.0|
+confuser1|Super-Confuser|parabel|ja|sofort beim Aufschlag|1x65|65.0||75.6|||1.0|
+confuser2|Mega-Confuser|parabel|ja|sofort beim Aufschlag|1x80|80.0||81.2||||
+cropduster0|CropDuster|parabel|ja|sofort beim Aufschlag|1x6|6.0||75.0||||
+cropduster1|NoxiousDuster|parabel|ja|sofort beim Aufschlag|1x7|7.0||81.0||||
+cropduster2|ToxicDuster|parabel|ja|sofort beim Aufschlag|1x8|8.0||87.0|||0.0|
+earlybird0|Early Bird|parabel|ja|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x100|100.0|in der Luft kurz vor dem Aufschlag|60.0||||
+earlybird1|Early Worm|parabel|ja|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x100|100.0|in der Luft kurz vor dem Aufschlag|64.8||||
+fury0|Fury|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x5|125.0|beim Aufschlag [25]|60.0|||1.0|
+fury1|Rage|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x5|100.0|mehrstufig beim Aufschlag [5, 20]|64.8|||0.0|
+glock0|Glock|gerade|ja|Salve gerade ohne Schwerkraft, jede Kugel trifft bei Kontakt|1x10|30.0|gleich beim Abschuss (Salve/Fächer) [3]|18.0||||
+glock1|M9|gerade|ja|Salve gerade ohne Schwerkraft, jede Kugel trifft bei Kontakt|1x8|40.0|gleich beim Abschuss (Salve/Fächer) [5]|19.4||||
+glock2|Desert Eagle|gerade|ja|Salve gerade ohne Schwerkraft, jede Kugel trifft bei Kontakt|3x18|54.0|gleich beim Abschuss (Salve/Fächer) [3]|20.9||||
+healthaura0|Health Aura|heilt|nein|kein Schaden – heilt um den eigenen Panzer||||||||
+healthaura1|Health Aura+|heilt|nein|kein Schaden – heilt um den eigenen Panzer||||||||
+healthaura2|Health Aura++|heilt|nein|kein Schaden – heilt um den eigenen Panzer||||||||
+homing0|Homing Missile|sucht_gegner|ja|zielt am Scheitel auf den nächsten Gegner und stürzt auf ihn|1x70|70.0||88.0|||1.0|
+homing1|Homing Rockets|sucht_gegner|ja|2 Raketen, jede zielt am Scheitel auf den nächsten Gegner|2x40|80.0|gleich beim Abschuss (Salve/Fächer) [2]|48.6|||0.57|
+imploder0|Imploder|selbst|ja|explodiert am EIGENEN Panzer – Selbstschaden ~halbe LP, nie für XP benutzen|1x100|100.0||187.0||||
+imploder1|Ultimate Imploder|selbst|ja|explodiert am EIGENEN Panzer – Selbstschaden ~halbe LP, nie für XP benutzen|1x100|100.0||242.0||||
+kiss0|Kiss|parabel|ja|sofort beim Aufschlag|1x25|25.0||30.0||||
+kiss1|French Kiss|parabel|ja|sofort beim Aufschlag|1x30|30.0||32.4||||
+kiss2|Smooch|parabel|ja|sofort beim Aufschlag|1x35|35.0||34.8|||1.0|
+rifle0|M4|gerade|ja|Salve gerade ohne Schwerkraft, Schaden unabhängig vom Abstand|1x6|48.0|gleich beim Abschuss (Salve/Fächer) [8]|18.0||||
+rifle1|M16|gerade|ja|Salve gerade ohne Schwerkraft, Schaden unabhängig vom Abstand|1x10|60.0|gleich beim Abschuss (Salve/Fächer) [6]|19.4||||
+rifle2|AK-47|gerade|ja|Salve gerade ohne Schwerkraft, Schaden unabhängig vom Abstand|1x9|72.0|gleich beim Abschuss (Salve/Fächer) [8]|20.9||||
+pentagram0|Pentagram|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x20|20.0|beim Aufschlag [1]|165.0|||0.33|
+pentagram1|Pentaslam|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|20x10|200.0|beim Aufschlag [1]|302.5|||0.71|
+salt2|Paprika|parabel|ja|sofort beim Aufschlag|1x5|60.0|gleich beim Abschuss (Salve/Fächer) [12]|46.4|||0.0|
+salt3|Cayenne|parabel|ja|sofort beim Aufschlag|2x3|36.0|gleich beim Abschuss (Salve/Fächer) [12]|49.6|||0.4|
+permaroller0|Permaroller|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x70|70.0|beim Aufschlag|60.0|1|||
+permaroller1|Heavy Permaroller|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x90|90.0|beim Aufschlag|64.8|1|||
+pongslam0|PongSlam|parabel|ja|sofort beim Aufschlag|1x35|35.0||50.0||||
+pongslam1|PyroSlam|parabel|ja|sofort beim Aufschlag|1x55|55.0||54.0|||0.5|
+radar1|Sonar|sucht_gegner|nein|fliegt normal und scannt mit einer weißen Linie; trifft die Linie einen Gegner, haftet eine grüne Kugel an ihm und explodiert nach wenigen Sekunden|1x50|50.0||72.6|||0.57|
+radar2|Lidar|sucht_gegner|nein|fliegt normal und scannt mit einer weißen Linie; trifft die Linie einen Gegner, haftet eine grüne Kugel an ihm und explodiert nach wenigen Sekunden|1x60|60.0||72.6||||
+recruiter0|Recruiter|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|14x10|140.0||66.0|2|||
+recruiter1|Enroller|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|17x10|170.0||32.4|2|||
+recruiter2|Enlister|leuchtkugel|nein|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|20x10|200.0||34.8|2|||
+relocator0|Relocator|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x60|60.0|beim Aufschlag|99.0||||
+relocator1|Displacement Bomb|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x60|60.0|beim Aufschlag|198.0||||
+rocketfire0|Rocket Fire|parabel|ja|sofort beim Aufschlag|1x20|80.0|gleich beim Abschuss (Salve/Fächer) [4]|82.5|||0.5|
+rocketfire1|Rocket Cluster|parabel|ja|sofort beim Aufschlag|1x12|96.0|gleich beim Abschuss (Salve/Fächer) [8]|82.5|||0.0|
+rocketfire2|Flurry|parabel|ja|sofort beim Aufschlag|1x7|112.0|gleich beim Abschuss (Salve/Fächer) [16]|82.5||||
+sausage0|Sausage|parabel|ja|Kette aus Wurst-Explosionen, fliegt mit Schwerkraft durchs Gelände (wie Regenbogen)|1x40|40.0||30.0|||0.5|
+sausage1|Bratwurst|parabel|ja|Kette aus Wurst-Explosionen, fliegt mit Schwerkraft durchs Gelände (wie Regenbogen)|1x40|40.0||32.4||||
+sausage2|Kielbasa|parabel|ja|Kette aus Wurst-Explosionen, fliegt mit Schwerkraft durchs Gelände (wie Regenbogen)|1x40|40.0||34.8||||
+potion0|Small Potion|heilt|nein|kein Schaden – heilt im Radius||||||||
+potion1|Medium Potion|heilt|nein|kein Schaden – heilt im Radius||||||||
+potion2|Large Potion|heilt|nein|kein Schaden – heilt im Radius||||||||
+potion3|Huge Potion|heilt|nein|kein Schaden – heilt im Radius||||||||
+sunflower0|Sunflower|parabel|ja|sofort beim Aufschlag|1x8|216.0|mehrstufig beim Aufschlag [1, 3, 9, 27]|45.0||||
+sunflower1|Helianthus|parabel|ja|sofort beim Aufschlag|1x10|320.0|mehrstufig beim Aufschlag [1, 2, 4, 8, 16, 32]|48.6||||
+taser0|Taser|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x75|75.0|beim Aufschlag|40.0|||0.0|
+taser1|Heavy Taser|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x85|85.0|beim Aufschlag|43.2||||
+tweeter0|Tweeter|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x13|13.0|beim Aufschlag|57.2|||0.6|
+tweeter1|Squawker|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x10|10.0|beim Aufschlag|61.6|||0.5|
+tweeter2|Woofer|parabel|nein|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x8|8.0|beim Aufschlag|66.1||||
+uzi0|UZI|gerade|ja|Salve gerade ohne Schwerkraft mit Streuung – aus der Nähe am besten|1x5|50.0|gleich beim Abschuss (Salve/Fächer) [10]|18.0|||0.0|
+uzi1|MP5|gerade|ja|Salve gerade ohne Schwerkraft mit Streuung – aus der Nähe am besten|1x5|60.0|gleich beim Abschuss (Salve/Fächer) [12]|19.4||||
+uzi2|P90|gerade|ja|Salve gerade ohne Schwerkraft mit Streuung – aus der Nähe am besten|1x4|72.0|gleich beim Abschuss (Salve/Fächer) [18]|20.9||||
+wander2|Triple Wanderer|parabel|nein|wandert nach der Landung ein paar Sekunden zufällig herum, dann kleine Explosion – Glückssache|3x40|120.0||58.0||||
+oddball0|Oddball|parabel|nein|Ball hüpft/rollt weiter und lässt Totenköpfe fallen (je 10), explodiert erst, wenn er liegen bleibt|1x10|100.0|gleich beim Abschuss (Salve/Fächer) [10]|45.0|||0.57|
+oddball1|Oddbomb|parabel|nein|Ball hüpft/rollt weiter und lässt Totenköpfe fallen (je 10), explodiert erst, wenn er liegen bleibt|1x40|40.0|gleich beim Abschuss (Salve/Fächer) [8]|48.6|||0.45|
+drone0|Drohne|sucht_gegner|nein|Drohne wählt am Scheitel ZUFÄLLIG einen Spieler und schießt durchs Gelände auf ihn (je 8)|1x8|256.0|mehrstufig [4, 32]||||0.38|
+drone1|Heavy Drone|sucht_gegner|nein|stärkere Drohne, explodiert bei Kontakt (20)|||mehrstufig [4, 40, 10]||||0.29|

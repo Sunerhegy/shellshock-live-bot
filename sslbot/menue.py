@@ -1,0 +1,445 @@
+"""Menü- und Lobby-Steuerung für ShellShock Live (alles per OCR + feste Bereiche, Basis 1875x1360).
+
+Gemessen
+  Titel „DRÜCKE ENTER“ -> Enter
+  Hauptmenü: MEHRSPIELER/EINZELSPIELER links unten
+  Mehrspieler: SERVERLISTE / SCHNELLES SPIEL / SPIEL ERSTELLEN
+  Lobby: Spielerzeilen links (y = 250 + 90*i), Einstellungen rechts ab y≈606 (Zeilenabstand ≈32,6),
+         Klick auf Zeile klappt Werte darunter auf; Karte über Schraubenschlüssel (1720,510);
+         Name über Schraubenschlüssel neben dem Namen (≈1062,170), Enter übernimmt;
+         BEREIT (1480,1257). Jede Einstellungsänderung setzt „Bereit“ zurück.
+"""
+from __future__ import annotations
+
+import time
+
+import numpy as np
+
+from . import ocr
+from .fenster import Fenster
+
+SPIELER_Y0 = 250
+SPIELER_DY = 90
+PANEL = (1205, 560, 560, 650)
+
+
+def zustand(zeilen) -> str:
+    t = " ".join(ocr.normal(z.text) for z in zeilen)
+
+    def hat(*w):
+        return all(ocr.normal(x) in t for x in w)
+    if (hat("zum spiel") and hat("shift")) or (hat("spiel beenden") and hat("diese sitzung")):
+        return "overlay"
+    if hat("steamcommunity") or (hat("shop") and hat("support") and hat("chat")) or hat("steam installieren"):
+        return "steamfenster"
+    if (hat("feuern") or hat("panzerung") or hat("zum chatten")) and hat("waffen"):
+        return "im_spiel"
+    if hat("panzerung") and (hat("zum chatten") or hat("turn")):
+        return "im_spiel"
+    import re as _re
+    if (_re.search(r"(^| )turn\d{1,3}( |$)", t) or hat("waeeen")) and not any(
+            hat(w) for w in ("niederlage", "mvp", "bereit", "freund einladen", "spiel verlassen", "drücke enter")):
+        return "im_spiel"
+    if hat("drücke enter") or hat("drucke enter"):
+        return "titel"
+    if hat("wähle eine karte") or hat("wahle eine karte"):
+        return "kartenwahl"
+    if hat("freund einladen") or hat("spiel verlassen"):
+        return "lobby"
+    if (hat("feuern") or hat("panzerung") or hat("zum chatten")) and hat("waffen"):
+        return "im_spiel"
+    if hat("spiel erstellen") or (hat("serverliste") and hat("schnelles spiel")):
+        return "mehrspieler"
+    if sum(hat(w) for w in ("mehrspieler", "einzelspieler", "schiessstand", "bestenlisten", "community", "optionen", "beenden")) >= 2:
+        return "hauptmenue"
+    return "unbekannt"
+
+
+class Menue:
+    def __init__(self, f: Fenster, log=print) -> None:
+        self.f = f
+        self.log = log
+
+    def lesen(self, bereich=None):
+        img = self.f.bild()
+        if img is None:
+            return None, []
+        return img, ocr.lesen(img, bereich)
+
+    def klick_text(self, *woerter, bereich=None, warten: float = 1.0) -> bool:
+        _, z = self.lesen(bereich)
+        treffer = ocr.finde(z, *woerter)
+        if treffer is None:
+            return False
+        self.f.klick(*treffer.mitte)
+        time.sleep(warten)
+        return True
+
+    def jetzt(self) -> tuple[str, np.ndarray | None, list]:
+        img, z = self.lesen()
+        return zustand(z), img, z
+
+    def _ov_x(self, zeilen) -> tuple[int, int]:
+        """X „Zurück zum Spiel“ – per OCR („x“ ganz oben rechts), sonst Basis 1830,48 skaliert.
+        Vorher fest 1830,48 in Client-Pixeln: bei 1779 px Fensterbreite lag der Klick außerhalb des Spiels."""
+        w, _ = self.f.groesse()
+        xs = [l for l in zeilen if l.text.strip() in ("x", "X", "×") and l.y < 80 and l.x > 0.85 * w]
+        if xs:
+            return max(xs, key=lambda l: l.x).mitte
+        return self.f.rel(1830, 48)
+
+    def steam_weg(self, z: str) -> None:
+        """Steam-Overlay schließen (X oben rechts, gemessen). Angeheftetes Steam-Browserfenster
+        (Pinnadel aktiv, bleibt auch ohne Overlay im Spiel stehen): Overlay öffnen, Fenster schließen, Overlay zu."""
+        from .fenster import user32
+        if z == "overlay":
+            self._ov_n = getattr(self, "_ov_n", 0) + 1
+            _img, _z = self.lesen()
+            _t = " ".join(ocr.normal(l.text) for l in _z)
+            if not any(ocr.normal(w) in _t for w in ("steamcommunity", "steam installieren", "freund hinzufugen",
+                                                       "freund hinzufügen")) and self._ov_n % 4:
+                self.log("Steam-Overlay offen – schließe es")
+                self.f.klick(*self._ov_x(_z))
+                time.sleep(1.5)
+                return
+            self.log("Steam-Overlay mit Browserfenster – schließe erst das Fenster")
+        else:
+            self.log("Angeheftetes Steam-Fenster im Spiel – öffne Overlay und schließe es")
+            self.f.nach_vorne()
+            user32.keybd_event(0x10, 0, 0, 0); time.sleep(0.05)
+            user32.keybd_event(0x09, 0, 0, 0); time.sleep(0.05)
+            user32.keybd_event(0x09, 0, 2, 0); time.sleep(0.05)
+            user32.keybd_event(0x10, 0, 2, 0)
+            time.sleep(1.5)
+        img, z_ = self.lesen()
+        x_klick, y_klick = 1590, 123
+        titel = [l for l in z_ if l.text.strip().lower().startswith("steam") and l.y < 400]
+        ox, _oy = self._ov_x(z_)
+        kx = [l for l in z_ if l.text.strip() in ("x", "X", "×") and 80 <= l.y < 400 and l.x < ox - 40]
+        if titel:
+            ty = min(titel, key=lambda l: l.y).y
+            kx = [l for l in kx if abs(l.y - ty) < 25]
+        if kx:
+            x_klick, y_klick = max(kx, key=lambda l: l.x).mitte
+        elif img is not None and titel:
+            t = min(titel, key=lambda l: l.y)
+            yy = int(t.y + t.h / 2)
+            reihe = img[yy, :, :].astype(int).sum(axis=1)
+            dunkel = np.where(reihe < 200)[0]
+            dunkel = dunkel[dunkel > t.x]
+            if len(dunkel):
+                lu = np.where(np.diff(dunkel) > 40)[0]
+                ende = int(dunkel[lu[0]] if len(lu) else dunkel[-1])
+                x_klick, y_klick = ende - 15, yy
+        self.log(f"Steam-Fenster: klicke X bei ({x_klick},{y_klick})")
+        self.f.klick(x_klick, y_klick)
+        time.sleep(1.0)
+        self.f.klick(ox, _oy)
+        time.sleep(1.5)
+
+    def offene_spiele(self, zeilen) -> list:
+        """Einträge unter „OPEN GAMES“ im Mehrspieler-Menü (rechte Liste, gemessen bei 1875 px:
+        Kopf y≈228, Titel x≈1210 Schrift h≥18, darunter Hostname klein, „lv. 75 FFA 30T“ rechts)."""
+        kopf = [l for l in zeilen if "opengames" in ocr.normal(l.text) and l.x > 900]
+        if not kopf:
+            return []
+        hy = kopf[0].y
+        ende = [l.y for l in zeilen if l.y > hy + 20 and l.x > 900 and
+                any(w in ocr.normal(l.text) for w in ("tournament", "othergames", "turnier"))]
+        ey = min(ende) if ende else hy + 400
+        out = []
+        for l in zeilen:
+            n = ocr.normal(l.text)
+            if (1190 <= l.x <= 1500 and hy + 20 < l.y < ey - 5 and l.h >= 18 and len(n) >= 3
+                    and not n.startswith(("lv", "iv", "olv", "generated", "random"))):
+                out.append(l)
+        return out
+
+    def zur_lobby(self, name: str, einstellungen, zeit_max: float = 90) -> bool:
+        """Von egal wo bis in die eigene, fertig eingestellte Lobby."""
+        t0 = time.time()
+        while time.time() - t0 < zeit_max:
+            z, img, zeilen = self.jetzt()
+            if z == "titel":
+                self.f.taste("enter")
+                time.sleep(3)
+            elif z == "hauptmenue":
+                if not self.klick_text("MEHRSPIELER", warten=2):
+                    self.f.klick(305, 842)
+                    time.sleep(2)
+            elif z == "mehrspieler":
+                self.klick_text("SPIEL ERSTELLEN", warten=6)
+            elif z == "kartenwahl":
+                self.klick_text("GENERIERT", warten=1.5)
+            elif z == "lobby":
+                return self.einrichten(name, einstellungen)
+            elif z == "im_spiel":
+                self.log("Spiel läuft noch – keine Lobby-Suche")
+                return False
+            else:
+                self.log(f"Menü unbekannt: {[x.text for x in zeilen][:12]}")
+                self.f.taste("esc")
+                time.sleep(2)
+        return False
+
+    def panel(self):
+        img = self.f.bild()
+        return ocr.lesen(img, PANEL) if img is not None else []
+
+    ZEILE_Y0 = 607
+    ZEILE_DY = 32.6
+    KNOEPFE = {"Spieler": ["2", "3", "4", "5", "6", "7", "8"], "LP": ["50", "100", "150", "200", "250", "300"],
+               "Zugdauer": ["20", "30", "40", "50", "60"], "Starting Weapons": ["1", "10", "15", "30"],
+               "Max. Levelunterschied": ["10", "20", "40", "Jeder"]}
+
+    def _maus_weg(self) -> None:
+        self.f._maus(60, 1330)
+        time.sleep(0.25)
+
+    def werte(self, anzahl: int = 16) -> list[str | None]:
+        """Werte je Zeilenindex (None = nicht gelesen)."""
+        self._maus_weg()
+        z = self.panel()
+        out: list[str | None] = [None] * anzahl
+        for l in z:
+            if l.x < 1450:
+                continue
+            i = round((l.y + l.h / 2 - self.ZEILE_Y0) / self.ZEILE_DY)
+            if 0 <= i < anzahl and abs(l.y + l.h / 2 - (self.ZEILE_Y0 + i * self.ZEILE_DY)) < 11:
+                out[i] = l.text.strip()
+        return out
+
+    def _knoepfe(self, y: int) -> list[tuple[int, int]]:
+        img = self.f.bild()
+        row = img[y - 6:y + 6, 1200:1770].astype(np.int16)
+        m = (row[..., 2] > 100).mean(axis=0) > 0.6
+        xs = np.nonzero(np.diff(np.r_[0, m.astype(np.int8), 0]))[0]
+        return [(int(a_) + 1200, int(b_) + 1200) for a_, b_ in zip(xs[::2], xs[1::2]) if b_ - a_ >= 25]
+
+    def setze(self, idx: int, label: str, wert: str) -> bool:
+        y = int(self.ZEILE_Y0 + idx * self.ZEILE_DY)
+        for _ in range(2):
+            liste = self.KNOEPFE.get(label)
+            offen = bool(liste) and len(self._knoepfe(y + 33)) == len(liste)
+            if not offen:
+                self.f.klick(1480, y)
+                time.sleep(1.0)
+            if liste and wert in liste:
+                kn = self._knoepfe(y + 33)
+                if len(kn) == len(liste):
+                    a_, b_ = kn[liste.index(wert)]
+                    self.f.klick((a_ + b_) // 2, y + 33)
+                    time.sleep(1.4)
+                    return True
+            self._maus_weg()
+            z2 = [l for l in self.panel() if y + 14 < l.y + l.h // 2 < y + 175]
+            ziel = ocr.normal(wert)
+            opt = [l for l in z2 if ocr.normal(l.text) == ziel]
+            if not opt and not ziel.isdigit():
+                opt = [l for l in z2 if ziel in ocr.normal(l.text)]
+            if opt:
+                o = min(opt, key=lambda l: l.y)
+                self.f.klick(o.x + o.b // 2, o.y + o.h // 2)
+                time.sleep(1.4)
+                return True
+            self.f.klick(1480, y)
+            time.sleep(1.4)
+        return False
+
+    def name_setzen(self, name: str) -> bool:
+        """Schraubenschlüssel rechts neben dem Lobbynamen öffnet das Feld (Text markiert) -> tippen, Enter."""
+        for _ in range(2):
+            _, z = self.lesen((600, 100, 1000, 110))
+            if not ocr.finde(z, "Enter drücken") and not ocr.finde(z, "Enter drucken"):
+                titel = [l for l in z if l.y > 140]
+                x = (max(l.x + l.b for l in titel) + 55) if titel else 1062
+                self.f.klick(min(x, 1460), 170)
+                time.sleep(1.2)
+                _, z = self.lesen((600, 100, 1000, 110))
+                if not ocr.finde(z, "Enter drücken") and not ocr.finde(z, "Enter drucken"):
+                    self.f.klick(1062, 170)
+                    time.sleep(1.2)
+            import ctypes
+            u = ctypes.windll.user32
+            u.keybd_event(0x11, 0, 0, 0); u.keybd_event(0x41, 0, 0, 0)
+            u.keybd_event(0x41, 0, 2, 0); u.keybd_event(0x11, 0, 2, 0)
+            time.sleep(0.1)
+            self.f.text(name)
+            time.sleep(0.3)
+            self.f.taste("enter")
+            time.sleep(1.2)
+            _, z = self.lesen((600, 100, 1000, 110))
+            if any(ocr.normal(l.text) == ocr.normal(name) for l in z):
+                return True
+        return False
+
+    def karte_generiert(self) -> None:
+        self.f.klick(1720, 510)
+        time.sleep(1.5)
+        if not self.klick_text("GENERIERT", warten=1.5):
+            self.f.taste("esc")
+            time.sleep(1)
+
+    def einrichten(self, name: str, einstellungen) -> bool:
+        _, z = self.lesen((600, 120, 900, 110))
+        if not ocr.finde(z, name):
+            self.name_setzen(name)
+        _, zk = self.lesen((1210, 320, 550, 100))
+        if not ocr.finde(zk, "GENERIERTE"):
+            self.karte_generiert()
+        for durchgang in range(4):
+            ist = self.werte(len(einstellungen))
+            falsch = [(i, l, soll, ist[i]) for i, (l, _nr, soll) in enumerate(einstellungen)
+                      if ist[i] is None or ocr.normal(ist[i]) != ocr.normal(soll)]
+            if not falsch:
+                return True
+            for i, label, soll, wert in falsch:
+                if wert is None and durchgang < 2:
+                    continue
+                ok = self.setze(i, label, soll)
+                self.log(f"Lobby: {label} {wert} -> {soll}: {'ok' if ok else 'FEHLER'}")
+                break
+            else:
+                for i, label, soll, wert in falsch:
+                    self.setze(i, label, soll)
+        ist = self.werte(len(einstellungen))
+        rest = [(l, ist[i], soll) for i, (l, _nr, soll) in enumerate(einstellungen)
+                if (ist[i] is not None and ocr.normal(ist[i]) != ocr.normal(soll))
+                or (ist[i] is None and l in ("Ranked", "Zahnräder wetten"))]
+        if rest:
+            self.log("Lobby noch nicht richtig eingestellt: " + ", ".join(f"{l} {w} statt {so}" for l, w, so in rest))
+        return not rest
+
+    def spieler(self, img=None) -> list[dict]:
+        """Spielerzeilen: belegt (Zeile hell, leer ≈ 28–32), bereit (grüner Haken), y."""
+        img = self.f.bild() if img is None else img
+        out = []
+        for i in range(8):
+            y = SPIELER_Y0 + SPIELER_DY * i
+            box = img[y - 28:y + 28, 1090:1195].astype(np.int16)
+            if box.size == 0:
+                continue
+            R, G, B = box[..., 0], box[..., 1], box[..., 2]
+            gruen = float(((G > 130) & (G - R > 40) & (G - B > 20)).mean())
+            hell = float(img[y - 35:y + 35, 140:1200].mean())
+            out.append({"slot": i, "y": y, "bereit": gruen > 0.25, "belegt": hell > 45})
+        return out
+
+    def spielername(self, slot: int, img=None) -> str:
+        img = self.f.bild() if img is None else img
+        y = SPIELER_Y0 + SPIELER_DY * slot
+        z = ocr.lesen(img, (140, y - 40, 1060, 80), skala=1.5)
+        for l in sorted(z, key=lambda l: l.y):
+            n = ocr.normal(l.text)
+            if (200 <= l.x <= 850 and sum(c.isalpha() for c in n) >= 2 and n not in ("host", "rauswerfen")
+                    and n.replace(" ", "") not in "rauswerfen"):
+                return l.text
+        return f"Slot {slot + 1}"
+
+    def bereit_druecken(self) -> None:
+        self.f.klick(1480, 1257)
+        time.sleep(1.2)
+
+    def mein_slot(self, name: str, img=None) -> int | None:
+        """eigene Zeile in der Spielerliste (in fremden Lobbys steht der Host in Slot 1, ich weiter unten)."""
+        img = self.f.bild() if img is None else img
+        z = ocr.lesen(img, (140, SPIELER_Y0 - 45, 1060, SPIELER_DY * 8), skala=1.2)
+        n = ocr.normal(name)[:7]
+        for l in z:
+            if n and n in ocr.normal(l.text):
+                return max(0, min(7, round((l.y + l.h / 2 + 15 - SPIELER_Y0) / SPIELER_DY)))
+        return None
+
+    def fremd_werte(self, einstellungen) -> dict:
+        """Ranked / Zahnräder wetten in einer fremden Lobby lesen (Index wie beim Host, sonst über das Label)."""
+        out = {}
+        labels = [l for l, _nr, _s in einstellungen]
+        ist = self.werte(len(einstellungen))
+        img = self.f.bild()
+        z = ocr.lesen(img, PANEL) if img is not None else []
+        for lab, schl in (("Ranked", "ranked"), ("Zahnräder wetten", "wetten")):
+            v = ist[labels.index(lab)] if lab in labels else None
+            kopf = [l for l in z if schl in ocr.normal(l.text) and l.x < 1450]
+            if v is None and kopf:
+                ky = kopf[0].y + kopf[0].h / 2
+                wl = [l for l in z if l.x >= 1450 and abs(l.y + l.h / 2 - ky) < 12]
+                if wl:
+                    v = max(wl, key=lambda l: l.x).text.strip()
+                elif img is not None:
+                    zz = ocr.lesen(img, (1560, int(ky) - 16, 200, 32), skala=3.0)
+                    t = " ".join(q.text.strip() for q in zz).strip()
+                    if t:
+                        v = t
+                    else:
+                        r = img[int(ky) - 11:int(ky) + 11, 1560:1750].astype(np.int32).sum(axis=2)
+                        xs = np.nonzero((r > 500).any(axis=0))[0]
+                        if len(xs):
+                            br = int(xs.max() - xs.min())
+                            v = "Ja" if 8 <= br <= 30 else "Nein" if 40 <= br <= 60 else None
+                            self.log(f"{lab}: Wert per Textbreite {br} px -> {v}")
+            out[lab] = v
+        return out
+
+    def ich_bereit(self, img=None) -> bool:
+        s = self.spieler(img)
+        i = getattr(self, "slot", 0) or 0
+        return len(s) > i and s[i]["bereit"]
+
+    def bereit_sicher(self) -> bool:
+        """BEREIT ist ein Umschalter -> nur drücken, wenn der eigene Haken fehlt."""
+        for _ in range(3):
+            if self.ich_bereit():
+                return True
+            self.bereit_druecken()
+            self._maus_weg()
+        return self.ich_bereit()
+
+    def rauswerfen(self, slot: int) -> bool:
+        """„RAUSWERFEN“ steht klein unter dem Spielernamen (Host-Ansicht)."""
+        if slot <= 0:
+            return False
+        y = SPIELER_Y0 + SPIELER_DY * slot
+        name_vor = ocr.normal(self.spielername(slot))
+        zahl_vor = sum(1 for x in self.spieler() if x["belegt"])
+        self.f._maus(500, y)
+        time.sleep(0.4)
+        img = self.f.bild()
+        try:
+            if self.spieler(img)[slot]["bereit"]:
+                self._maus_weg()
+                self.log(f"Rauswerfen Slot {slot + 1} abgebrochen – inzwischen bereit")
+                return False
+        except Exception:
+            pass
+        z = ocr.lesen(img, (140, y - 45, 1700, 95), skala=1.5)
+        t = ocr.finde(z, "RAUSWERFEN") or ocr.finde(z, "KICK")
+        x, yy = (t.mitte if t else (self.f.rel(306, 0)[0], y + 22))
+        self._kick_bild(img, "a")
+        self.f.klick(x, yy)
+        time.sleep(1.0)
+        nach = self.f.bild()
+        self._kick_bild(nach, "b")
+        zz = ocr.lesen(nach, (300, 300, 1300, 800))
+        ja = next((l for l in zz if ocr.normal(l.text) in ("ja", "bestatigen", "bestaetigen", "bestätigen", "ok")), None)
+        if ja:
+            self.f.klick(*ja.mitte)
+            time.sleep(1.0)
+            self._kick_bild(self.f.bild(), "c")
+        self._maus_weg()
+        time.sleep(0.5)
+        s = self.spieler()
+        zahl_nach = sum(1 for x in s if x["belegt"])
+        name_nach = ocr.normal(self.spielername(slot)) if s[slot]["belegt"] else ""
+        self.log(f"Rauswerfen Slot {slot + 1}: Knopf {'gelesen' if t else 'nicht gelesen'} bei ({x:.0f},{yy:.0f}), "
+                 f"Bestätigung {'ja' if ja else 'nein'}, Spieler {zahl_vor} -> {zahl_nach}, Name '{name_vor}' -> '{name_nach}'")
+        return (not s[slot]["belegt"]) or zahl_nach < zahl_vor or (name_nach and name_nach != name_vor)
+
+    def _kick_bild(self, img, teil: str) -> None:
+        try:
+            from pathlib import Path
+            from PIL import Image
+            o = Path(__file__).resolve().parent.parent / "daten" / "debug"
+            o.mkdir(parents=True, exist_ok=True)
+            Image.fromarray(img).save(o / f"{time.strftime('%H%M%S')}_kick_{teil}.jpg", quality=80)
+        except Exception:
+            pass
