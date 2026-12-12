@@ -1154,7 +1154,7 @@ def zahnraeder(rgb: np.ndarray, hud_y: int | None = None) -> list[tuple[int, int
     gelb = (R > 200) & (G > 165) & (B < 150) & (R - B > 70) & (np.abs(R - G) < 70)
     if float(gelb.mean()) > 0.03:
         return []
-    gruen = (G > 110) & (G - R > 40) & (G - B > 40)
+    gruen = (G > 70) & (G - R > 25) & (G - B > 25)
     n, lab, st, cen = cv2.connectedComponentsWithStats(gelb.astype(np.uint8), 8)
     out = []
     for j in range(1, n):
@@ -1168,7 +1168,7 @@ def zahnraeder(rgb: np.ndarray, hud_y: int | None = None) -> list[tuple[int, int
             continue
         x0, x1 = int(max(0, cx - 0.35 * bw)), int(cx + 0.35 * bw) + 1
         y0, y1 = int(max(0, cy - 0.35 * bh)), int(cy + 0.35 * bh) + 1
-        if y1 <= y0 or x1 <= x0 or float(gruen[y0:y1, x0:x1].mean()) < 0.12:
+        if y1 <= y0 or x1 <= x0 or float(gruen[y0:y1, x0:x1].mean()) < 0.08:
             continue
         out.append((int(cx), int(cy)))
     return out[:8]

@@ -36,6 +36,42 @@ class _BIH(ctypes.Structure):
 class Fenster:
     def __init__(self) -> None:
         self.h = 0
+        self.haengt_seit = None
+        self.log_fn = None
+
+    def _haenger(self) -> bool:
+        """(12.12. 03:51–04:33: ShellShockLive „Keine Rückmeldung“ nach 29 h Laufzeit, PrintWindow blockierte den
+        Bot 40 min ohne eine Logzeile): Fenster hängt -> kein Bild holen; nach 120 s den Prozess DIESES Fensters beenden,
+        schritt() startet das Spiel dann über Steam neu."""
+        try:
+            haengt = bool(user32.IsHungAppWindow(self.h))
+        except Exception:
+            return False
+        if not haengt:
+            if self.haengt_seit is not None and self.log_fn:
+                self.log_fn(f"Spielfenster reagiert wieder (hing {time.time() - self.haengt_seit:.0f} s)")
+            self.haengt_seit = None
+            return False
+        jetzt = time.time()
+        if self.haengt_seit is None:
+            self.haengt_seit = jetzt
+            if self.log_fn:
+                self.log_fn("Spielfenster reagiert nicht (Keine Rückmeldung) – warte bis 120 s")
+        elif jetzt - self.haengt_seit > 120:
+            pid = wintypes.DWORD(0)
+            user32.GetWindowThreadProcessId(self.h, ctypes.byref(pid))
+            if pid.value:
+                k32 = ctypes.windll.kernel32
+                hp = k32.OpenProcess(0x0001, False, pid.value)
+                if hp:
+                    k32.TerminateProcess(hp, 1)
+                    k32.CloseHandle(hp)
+                if self.log_fn:
+                    self.log_fn(f"Spiel hing {jetzt - self.haengt_seit:.0f} s – Prozess {pid.value} beendet, "
+                                f"Neustart über Steam folgt")
+            self.haengt_seit = None
+            time.sleep(3)
+        return True
 
     def finden(self) -> bool:
         self.h = user32.FindWindowW(None, TITEL)
@@ -91,6 +127,9 @@ class Fenster:
     def bild(self) -> np.ndarray | None:
         """RGB-Bild des Client-Bereichs (H x W x 3, uint8)."""
         if not self.offen():
+            return None
+        if self._haenger():
+            time.sleep(1.0)
             return None
         if user32.IsIconic(self.h):
             user32.ShowWindow(self.h, 9)

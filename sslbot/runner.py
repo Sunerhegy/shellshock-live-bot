@@ -62,6 +62,7 @@ class Runner:
     def __init__(self, link) -> None:
         self.link = link
         self.f = Fenster()
+        self.f.log_fn = lambda t: self.log("warn", "fenster", t)
         self.m = Menue(self.f, lambda t: self.log("info", "lobby", t))
         self.st = Steuerung(self.f, lambda t: self.log("info", "zielen", t))
         self.k = physik.laden()
@@ -889,9 +890,19 @@ class Runner:
                 if (ich is not None and plan is not None) or time.time() > frist - 9:
                     break
             rest = frist - time.time() + 3
-        if ich is not None and self.e("spiel.bewegen", True) and self.e("spiel.kisten_holen", True) and rest > 16 \
+        _nah82 = [q for q in (getattr(lage, "boden_kisten", []) or [])
+                  if ich is not None and 10 <= abs(float(q[0]) - float(ich.x)) <= 260]
+        if ich is not None and not (rest > 16 or (rest > 10 and _nah82)) and getattr(lage, "boden_kisten", None):
+            self.log("info", "fahren", f"Kiste bleibt liegen: keine Zeit (Rest {rest:.0f} s), Kisten bei x="
+                                       f"{', '.join(f'{q[0]:.0f}' for q in lage.boden_kisten[:3])}")
+        if ich is not None and self.e("spiel.bewegen", True) and self.e("spiel.kisten_holen", True) \
+                and (rest > 16 or (rest > 10 and _nah82)) \
                 and not self._zur_mitte() and not self._tank_leer():
             hol = self.kiste_waehlen(lage, feld)
+            if hol is not None and rest <= 16 and abs(float(hol[0]) - float(ich.x)) > 260:
+                self.log("info", "fahren", f"Kiste x={hol[0]:.0f} ist {abs(float(hol[0]) - float(ich.x)):.0f} px weit – nur "
+                                           f"{rest:.0f} s Rest, bleibt diesen Zug liegen")
+                hol = None
             if hol is None and getattr(self, "kiste_grund", None):
                 self.log("info", "fahren", "Kiste bleibt liegen: " + "; ".join(self.kiste_grund[:3]))
             if hol is not None and self._kein_fahren() and hol[2] != "heil":
@@ -1307,15 +1318,22 @@ class Runner:
                 and (plan.ziel < 0 or (plan.bewertung < 10 and "Kiste" in (plan.extras or ""))):
             _leer = True
             self.log("info", "zielen", f"Nur Kiste/Drohne mit Härte {plan.robust // 100}/4 – zu unsicher")
-        if _leer and self.e("spiel.nicht_ins_leere", True):
+        _immer83 = bool(self.e("spiel.immer_schiessen", True))
+        _gef83 = False
+        if _leer and (_immer83 or self.e("spiel.nicht_ins_leere", True)):
             _n = getattr(self, "_leer_zuege", 0)
-            if _n < 2:
-                self._leer_zuege = _n + 1
-                self.log("info", "zielen", f"Kein Gegner/keine Kiste treffbar – schieße NICHT, "
-                                           f"{w.de if w else 'Waffe'} bleibt (ausgelassen {_n + 1}/2 in Folge)")
+            if _n < 2 or _immer83:
+                if _immer83:
+                    self.log("info", "zielen", f"Kein sicherer Treffer-Plan – {'suche erst neue Stellung, ' if time.time() < frist - 11 else ''}"
+                                               f"schieße auf jeden Fall")
+                else:
+                    self._leer_zuege = _n + 1
+                    self.log("info", "zielen", f"Kein Gegner/keine Kiste treffbar – schieße NICHT, "
+                                               f"{w.de if w else 'Waffe'} bleibt (ausgelassen {_n + 1}/2 in Folge)")
                 try:
                     _gg = [g for g in (lage.gegner or []) if getattr(g, "x", None) is not None]
-                    if ich is not None and _gg and time.time() < frist - 5 and not getattr(self, "kiste_hier", None) \
+                    if ich is not None and _gg and time.time() < frist - (11 if _immer83 else 5) \
+                            and not getattr(self, "kiste_hier", None) \
                             and not getattr(self, "_ergebnisbild", False) and not self._tank_leer():
                         _g = min(_gg, key=lambda g: abs(g.x - ich.x))
                         _d = _g.x - ich.x
@@ -1379,14 +1397,40 @@ class Runner:
                         if _weg >= 60:
                             _zx = float(np.clip(ich.x + _rich * _weg, 40, lage.breite - 40))
                             _x0 = float(ich.x)
-                            self.fahren(_zx, lage, max_s=min(4.0, frist - time.time() - 2))
+                            self.fahren(_zx, lage, max_s=min(4.0, frist - time.time() - (7 if _immer83 else 2)))
+                            _gef83 = True
                             self.log("info", "fahren", (f"Keine Bande möglich – neue Stellung Richtung {_st_txt}" if _neu_st else
                                                         f"Nichts treffbar – fahre {'weg von' if abs(_d) < 200 else 'Richtung'} {getattr(_g, 'name', 'Gegner')}") + " "
                                                        f"(von x={_x0:.0f} Ziel {_zx:.0f}, Abstand war {abs(_d):.0f} px)")
                 except Exception as ex:
                     self.log("debug", "fahren", f"Annäherung: {ex}")
-                return
-            self.log("info", "zielen", "Schon 2 Züge in Folge ausgelassen – schieße diesmal trotzdem (Kick-Schutz)")
+                if not _immer83:
+                    return
+                if _gef83 and time.time() < frist - 5:
+                    try:
+                        self.st.letzter_winkel = None
+                        img = self.ruhiges_bild()
+                        _l83, _f83, _k83, _w83, _p83 = self.planen(img, schnell=True)
+                        if _l83.ich is not None:
+                            lage, feld, k, plan, ich = _l83, _f83, _k83, _p83, _l83.ich
+                            w = _w83 or w
+                            if plan is not None:
+                                winkel, staerke = plan.winkel, plan.staerke
+                                _ok83 = plan.ziel >= 0 and plan.bewertung >= 10
+                                self.log("info", "zielen", f"Nach der Fahrt neu geplant: {winkel:.0f}°/{staerke:.0f} -> "
+                                                           f"{'Gegner %d' % plan.ziel if _ok83 else 'kein sicherer Treffer'}, "
+                                                           f"Wert {plan.bewertung:.0f}, Härte {plan.robust // 100}/4")
+                            else:
+                                _sw83 = physik.sicherer_schuss(feld, k, float(lage.wind or 0),
+                                                               schwerkraft=(w.schwerkraft if w else 1.0),
+                                                               wind_faktor=(w.wind if w else 1.0))
+                                if _sw83 is not None:
+                                    winkel, staerke = _sw83
+                                self.log("info", "zielen", f"Nach der Fahrt kein Plan – Notschuss {winkel:.0f}°/{staerke:.0f}")
+                    except Exception as ex:
+                        self.log("debug", "zielen", f"neu planen: {ex}")
+            else:
+                self.log("info", "zielen", "Schon 2 Züge in Folge ausgelassen – schieße diesmal trotzdem (Kick-Schutz)")
         self._leer_zuege = 0
         ok = self.st.einstellen(self.st.bot_zu_spiel(winkel), staerke, (ich.x, ich.y) if ich else None,
                                 bis=max(frist, time.time() + 2.5) if getattr(self, "_eile", False) else frist)
@@ -1530,10 +1574,20 @@ class Runner:
         if not pos:
             return
         h, w = img.shape[:2]
-        for (zx, zy) in pos:
-            for dx, dy in ((0, 0), (-7, -5), (7, -5), (7, 6), (-7, 6), (0, 0)):
-                self.f._maus(int(np.clip(zx + dx, 0, w - 1)), int(np.clip(zy + dy, 0, h - 1)))
-                time.sleep(0.025)
+        for _r84 in range(2):
+            for (zx, zy) in pos:
+                for dx, dy in ((0, 0), (-9, -7), (9, -7), (9, 8), (-9, 8), (-18, 0), (0, -16), (18, 0), (0, 14), (0, 0)):
+                    self.f._maus(int(np.clip(zx + dx, 0, w - 1)), int(np.clip(zy + dy, 0, h - 1)))
+                    time.sleep(0.02)
+            if _r84 == 0:
+                try:
+                    _img84 = self.f.bild()
+                    _rest84 = sicht.zahnraeder(_img84) if _img84 is not None else []
+                except Exception:
+                    _rest84 = []
+                if not _rest84:
+                    break
+                pos = _rest84
         self.f._maus(25, 170)
         self.metr["zahnrad_griffe"] = self.metr.get("zahnrad_griffe", 0) + len(pos)
         jetzt = time.time()
@@ -1906,20 +1960,35 @@ class Runner:
         except Exception:
             pass
         try:
+            def _wl_offen81(img_, z_):
+                return bool([l for l in z_ if ("WAFFE" in l.text.upper() or "FFEN" in l.text.upper()) and l.y < 1150]) or \
+                    any(any(m in q.text.upper() for m in ("LEVEL", "EVEL ", "SCHADEN", "NIEDERLAGE", "SIEG", "MVP",
+                                                          "BEREIT")) for q in z_) or \
+                    bool([q for q in ocr.lesen(img_, (150, 1130, 850, 65))
+                          if len(q.text.strip()) >= 3 and waffen.finden(q.text) is not None])
+            _t81 = time.time()
             self.f.klick(805, 1245)
-            time.sleep(0.6)
-            img = self.f.bild()
-            z = ocr.lesen(img, (0, 250, 1875, 950))
-            if not [l for l in z if ("WAFFE" in l.text.upper() or "FFEN" in l.text.upper()) and l.y < 1150] and \
-                    not any(any(m in q.text.upper() for m in ("LEVEL", "EVEL ", "SCHADEN", "NIEDERLAGE", "SIEG", "MVP",
-                                                              "BEREIT")) for q in z) and \
-                    not [q for q in ocr.lesen(img, (150, 1130, 850, 65))
-                         if len(q.text.strip()) >= 3 and waffen.finden(q.text) is not None]:
-                self.log("info", "waffe", "Waffenliste nicht aufgegangen – klicke WAFFEN erneut")
-                self.f.klick(805, 1245)
-                time.sleep(0.9)
+            _offen81 = False
+            for _w81 in range(4):
+                time.sleep(0.6 if _w81 == 0 else 0.35)
                 img = self.f.bild()
                 z = ocr.lesen(img, (0, 250, 1875, 950))
+                if _wl_offen81(img, z):
+                    _offen81 = True
+                    break
+                if time.time() - _t81 > 1.8:
+                    break
+            if _offen81 and _w81 > 0:
+                self.log("info", "waffe", f"Waffenliste erst nach {time.time() - _t81:.1f} s offen – nicht nachgeklickt")
+            if not _offen81:
+                self.log("info", "waffe", f"Waffenliste nach {time.time() - _t81:.1f} s nicht aufgegangen – klicke WAFFEN erneut")
+                self.f.klick(805, 1245)
+                for _w81 in range(3):
+                    time.sleep(0.7 if _w81 == 0 else 0.4)
+                    img = self.f.bild()
+                    z = ocr.lesen(img, (0, 250, 1875, 950))
+                    if _wl_offen81(img, z):
+                        break
             kopf = [l for l in z if ("WAFFE" in l.text.upper() or "FFEN" in l.text.upper()) and l.y < 1150]
             streifen = ocr.lesen(img, (150, 1130, 850, 65))
             z = z + [q for q in streifen if not any(abs(q.y - p.y) < 12 and abs(q.x - p.x) < 40 for p in z)]

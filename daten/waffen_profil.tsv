@@ -1,433 +1,433 @@
 id|name|familie|stufe|flug|schaden_wann|schaden|potenzial|radius_px|teilung|mehrziel|kill_bis_lp|schuesse|treffer|quote|xp_je_treffer_gemessen|p_treffer|xp_je_treffer|xp_je_schuss|beobachtet
-rock2|Feuerball|rock|2|Bogen|springt wie ein Stein, Schaden bei JEDEM Aufschlag, hinterlässt jedes Mal Feuer (Zusatzschaden)| (max 186)|90.00|66.00||nein|81|23|18|0.78|22.44|0.78|20.45|16.00|
-nuke1|Mega-Atombombe|nuke|1|Bogen|sofort beim Aufschlag|1x100 (max 100)|100.00|154.00||ja|90|16|14|0.88|19.57|0.88|18.11|15.84|
-dig2|Ausgrabung|dig|2|Bogen|bei JEDEM Aufschlag (springt weiter)|4x6 (max 288)|120.00|44.00|gleich beim Abschuss (Salve/Fächer) 12|ja|109|23|18|0.78|20.44|0.78|19.37|15.16|
-hive2|Wespen|hive|2|Bogen|sofort beim Aufschlag|1x10 (max 180)|70.00|52.20|gleich beim Abschuss (Salve/Fächer) 18|ja|63|31|28|0.90|16.89|0.90|16.11|14.55|
-fireworks2|Pyrotechnik|fireworks|2|Bogen|sofort beim Aufschlag|1x15 (max 1035)|120.00|165.00|in der Luft kurz vor dem Aufschlag 69|ja|109|26|22|0.85|17.36|0.85|17.02|14.40|
-dualroller1|Verteiler|dualroller|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x15 (max 135)|60.00|33.00|wo die Markierung liegen bleibt (von oben) 9|ja|54|33|28|0.85|17.29|0.85|16.33|13.86|
-spider3|Schwarze Witwe|spider|3|Bogen|sofort beim Aufschlag|1x14 (max 504)|80.00|55.80|mehrstufig beim Aufschlag 1>3>9>18>36|ja|72|16|13|0.81|18.00|0.81|16.47|13.38|
-travel1|Plünderer|travel|1|Bogen|sofort beim Aufschlag|1x5 (max 50)|80.00|48.60|gleich beim Abschuss (Salve/Fächer) 10|ja|72|28|23|0.82|16.96|0.82|16.16|13.27|bei Wind 98 erratisch – nicht bei starkem Wind wählen
-spider0|Spinne|spider|0|Bogen|sofort beim Aufschlag|1x25 (max 300)|60.00|45.00|mehrstufig beim Aufschlag 1>3>6>12|ja|54|11|11|1.00|13.09|1.00|12.44|12.44|
-nuke0|Atombombe|nuke|0|Bogen|sofort beim Aufschlag|1x80 (max 80)|80.00|121.00||teils|72|12|10|0.83|15.40|0.83|14.43|12.03|
-madbirds2|Zornige Vögel|madbirds|2|Bogen|roter Vogel (20), blauer Vogel (3x10), gelber Vogel (40) nacheinander|1x20 + 3x10 + 1x40 (max 90)|70.00|121.00|in der Luft kurz vor dem Aufschlag|teils|63|16|15|0.94|13.13|0.94|12.79|11.99|
-strobe2|Rave|strobe|2|Bogen|sofort beim Aufschlag|1x4 (max 4)|88.00|181.50||ja|80|24|22|0.92|13.05|0.92|13.06|11.97|
-tweeter1|Squawker|tweeter|1|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x10 (max 10)|70.00|61.60|beim Aufschlag|nein|63|18|14|0.78|16.14|0.78|14.99|11.66|
-pentagram1|Pentaslam|pentagram|1|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|20x10 (max 200)|100.00|302.50|beim Aufschlag 1|ja|90|12|10|0.83|13.40|0.83|13.60|11.33|
-train1|Schnellzug|train|1|Bogen|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x6 (max 72)|50.00|64.80|gleich beim Abschuss (Salve/Fächer) 12|ja|45|36|26|0.72|16.73|0.72|15.69|11.33|0-XP-Prüfung: Zug blieb am Ring hängen bzw. Wind versetzte ihn – trotzdem Ø 17 XP je Treffer (stärker als Wiki)
-napalm2|Feuersturm|napalm|2|Leuchtkugel|zerplatzt kurz vor dem Boden in 11 Flammen (Schrotfächer)|1x6 (max 12)|120.00|66.00|in der Luft kurz vor dem Aufschlag 11|ja|109|30|21|0.70|15.81|0.70|15.75|11.02|nur 0,3–0,5 der Wiki-XP – Flammenfächer verteilt sich, meist trifft nur ein Teil
-geo2|Achteck|geo|2|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x30 (max 240)|90.00|60.50|in der Luft kurz vor dem Aufschlag 8|ja|81|22|16|0.73|15.50|0.73|14.96|10.88|
-partition1|Raumteiler|partition|1|sucht Gegner|sofort beim Aufschlag|6x11 (max 66)|66.00|0.00||nein|59|31|23|0.74|15.26|0.74|14.58|10.82|
-stream3|Tsunami|stream|3|Bogen|sofort beim Aufschlag|1x3 (max 144)|70.00|62.00|gleich beim Abschuss (Salve/Fächer) 48|ja|63|12|11|0.92|11.82|0.92|11.80|10.81|
-travel0|Reisende|travel|0|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x8 (max 40)|50.00|45.00|beim Aufschlag 5|ja|45|21|17|0.81|13.94|0.81|13.10|10.61|
-spider2|Opa Langbein|spider|2|Bogen|sofort beim Aufschlag|1x22 (max 550)|60.00|52.20|mehrstufig beim Aufschlag 1>5>25|ja|54|17|13|0.76|14.62|0.76|13.61|10.41|
-cat2|Superkatze|cat|2|Bogen|sofort beim Aufschlag|1x55 (max 55)|55.00|137.50||teils|49|15|10|0.67|17.90|0.67|15.47|10.32|
-break2|Superzerbrecher|break|2|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x15 (max 135)|70.00|63.80|beim Aufschlag 9|ja|63|17|13|0.76|14.15|0.76|13.49|10.31|Flugbild: Aufschlag selbst macht keinen Schaden, die Stücke hüpfen seitlich weiter – Volltreffer auf den Panzer bringt oft 0 XP (Wiki
-arrow2|Brandpfeil|arrow|2|Bogen|sofort beim Aufschlag|1x80 (max 80)|100.00|25.50||nein|90|14|9|0.64|16.89|0.64|15.86|10.19|
-rapid3|Repetiergeschütz|rapid|3|Bogen|sofort beim Aufschlag|1x4 (max 160)|70.00|6.60|gleich beim Abschuss (Salve/Fächer) 40|ja|63|14|13|0.93|10.46|0.93|10.82|10.05|
+nuke1|Mega-Atombombe|nuke|1|Bogen|sofort beim Aufschlag|1x100 (max 100)|100.00|154.00||ja|90|23|21|0.91|19.76|0.91|18.65|17.03|
+fireworks2|Pyrotechnik|fireworks|2|Bogen|sofort beim Aufschlag|1x15 (max 1035)|120.00|165.00|in der Luft kurz vor dem Aufschlag 69|ja|109|31|26|0.84|18.23|0.84|17.79|14.92|
+hive2|Wespen|hive|2|Bogen|sofort beim Aufschlag|1x10 (max 180)|70.00|52.20|gleich beim Abschuss (Salve/Fächer) 18|ja|63|38|34|0.89|17.09|0.89|16.40|14.68|
+nuke0|Atombombe|nuke|0|Bogen|sofort beim Aufschlag|1x80 (max 80)|80.00|121.00||teils|72|21|19|0.90|16.53|0.90|15.69|14.19|
+dig2|Ausgrabung|dig|2|Bogen|bei JEDEM Aufschlag (springt weiter)|4x6 (max 288)|120.00|44.00|gleich beim Abschuss (Salve/Fächer) 12|ja|109|27|21|0.78|18.81|0.78|18.17|14.13|
+dualroller1|Verteiler|dualroller|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x15 (max 135)|60.00|33.00|wo die Markierung liegen bleibt (von oben) 9|ja|54|43|38|0.88|16.42|0.88|15.79|13.95|
+strobe2|Rave|strobe|2|Bogen|sofort beim Aufschlag|1x4 (max 4)|88.00|181.50||ja|80|35|32|0.91|14.19|0.91|14.04|12.84|
+rock2|Feuerball|rock|2|Bogen|springt wie ein Stein, Schaden bei JEDEM Aufschlag, hinterlässt jedes Mal Feuer (Zusatzschaden)| (max 186)|90.00|66.00||nein|81|36|25|0.69|19.44|0.69|18.41|12.78|
+geo2|Achteck|geo|2|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x30 (max 240)|90.00|60.50|in der Luft kurz vor dem Aufschlag 8|ja|81|31|24|0.77|16.29|0.77|15.77|12.21|
+spider3|Schwarze Witwe|spider|3|Bogen|sofort beim Aufschlag|1x14 (max 504)|80.00|55.80|mehrstufig beim Aufschlag 1>3>9>18>36|ja|72|20|15|0.75|17.40|0.75|16.18|12.13|
+madbirds2|Zornige Vögel|madbirds|2|Bogen|roter Vogel (20), blauer Vogel (3x10), gelber Vogel (40) nacheinander|1x20 + 3x10 + 1x40 (max 90)|70.00|121.00|in der Luft kurz vor dem Aufschlag|teils|63|21|19|0.90|13.47|0.90|13.11|11.87|
+train1|Schnellzug|train|1|Bogen|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x6 (max 72)|50.00|64.80|gleich beim Abschuss (Salve/Fächer) 12|ja|45|47|36|0.77|16.14|0.77|15.42|11.81|0-XP-Prüfung: Zug blieb am Ring hängen bzw. Wind versetzte ihn – trotzdem Ø 17 XP je Treffer (stärker als Wiki)
+travel1|Plünderer|travel|1|Bogen|sofort beim Aufschlag|1x5 (max 50)|80.00|48.60|gleich beim Abschuss (Salve/Fächer) 10|ja|72|38|28|0.74|16.36|0.74|15.77|11.62|bei Wind 98 erratisch – nicht bei starkem Wind wählen
+partition1|Raumteiler|partition|1|sucht Gegner|sofort beim Aufschlag|6x11 (max 66)|66.00|0.00||nein|59|38|28|0.74|16.32|0.74|15.58|11.48|
+spider0|Spinne|spider|0|Bogen|sofort beim Aufschlag|1x25 (max 300)|60.00|45.00|mehrstufig beim Aufschlag 1>3>6>12|ja|54|15|13|0.87|13.77|0.87|13.00|11.27|
+static2|Störungskette|static|2|sucht Gegner|sofort beim Aufschlag|1x25 (max 25)|40.00|110.00||teils|36|28|21|0.75|16.33|0.75|15.02|11.26|
+blackhole1|Kosmischer Riss|blackhole|1|Bogen|sofort beim Aufschlag|4x25 (max 100)|100.00|97.20||nein|90|17|13|0.76|14.62|0.76|14.44|11.05|
+tweeter1|Squawker|tweeter|1|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x10 (max 10)|70.00|61.60|beim Aufschlag|nein|63|22|16|0.73|16.25|0.73|15.18|11.04|
+pentagram1|Pentaslam|pentagram|1|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|20x10 (max 200)|100.00|302.50|beim Aufschlag 1|ja|90|20|16|0.80|13.62|0.80|13.71|10.97|
+radar1|Sonar|radar|1|sucht Gegner|fliegt normal und scannt mit einer weißen Linie; trifft die Linie einen Gegner, haftet eine grüne Kugel an ihm und explodiert nach wenigen Sekunden|1x50 (max 50)|50.00|72.60||nein|45|15|12|0.80|15.08|0.80|13.66|10.93|
+napalm2|Feuersturm|napalm|2|Leuchtkugel|zerplatzt kurz vor dem Boden in 11 Flammen (Schrotfächer)|1x6 (max 12)|120.00|66.00|in der Luft kurz vor dem Aufschlag 11|ja|109|36|25|0.69|15.72|0.69|15.68|10.89|nur 0,3–0,5 der Wiki-XP – Flammenfächer verteilt sich, meist trifft nur ein Teil
+sawblade2|Diamantsäge|sawblade|2|Bogen|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x40 (max 40)|40.00|52.20||nein|36|25|22|0.88|12.86|0.88|12.24|10.77|
+cat2|Superkatze|cat|2|Bogen|sofort beim Aufschlag|1x55 (max 55)|55.00|137.50||teils|49|19|14|0.74|15.86|0.74|14.48|10.67|
+terra3|Trichter|terra|3|Bogen|sofort beim Aufschlag|1x20 (max 20)|60.00|176.00||ja|54|12|10|0.83|13.50|0.83|12.67|10.56|
+travel0|Reisende|travel|0|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x8 (max 40)|50.00|45.00|beim Aufschlag 5|ja|45|22|18|0.82|13.56|0.82|12.84|10.50|
+strobe1|Strobo|strobe|1|Bogen|sofort beim Aufschlag|1x4 (max 4)|72.00|154.00||ja|65|26|18|0.69|15.78|0.69|14.93|10.34|
+arrow1|Pfeil und Bogen|arrow|1|Bogen|sofort beim Aufschlag|1x80 (max 80)|90.00|23.80||nein|81|24|16|0.67|16.12|0.67|15.44|10.29|
+v1|Fliegendes V|v|1|Bogen|sofort beim Aufschlag|1x15 (max 150)|60.00|66.00|gleich beim Abschuss (Salve/Fächer) 10|ja|54|37|33|0.89|11.24|0.89|11.21|10.00|
+turret0|Mini-Geschütz|turret|0|sucht Gegner|baut beim Aufschlag ein Geschütz, das 3 Salven à 5 Schuss auf den nächsten Gegner feuert (ungenau)||60.00|88.00||nein|54|25|20|0.80|12.85|0.80|12.48|9.98|
+shot3|Massiver Schuss|shot|3|Bogen|sofort beim Aufschlag|1x40 (max 40)|40.00|107.80||teils|36|20|18|0.90|11.50|0.90|11.07|9.96|
 confuser0|Confuser|confuser|0|Bogen|sofort beim Aufschlag|1x60 (max 60)|60.00|70.00||nein|54|1|1|1.00|23.00|0.77|13.00|9.95|
-sawblade2|Diamantsäge|sawblade|2|Bogen|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x40 (max 40)|40.00|52.20||nein|36|21|18|0.86|12.11|0.86|11.54|9.89|
-radar1|Sonar|radar|1|sucht Gegner|fliegt normal und scannt mit einer weißen Linie; trifft die Linie einen Gegner, haftet eine grüne Kugel an ihm und explodiert nach wenigen Sekunden|1x50 (max 50)|50.00|72.60||nein|45|13|10|0.77|14.10|0.77|12.82|9.86|
-throwstar2|Ninja|throwstar|2|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x20 (max 240)|80.00|33.00|beim Aufschlag 12|ja|72|27|20|0.74|13.45|0.74|13.26|9.82|
-turret0|Mini-Geschütz|turret|0|sucht Gegner|baut beim Aufschlag ein Geschütz, das 3 Salven à 5 Schuss auf den nächsten Gegner feuert (ungenau)||60.00|88.00||nein|54|21|17|0.81|12.41|0.81|12.09|9.79|
-arrow1|Pfeil und Bogen|arrow|1|Bogen|sofort beim Aufschlag|1x80 (max 80)|90.00|23.80||nein|81|16|10|0.62|16.60|0.62|15.48|9.68|
-v1|Fliegendes V|v|1|Bogen|sofort beim Aufschlag|1x15 (max 150)|60.00|66.00|gleich beim Abschuss (Salve/Fächer) 10|ja|54|29|26|0.90|10.73|0.90|10.77|9.66|
-shot3|Massiver Schuss|shot|3|Bogen|sofort beim Aufschlag|1x40 (max 40)|40.00|107.80||teils|36|12|10|0.83|12.60|0.83|11.57|9.64|
+stream3|Tsunami|stream|3|Bogen|sofort beim Aufschlag|1x3 (max 144)|70.00|62.00|gleich beim Abschuss (Salve/Fächer) 48|ja|63|15|13|0.87|11.23|0.87|11.38|9.86|
+jackpot1|Mega-Jackpot|jackpot|1|Bogen|sofort beim Aufschlag|1x110 (max 110)|55.00|54.00||nein|49|7|6|0.86|14.17|0.78|12.56|9.80|
+break3|Zerbrecherkette|break|3|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x18 (max 144)|70.00|68.20|mehrstufig beim Aufschlag 2>4>8|ja|63|14|11|0.79|12.73|0.79|12.42|9.76|Flugbild: Aufschlag selbst macht keinen Schaden, die Stücke hüpfen seitlich weiter – Volltreffer auf den Panzer bringt oft 0 XP (Wiki
+bounstrike0|Hüpfangriff|bounstrike|0|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x11 (max 88)|50.00|22.00|wo die Markierung liegen bleibt (von oben) 8|ja|45|20|19|0.95|10.26|0.95|10.26|9.75|
+godrays0|Göttliche Strahlen|godrays|0|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x6 (max 216)|60.00|40.00|wo die Markierung liegen bleibt (von oben) 36|ja|54|18|13|0.72|14.38|0.72|13.44|9.71|
 confuser2|Mega-Confuser|confuser|2|Bogen|sofort beim Aufschlag|1x80 (max 80)|80.00|81.20||nein|72|1|1|1.00|13.00|0.77|12.58|9.63|
-kamikaze1|Selbstmordattentäter|kamikaze|1|Leuchtkugel|nach der Markierung Kugelhagel von oben (je 15), danach stürzt das Flugzeug in der Nähe ab|1x15 (max 15)|110.00|110.00||teils|99|32|22|0.69|13.82|0.69|13.99|9.62|
-hive0|Bienenstock|hive|0|Bogen|sofort beim Aufschlag|1x10 (max 120)|50.00|45.00|gleich beim Abschuss (Salve/Fächer) 12|ja|45|14|12|0.86|11.58|0.86|11.19|9.59|
-static2|Störungskette|static|2|sucht Gegner|sofort beim Aufschlag|1x25 (max 25)|40.00|110.00||teils|36|23|16|0.70|15.12|0.70|13.79|9.59|
-terra3|Trichter|terra|3|Bogen|sofort beim Aufschlag|1x20 (max 20)|60.00|176.00||ja|54|6|5|0.83|14.40|0.75|12.70|9.54|
-terra1|Wand|terra|1|Bogen|sofort beim Aufschlag|1x35 (max 35)|35.00|33.00||nein|31|14|10|0.71|15.30|0.71|13.24|9.46|
-napalm1|Heftiges Napalm|napalm|1|Bogen|zerplatzt kurz vor dem Boden in 11 Flammen (Schrotfächer)||75.00|86.40|in der Luft kurz vor dem Aufschlag 11|ja|68|19|18|0.95|9.33|0.95|9.94|9.42|
+sausage0|Sausage|sausage|0|Bogen|Kette aus Wurst-Explosionen, fliegt mit Schwerkraft durchs Gelände (wie Regenbogen)|1x40 (max 40)|80.00|30.00||nein|72|14|10|0.71|13.90|0.71|13.43|9.60|
+arrow2|Brandpfeil|arrow|2|Bogen|sofort beim Aufschlag|1x80 (max 80)|100.00|25.50||nein|90|22|12|0.55|19.00|0.55|17.53|9.56|
+rapid3|Repetiergeschütz|rapid|3|Bogen|sofort beim Aufschlag|1x4 (max 160)|70.00|6.60|gleich beim Abschuss (Salve/Fächer) 40|ja|63|19|18|0.95|9.61|0.95|10.08|9.55|
+popcorn2|Verbranntes Popcorn|popcorn|2|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x2 (max 30)|60.00|63.80|wo die Markierung liegen bleibt (von oben) 15|ja|54|19|17|0.89|10.47|0.89|10.59|9.48|Körner streuen sehr breit, Treffer eher Zufall
+hive0|Bienenstock|hive|0|Bogen|sofort beim Aufschlag|1x10 (max 120)|50.00|45.00|gleich beim Abschuss (Salve/Fächer) 12|ja|45|16|13|0.81|12.15|0.81|11.62|9.45|
+pentagram0|Pentagram|pentagram|0|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x20 (max 20)|80.00|165.00|beim Aufschlag 1|ja|72|10|7|0.70|14.14|0.70|13.46|9.42|
+break2|Superzerbrecher|break|2|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x15 (max 135)|70.00|63.80|beim Aufschlag 9|ja|63|25|18|0.72|13.44|0.72|13.08|9.41|Flugbild: Aufschlag selbst macht keinen Schaden, die Stücke hüpfen seitlich weiter – Volltreffer auf den Panzer bringt oft 0 XP (Wiki
 confuser1|Super-Confuser|confuser|1|Bogen|sofort beim Aufschlag|1x65 (max 65)|65.00|75.60||nein|59|4|4|1.00|12.00|0.81|11.65|9.40|
-flower1|Blumenstrauß|flower|1|Bogen|sofort beim Aufschlag|8x10 (max 80)|120.00|55.00||nein|109|33|24|0.73|12.21|0.73|12.78|9.29|
-bounstrike0|Hüpfangriff|bounstrike|0|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x11 (max 88)|50.00|22.00|wo die Markierung liegen bleibt (von oben) 8|ja|45|17|16|0.94|9.75|0.94|9.87|9.29|
-strobe1|Strobo|strobe|1|Bogen|sofort beim Aufschlag|1x4 (max 4)|72.00|154.00||ja|65|21|16|0.76|12.19|0.76|12.12|9.23|
-bounstrike1|Hüpfschwall|bounstrike|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x9 (max 108)|60.00|64.80|wo die Markierung liegen bleibt (von oben) 12|ja|54|27|24|0.89|10.25|0.89|10.38|9.23|
-sausage0|Sausage|sausage|0|Bogen|Kette aus Wurst-Explosionen, fliegt mit Schwerkraft durchs Gelände (wie Regenbogen)|1x40 (max 40)|80.00|30.00||nein|72|12|8|0.67|14.62|0.67|13.81|9.21|
-popcorn2|Verbranntes Popcorn|popcorn|2|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x2 (max 30)|60.00|63.80|wo die Markierung liegen bleibt (von oben) 15|ja|54|15|13|0.87|10.46|0.87|10.61|9.20|Körner streuen sehr breit, Treffer eher Zufall
-throwstar0|Wurfstern|throwstar|0|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x20 (max 160)|60.00|33.00|beim Aufschlag 8|ja|54|19|14|0.74|13.00|0.74|12.47|9.19|
-area1|Flächenangriff|area|1|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|10x12 (max 120)|50.00|66.00|beim Aufschlag|nein|45|36|27|0.75|12.56|0.75|12.20|9.15|
-blackhole1|Kosmischer Riss|blackhole|1|Bogen|sofort beim Aufschlag|4x25 (max 100)|100.00|97.20||nein|90|12|8|0.67|13.50|0.67|13.69|9.13|
-ringer2|Olympischer Ringer|ringer|2|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|5x15 (max 75)|60.00|110.00|beim Aufschlag|teils|54|25|17|0.68|14.00|0.68|13.32|9.06|
-twink1|Funkler|twink|1|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x7 (max 119)|50.00|54.00|beim Aufschlag 17|ja|45|18|11|0.61|16.82|0.61|14.77|9.02|
-waterballoons1|Wasserbomben-Trio|waterballoons|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x7 (max 70)|50.00|59.40|mehrstufig 3>10|ja|45|9|8|0.89|10.75|0.85|10.56|9.02|
-homing1|Homing Rockets|homing|1|sucht Gegner|2 Raketen, jede zielt am Scheitel auf den nächsten Gegner|2x40 (max 80)|60.00|48.60|gleich beim Abschuss (Salve/Fächer) 2|nein|54|15|10|0.67|14.70|0.67|13.47|8.98|
-zip1|Doppelzipper|zip|1|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|16x2 (max 32)|32.00|165.00|beim Aufschlag|ja|29|14|11|0.79|12.45|0.79|11.34|8.91|
-break3|Zerbrecherkette|break|3|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x18 (max 144)|70.00|68.20|mehrstufig beim Aufschlag 2>4>8|ja|63|7|6|0.86|10.83|0.79|11.25|8.91|Flugbild: Aufschlag selbst macht keinen Schaden, die Stücke hüpfen seitlich weiter – Volltreffer auf den Panzer bringt oft 0 XP (Wiki
-spotter2|Aufklärer XXL|spotter|2|Bogen|sofort beim Aufschlag|1x6 (max 132)|60.00|40.60|gleich beim Abschuss (Salve/Fächer) 22|ja|54|28|18|0.64|14.61|0.64|13.83|8.89|
-v0|Kleines V|v|0|Bogen|sofort beim Aufschlag|1x15 (max 90)|45.00|66.00|gleich beim Abschuss (Salve/Fächer) 6|ja|40|21|16|0.76|12.12|0.76|11.59|8.83|
-homing0|Homing Missile|homing|0|sucht Gegner|zielt am Scheitel auf den nächsten Gegner und stürzt auf ihn|1x70 (max 70)|70.00|88.00||nein|63|6|4|0.67|15.50|0.66|13.42|8.80|
-spider1|Tarantel|spider|1|Bogen|sofort beim Aufschlag|1x20 (max 360)|70.00|48.60|mehrstufig beim Aufschlag 1>3>9>18|ja|63|15|11|0.73|12.09|0.73|11.98|8.79|
-radar0|Radar|radar|0|sucht Gegner|fliegt normal und scannt mit einer weißen Linie; trifft die Linie einen Gegner, haftet eine grüne Kugel an ihm und explodiert nach wenigen Sekunden|1x50 (max 50)|50.00|72.60||nein|45|8|6|0.75|13.17|0.74|11.84|8.76|
-cactus1|Kakteenhagel|cactus|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x10 (max 240)|80.00|33.00|mehrstufig beim Aufschlag 4>6|ja|72|29|23|0.79|10.70|0.79|11.02|8.74|
-boomerang1|Großer Bumerang|boomerang|1|Bogen|sofort beim Aufschlag|1x60 (max 60)|60.00|110.00||teils|54|27|20|0.74|11.95|0.74|11.76|8.71|
-partition0|Zwischenwand|partition|0|sucht Gegner|sofort beim Aufschlag|6x10 (max 60)|60.00|0.00||nein|54|20|14|0.70|12.86|0.70|12.37|8.66|
-chunk1|Brocken|chunk|1|Bogen|sofort beim Aufschlag|1x50 (max 50)|50.00|66.00||nein|45|39|28|0.72|12.36|0.72|12.04|8.64|
-shadow0|Schatten|shadow|0|Bogen|sofort beim Aufschlag|1x40 (max 40)|40.00|121.00||teils|36|15|12|0.80|11.33|0.80|10.79|8.64|
-restrictedbar1|CensorBar|restrictedbar|1|Bogen|sofort beim Aufschlag|1x0|40.00|54.00||nein|36|9|8|0.89|10.12|0.87|9.88|8.62|
-snipe2|SmartSnipe|snipe|2|sucht Gegner|sofort beim Aufschlag|1x100 (max 100)|90.00|29.00||nein|81|18|11|0.61|14.45|0.61|14.08|8.60|
-restrictedbar2|RedactedBar|restrictedbar|2|Bogen|sofort beim Aufschlag|1x0|55.00|58.00||nein|49|2|2|1.00|11.00|0.80|10.73|8.57|
-roll1|Schwerer Roller|roll|1|Bogen|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x40 (max 40)|40.00|66.00||nein|36|19|15|0.79|11.27|0.79|10.82|8.55|
-disco1|Dufte Diskokugel|disco|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x25 (max 25)|60.00|77.00|wo die Markierung liegen bleibt (von oben) 20|ja|54|42|26|0.62|14.23|0.62|13.71|8.49|182525 (+6): der Disco-Strahl kam ~100 px rechts vom Plan herunter – Diskokugel trifft nicht dort, wo die Kugel landet
-bounstrike2|Hüpfsturm|bounstrike|2|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x7 (max 112)|70.00|69.60|wo die Markierung liegen bleibt (von oben) 16|ja|63|10|8|0.80|9.88|0.80|10.60|8.48|
-spotter0|Aufklärer|spotter|0|Bogen|sofort beim Aufschlag|1x6 (max 96)|40.00|35.00|gleich beim Abschuss (Salve/Fächer) 16|ja|36|21|15|0.71|12.60|0.71|11.82|8.45|
-ghost1|Gespenster|ghost|1|Bogen|sofort beim Aufschlag|1x8 (max 40)|30.00|220.00|gleich beim Abschuss (Salve/Fächer) 5|ja|27|33|30|0.91|9.37|0.91|9.28|8.44|
-backroll1|Schwerer Rückroller|backroll|1|Bogen|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x40 (max 40)|40.00|137.50||teils|36|19|14|0.74|12.14|0.74|11.45|8.43|
-split1|Doppelspalter|split|1|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x18 (max 72)|30.00|82.50|in der Luft kurz vor dem Aufschlag 4|nein|27|11|11|1.00|8.27|1.00|8.42|8.42|
-pentagram0|Pentagram|pentagram|0|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x20 (max 20)|80.00|165.00|beim Aufschlag 1|ja|72|8|5|0.62|13.20|0.65|12.85|8.34|
-needle1|Dual-Nadelwerfer|needle|1|Bogen|sofort beim Aufschlag|1x10 (max 200)|65.00|37.80|gleich beim Abschuss (Salve/Fächer) 20|ja|59|31|26|0.84|9.65|0.84|9.93|8.33|
-sprout0|Keimling|sprout|0|Bogen|Aufschlag + je 4 Teile fliegen zu beiden Seiten raus und explodieren beim Landen (Wind!)||40.00|33.00|beim Aufschlag 8|ja|36|19|16|0.84|9.94|0.84|9.83|8.28|
-frog0|Kaulquappen|frog|0|Bogen|sofort beim Aufschlag|1x7 (max 84)|40.00|22.00|gleich beim Abschuss (Salve/Fächer) 12|ja|36|15|14|0.93|8.57|0.93|8.82|8.23|
-fountain0|Brunnen|fountain|0|Bogen|beim Aufschlag entsteht eine Fontäne – Schaden durch die herabfallenden Tropfen in der Nähe||40.00|33.00|gleich beim Abschuss (Salve/Fächer) 9|ja|36|7|7|1.00|8.71|0.91|9.04|8.21|
-ghost0|Geisterbombe|ghost|0|Bogen|sofort beim Aufschlag|1x30 (max 30)|30.00|121.00||teils|27|25|19|0.76|11.32|0.76|10.78|8.19|
-napalm0|Napalm|napalm|0|Bogen|zerplatzt kurz vor dem Boden in 11 Flammen (Schrotfächer)||50.00|80.00|in der Luft kurz vor dem Aufschlag 11|ja|45|16|12|0.75|11.17|0.75|10.90|8.17|
-fountain2|Rasensprenger|fountain|2|Bogen|beim Aufschlag entsteht eine Fontäne – Schaden durch die herabfallenden Tropfen in der Nähe|1x10 (max 120)|60.00|63.80|mehrstufig beim Aufschlag 3>12|ja|54|19|13|0.68|12.31|0.68|11.94|8.17|
-blackhole0|Schwarzes Loch|blackhole|0|Bogen|sofort beim Aufschlag|4x20 (max 80)|80.00|90.00||nein|72|16|10|0.62|13.30|0.62|13.03|8.15|
-snake2|Kobra|snake|2|Bogen|sofort beim Aufschlag|35x10 (max 350)|80.00|44.00||nein|72|16|9|0.56|15.56|0.56|14.46|8.14|Kobra 164414: nach Strich+Ring flog die Schlange flach geradeaus zurück, ~50 px über dem Ziel hinweg bis zu mir (Explosion an mir) – 
-bounsplode2|Dreifach-Hüpfplosion|bounsplode|2|Bogen|sofort beim Aufschlag|3x6 (max 18)|90.00|55.00||nein|81|22|17|0.77|9.71|0.77|10.51|8.12|
-bound2|Dreifach-Hopser|bound|2|sucht Gegner|1. Aufschlag harmlos – springt dann zum nächsten Gegner und explodiert dort (Gelände, Banden, Portale auf dem Sprungweg werden NICHT beachtet)|1x15 (max 45)|45.00|66.00|gleich beim Abschuss (Salve/Fächer) 3|nein|40|21|15|0.71|11.87|0.71|11.37|8.12|
-quicksand0|Treibsand|quicksand|0|unterirdisch|viele Sandkörner fliegen durchs Gelände und explodieren unterirdisch – Schaden an Panzern darüber (je 3)|30x3 (max 90)|30.00|33.00|gleich beim Abschuss (Salve/Fächer) 30|ja|27|33|22|0.67|12.95|0.67|12.18|8.12|
-deceiver1|Täuscher|deceiver|1|Bogen|sofort beim Aufschlag|1x115 (max 115)|60.00|54.00||nein|54|14|10|0.71|11.50|0.71|11.33|8.10|
-salt2|Paprika|salt|2|Bogen|sofort beim Aufschlag|1x5 (max 60)|40.00|46.40|gleich beim Abschuss (Salve/Fächer) 12|ja|36|11|10|0.91|8.60|0.91|8.90|8.09|
-botherer0|Botherer|botherer|0|sucht Gegner|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x1 (max 30)|100.00|55.00|in der Luft kurz vor dem Aufschlag 30|ja|90|18|12|0.67|11.33|0.67|12.12|8.08|
-nade2|Multinate|nade|2|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x20 + 5x20 (max 120)|90.00|55.00||nein|81|17|12|0.71|10.67|0.71|11.43|8.07|
-fire0|Flamme|fire|0|Bogen|beim Aufschlag, aber verzögert|1x3 (max 36)|25.00|70.00|gleich beim Abschuss (Salve/Fächer) 12|ja|22|17|16|0.94|8.62|0.94|8.57|8.06|
-hive1|Killerbienen|hive|1|Bogen|sofort beim Aufschlag|1x10 (max 150)|60.00|48.60|gleich beim Abschuss (Salve/Fächer) 15|ja|54|16|10|0.62|13.80|0.62|12.87|8.04|
-quicksand1|Wüste|quicksand|1|unterirdisch|viele Sandkörner fliegen durchs Gelände und explodieren unterirdisch – Schaden an Panzern darüber (je 3)|35x3 (max 105)|35.00|38.50|gleich beim Abschuss (Salve/Fächer) 35|ja|31|23|16|0.70|12.31|0.70|11.55|8.04|
-cropduster1|NoxiousDuster|cropduster|1|Bogen|sofort beim Aufschlag|1x7 (max 7)|50.00|81.00||nein|45|7|5|0.71|13.40|0.68|11.82|8.02|185852 ToxicDuster (−1 XP): Giftwolke an NimbleRaccoon erreichte mich 150 px daneben – Sicherabstand 220 px
-pixel2|Superpixel|pixel|2|Bogen|sofort beim Aufschlag|1x45 (max 45)|45.00|88.00||nein|40|18|13|0.72|11.54|0.72|11.08|8.00|
-frog2|Ochsenfrösche|frog|2|Bogen|sofort beim Aufschlag|1x7 + 1x40 (max 84)|70.00|55.00|gleich beim Abschuss (Salve/Fächer) 12|ja|63|18|15|0.83|8.87|0.83|9.59|7.99|
-sprout1|Blüte|sprout|1|Bogen|wie Keimling, am Scheitel der Teile kommt eine zweite Welle – mehr Schaden, weiter im Wind||60.00|44.00|beim Aufschlag, dann am Scheitel der Teile 8>16|ja|54|25|17|0.68|11.94|0.68|11.73|7.97|
-air3|Artillerie|air|3|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x25 (max 25)|60.00|385.00||ja|54|9|7|0.78|10.29|0.75|10.58|7.97|
-ringer1|Schwerer Ringer|ringer|1|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x50 (max 50)|50.00|154.00|beim Aufschlag|ja|45|16|13|0.81|9.62|0.81|9.79|7.96|
-geo1|Sechseck|geo|1|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x30 (max 180)|75.00|77.00|in der Luft kurz vor dem Aufschlag 6|ja|68|14|10|0.71|10.50|0.71|11.04|7.89|
-radar2|Lidar|radar|2|sucht Gegner|fliegt normal und scannt mit einer weißen Linie; trifft die Linie einen Gegner, haftet eine grüne Kugel an ihm und explodiert nach wenigen Sekunden|1x60 (max 60)|60.00|72.60||nein|54|0|0|||0.71|11.00|7.86|
-snipe1|Sub-Sniper|snipe|1|Bogen|sofort beim Aufschlag|1x120 (max 120)|100.00|27.00||nein|90|19|11|0.58|13.36|0.58|13.56|7.85|
-storm1|Blitze|storm|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x20 (max 60)|50.00|64.80|wo die Markierung liegen bleibt (von oben) 3|nein|45|6|4|0.67|13.50|0.67|11.69|7.83|
-stream2|Fluss|stream|2|Bogen|sofort beim Aufschlag|1x8 (max 160)|80.00|58.00|gleich beim Abschuss (Salve/Fächer) 20|ja|72|11|8|0.73|9.62|0.73|10.73|7.80|
-fountain1|Springbrunnen|fountain|1|Bogen|beim Aufschlag entsteht eine Fontäne – Schaden durch die herabfallenden Tropfen in der Nähe||55.00|33.00|gleich beim Abschuss (Salve/Fächer) 17|ja|49|13|10|0.77|9.90|0.77|10.14|7.80|
-acidrain0|Acid Rain|acidrain|0|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x3 (max 60)|60.00|45.00|wo die Markierung liegen bleibt (von oben) 20|ja|54|11|7|0.64|13.14|0.64|12.25|7.80|
-tormentor0|Tormentor|tormentor|0|sucht Gegner|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x1 (max 1)|110.00|55.00|in der Luft kurz vor dem Aufschlag 40|ja|99|20|12|0.60|12.25|0.60|12.99|7.79|
-sausage2|Kielbasa|sausage|2|Bogen|Kette aus Wurst-Explosionen, fliegt mit Schwerkraft durchs Gelände (wie Regenbogen)|1x40 (max 40)|100.00|34.80||nein|90|0|0|||0.56|14.00|7.78|
-rapid2|Geschosssalven|rapid|2|Bogen|sofort beim Aufschlag|1x7 (max 42)|50.00|11.00|mehrstufig beim Aufschlag 3>6|ja|45|16|14|0.88|8.29|0.88|8.80|7.70|
-sausage1|Bratwurst|sausage|1|Bogen|Kette aus Wurst-Explosionen, fliegt mit Schwerkraft durchs Gelände (wie Regenbogen)|1x40 (max 40)|90.00|32.40||nein|81|6|3|0.50|16.67|0.53|14.53|7.70|
-godrays0|Göttliche Strahlen|godrays|0|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x6 (max 216)|60.00|40.00|wo die Markierung liegen bleibt (von oben) 36|ja|54|12|8|0.67|11.88|0.67|11.54|7.69|
-tweeter0|Tweeter|tweeter|0|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x13 (max 13)|65.00|57.20|beim Aufschlag|nein|59|15|9|0.60|13.56|0.60|12.78|7.67|
-acidrain1|Acid Hail|acidrain|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x3 (max 33)|80.00|48.60|wo die Markierung liegen bleibt (von oben) 11|ja|72|2|1|0.50|17.00|0.58|13.25|7.64|
-disco0|Diskokugel|disco|0|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x6 (max 120)|40.00|15.40|wo die Markierung liegen bleibt (von oben) 20|ja|36|35|32|0.91|8.16|0.91|8.34|7.62|
-cactus0|Kaktus|cactus|0|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x10 (max 120)|60.00|33.00|in der Luft kurz vor dem Aufschlag 12|ja|54|19|15|0.79|9.20|0.79|9.65|7.62|
-tweeter2|Woofer|tweeter|2|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x8 (max 8)|72.00|66.10|beim Aufschlag|nein|65|3|1|0.33|20.00|0.57|13.25|7.61|
-twink2|Knisterer|twink|2|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x9 (max 171)|65.00|58.00|beim Aufschlag 19|ja|59|20|15|0.75|9.73|0.75|10.14|7.61|
-portal1|ASHPD|portal|1|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x60 (max 60)|60.00|88.00|beim Aufschlag|nein|54|30|18|0.60|13.11|0.60|12.65|7.59|
-nade1|Trinate|nade|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x25 + 3x25 (max 100)|75.00|55.00||nein|68|12|8|0.67|10.88|0.67|11.36|7.57|
-banana1|Bananensplit|banana|1|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x25 (max 50)|60.00|77.00|in der Luft kurz vor dem Aufschlag 2|nein|54|24|17|0.71|10.59|0.71|10.68|7.57|
-godrays1|Gottheit|godrays|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x5 (max 300)|80.00|43.20|wo die Markierung liegen bleibt (von oben) 60|ja|72|25|17|0.68|10.71|0.68|11.11|7.56|
+snake2|Kobra|snake|2|Bogen|sofort beim Aufschlag|35x10 (max 350)|80.00|44.00||nein|72|24|15|0.62|15.80|0.62|14.97|9.36|Kobra 164414: nach Strich+Ring flog die Schlange flach geradeaus zurück, ~50 px über dem Ziel hinweg bis zu mir (Explosion an mir) – 
+radar0|Radar|radar|0|sucht Gegner|fliegt normal und scannt mit einer weißen Linie; trifft die Linie einen Gegner, haftet eine grüne Kugel an ihm und explodiert nach wenigen Sekunden|1x50 (max 50)|50.00|72.60||nein|45|9|7|0.78|13.43|0.77|12.10|9.35|
+spider2|Opa Langbein|spider|2|Bogen|sofort beim Aufschlag|1x22 (max 550)|60.00|52.20|mehrstufig beim Aufschlag 1>5>25|ja|54|20|14|0.70|14.14|0.70|13.32|9.32|
+partition0|Zwischenwand|partition|0|sucht Gegner|sofort beim Aufschlag|6x10 (max 60)|60.00|0.00||nein|54|25|19|0.76|12.58|0.76|12.25|9.31|
+rock1|Felsbrocken|rock|1|Bogen|sofort beim Aufschlag|1x28 (max 110)|60.00|60.50||nein|54|18|11|0.61|17.00|0.61|15.12|9.24|
+bounstrike2|Hüpfsturm|bounstrike|2|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x7 (max 112)|70.00|69.60|wo die Markierung liegen bleibt (von oben) 16|ja|63|16|13|0.81|11.23|0.81|11.38|9.24|
+kamikaze1|Selbstmordattentäter|kamikaze|1|Leuchtkugel|nach der Markierung Kugelhagel von oben (je 15), danach stürzt das Flugzeug in der Nähe ab|1x15 (max 15)|110.00|110.00||teils|99|40|27|0.68|13.48|0.68|13.68|9.23|
+cactus1|Kakteenhagel|cactus|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x10 (max 240)|80.00|33.00|mehrstufig beim Aufschlag 4>6|ja|72|35|28|0.80|11.32|0.80|11.50|9.20|
+flower1|Blumenstrauß|flower|1|Bogen|sofort beim Aufschlag|8x10 (max 80)|120.00|55.00||nein|109|36|26|0.72|12.19|0.72|12.73|9.19|
+throwstar2|Ninja|throwstar|2|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x20 (max 240)|80.00|33.00|beim Aufschlag 12|ja|72|31|22|0.71|13.05|0.71|12.94|9.19|
+napalm1|Heftiges Napalm|napalm|1|Bogen|zerplatzt kurz vor dem Boden in 11 Flammen (Schrotfächer)||75.00|86.40|in der Luft kurz vor dem Aufschlag 11|ja|68|25|23|0.92|9.48|0.92|9.95|9.15|
+rocketfire1|Rocket Cluster|rocketfire|1|Bogen|sofort beim Aufschlag|1x12 (max 96)|60.00|82.50|gleich beim Abschuss (Salve/Fächer) 8|ja|54|13|8|0.62|17.25|0.62|14.85|9.14|
+spotter2|Aufklärer XXL|spotter|2|Bogen|sofort beim Aufschlag|1x6 (max 132)|60.00|40.60|gleich beim Abschuss (Salve/Fächer) 22|ja|54|35|23|0.66|14.48|0.66|13.86|9.11|
+shadow0|Schatten|shadow|0|Bogen|sofort beim Aufschlag|1x40 (max 40)|40.00|121.00||teils|36|18|15|0.83|11.40|0.83|10.93|9.10|
+rapid2|Geschosssalven|rapid|2|Bogen|sofort beim Aufschlag|1x7 (max 42)|50.00|11.00|mehrstufig beim Aufschlag 3>6|ja|45|21|19|0.90|10.00|0.90|10.05|9.09|
+snipe1|Sub-Sniper|snipe|1|Bogen|sofort beim Aufschlag|1x120 (max 120)|100.00|27.00||nein|90|24|15|0.62|14.67|0.62|14.50|9.06|
+sprout1|Blüte|sprout|1|Bogen|wie Keimling, am Scheitel der Teile kommt eine zweite Welle – mehr Schaden, weiter im Wind||60.00|44.00|beim Aufschlag, dann am Scheitel der Teile 8>16|ja|54|35|26|0.74|12.42|0.74|12.19|9.06|
+homing1|Homing Rockets|homing|1|sucht Gegner|2 Raketen, jede zielt am Scheitel auf den nächsten Gegner|2x40 (max 80)|60.00|48.60|gleich beim Abschuss (Salve/Fächer) 2|nein|54|21|14|0.67|14.50|0.67|13.58|9.05|
+sausage1|Bratwurst|sausage|1|Bogen|Kette aus Wurst-Explosionen, fliegt mit Schwerkraft durchs Gelände (wie Regenbogen)|1x40 (max 40)|90.00|32.40||nein|81|10|7|0.70|12.57|0.70|12.85|9.00|
+blackhole0|Schwarzes Loch|blackhole|0|Bogen|sofort beim Aufschlag|4x20 (max 80)|80.00|90.00||nein|72|20|14|0.70|12.93|0.70|12.82|8.97|
+pixel2|Superpixel|pixel|2|Bogen|sofort beim Aufschlag|1x45 (max 45)|45.00|88.00||nein|40|23|18|0.78|11.83|0.78|11.41|8.93|
+terra1|Wand|terra|1|Bogen|sofort beim Aufschlag|1x35 (max 35)|35.00|33.00||nein|31|16|11|0.69|14.73|0.69|12.98|8.92|
+boomerang1|Großer Bumerang|boomerang|1|Bogen|sofort beim Aufschlag|1x60 (max 60)|60.00|110.00||teils|54|40|31|0.78|11.58|0.78|11.50|8.91|
+jack0|Kürbislaterne|jack|0|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|3x3 + 1x40 + 1x10 (max 59)|60.00|55.00|mehrstufig 6>6|ja|54|8|7|0.88|11.43|0.79|11.25|8.90|
+throwstar0|Wurfstern|throwstar|0|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x20 (max 160)|60.00|33.00|beim Aufschlag 8|ja|54|24|17|0.71|13.00|0.71|12.55|8.89|
+ringer2|Olympischer Ringer|ringer|2|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|5x15 (max 75)|60.00|110.00|beim Aufschlag|teils|54|34|22|0.65|14.32|0.65|13.70|8.87|
+chunk1|Brocken|chunk|1|Bogen|sofort beim Aufschlag|1x50 (max 50)|50.00|66.00||nein|45|46|34|0.74|12.24|0.74|11.98|8.86|
+ringer1|Schwerer Ringer|ringer|1|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x50 (max 50)|50.00|154.00|beim Aufschlag|ja|45|18|15|0.83|10.73|0.83|10.61|8.84|
+static1|Störungskombi|static|1|sucht Gegner|sofort beim Aufschlag|1x25 (max 25)|35.00|110.00||teils|31|20|15|0.75|12.67|0.75|11.78|8.84|
+spider1|Tarantel|spider|1|Bogen|sofort beim Aufschlag|1x20 (max 360)|70.00|48.60|mehrstufig beim Aufschlag 1>3>9>18|ja|63|19|14|0.74|12.07|0.74|11.99|8.83|
+roll1|Schwerer Roller|roll|1|Bogen|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x40 (max 40)|40.00|66.00||nein|36|22|18|0.82|11.11|0.82|10.76|8.80|
+deceiver1|Täuscher|deceiver|1|Bogen|sofort beim Aufschlag|1x115 (max 115)|60.00|54.00||nein|54|17|13|0.76|11.69|0.76|11.50|8.79|
+bounstrike1|Hüpfschwall|bounstrike|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x9 (max 108)|60.00|64.80|wo die Markierung liegen bleibt (von oben) 12|ja|54|33|29|0.88|9.83|0.88|10.00|8.79|
+recruiter2|Enlister|recruiter|2|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|20x10 (max 200)|100.00|34.80||nein|90|0|0|||0.62|14.00|8.75|
+twink1|Funkler|twink|1|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x7 (max 119)|50.00|54.00|beim Aufschlag 17|ja|45|21|13|0.62|15.62|0.62|14.12|8.74|
+zip1|Doppelzipper|zip|1|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|16x2 (max 32)|32.00|165.00|beim Aufschlag|ja|29|19|15|0.79|11.80|0.79|11.07|8.74|
+area1|Flächenangriff|area|1|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|10x12 (max 120)|50.00|66.00|beim Aufschlag|nein|45|44|32|0.73|12.22|0.73|11.95|8.69|
+rocketfire0|Rocket Fire|rocketfire|0|Bogen|sofort beim Aufschlag|1x20 (max 80)|50.00|82.50|gleich beim Abschuss (Salve/Fächer) 4|nein|45|10|8|0.80|11.12|0.80|10.79|8.63|
+cluster2|Verrückter Klumpen|cluster|2|Bogen|Salve aus verschiedenen Geschossen (Schuss, Splitter, Brecher, Einmal-Abpraller; +Roller; +Gräber) mit reduziertem Schaden – jedes Teil hat sein eigenes Verhalten, aus der Nähe am besten||80.00|63.80|gleich beim Abschuss (verschiedene Geschosse)|nein|72|18|14|0.78|10.50|0.78|11.03|8.58|
+frog2|Ochsenfrösche|frog|2|Bogen|sofort beim Aufschlag|1x7 + 1x40 (max 84)|70.00|55.00|gleich beim Abschuss (Salve/Fächer) 12|ja|63|27|23|0.85|9.70|0.85|10.06|8.57|
+jack1|Kotzende Kürbislaterne|jack|1|Leuchtkugel|Kürbis spuckt vorher eine Salve Kerne (bremst dabei), danach Explosion||70.00|59.40||nein|63|1|0|0.00||0.73|11.75|8.54|
+v0|Kleines V|v|0|Bogen|sofort beim Aufschlag|1x15 (max 90)|45.00|66.00|gleich beim Abschuss (Salve/Fächer) 6|ja|40|31|23|0.74|11.87|0.74|11.51|8.54|
+disco1|Dufte Diskokugel|disco|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x25 (max 25)|60.00|77.00|wo die Markierung liegen bleibt (von oben) 20|ja|54|46|29|0.63|13.90|0.63|13.47|8.49|182525 (+6): der Disco-Strahl kam ~100 px rechts vom Plan herunter – Diskokugel trifft nicht dort, wo die Kugel landet
+sausage2|Kielbasa|sausage|2|Bogen|Kette aus Wurst-Explosionen, fliegt mit Schwerkraft durchs Gelände (wie Regenbogen)|1x40 (max 40)|100.00|34.80||nein|90|1|1|1.00|9.00|0.64|13.17|8.49|
+air3|Artillerie|air|3|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x25 (max 25)|60.00|385.00||ja|54|14|10|0.71|12.30|0.71|11.87|8.48|
+jackpot0|Jackpot|jackpot|0|Bogen|sofort beim Aufschlag|1x100 (max 100)|50.00|50.00||nein|45|7|5|0.71|13.80|0.70|12.03|8.44|
+salt2|Paprika|salt|2|Bogen|sofort beim Aufschlag|1x5 (max 60)|40.00|46.40|gleich beim Abschuss (Salve/Fächer) 12|ja|36|17|16|0.94|8.75|0.94|8.93|8.40|
+backroll1|Schwerer Rückroller|backroll|1|Bogen|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x40 (max 40)|40.00|137.50||teils|36|24|18|0.75|11.67|0.75|11.20|8.40|
+pongslam0|PongSlam|pongslam|0|Bogen|sofort beim Aufschlag|1x35 (max 35)|45.00|50.00||nein|40|15|12|0.80|10.75|0.80|10.49|8.39|
+split1|Doppelspalter|split|1|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x18 (max 72)|30.00|82.50|in der Luft kurz vor dem Aufschlag 4|nein|27|15|14|0.93|9.07|0.93|8.99|8.39|
+ghost0|Geisterbombe|ghost|0|Bogen|sofort beim Aufschlag|1x30 (max 30)|30.00|121.00||teils|27|35|27|0.77|11.22|0.77|10.84|8.36|
+storm1|Blitze|storm|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x20 (max 60)|50.00|64.80|wo die Markierung liegen bleibt (von oben) 3|nein|45|7|5|0.71|13.00|0.71|11.62|8.30|
+bound2|Dreifach-Hopser|bound|2|sucht Gegner|1. Aufschlag harmlos – springt dann zum nächsten Gegner und explodiert dort (Gelände, Banden, Portale auf dem Sprungweg werden NICHT beachtet)|1x15 (max 45)|45.00|66.00|gleich beim Abschuss (Salve/Fächer) 3|nein|40|27|21|0.78|10.86|0.78|10.67|8.30|
+pixel3|Ultrapixel|pixel|3|Bogen|sofort beim Aufschlag|1x50 (max 50)|50.00|88.00||nein|45|23|15|0.65|13.53|0.65|12.71|8.29|
+hive1|Killerbienen|hive|1|Bogen|sofort beim Aufschlag|1x10 (max 150)|60.00|48.60|gleich beim Abschuss (Salve/Fächer) 15|ja|54|25|16|0.64|13.56|0.64|12.95|8.29|
+stream2|Fluss|stream|2|Bogen|sofort beim Aufschlag|1x8 (max 160)|80.00|58.00|gleich beim Abschuss (Salve/Fächer) 20|ja|72|13|10|0.77|9.90|0.77|10.77|8.28|
+homing0|Homing Missile|homing|0|sucht Gegner|zielt am Scheitel auf den nächsten Gegner und stürzt auf ihn|1x70 (max 70)|70.00|88.00||nein|63|10|6|0.60|15.50|0.60|13.80|8.28|
+split2|Super-Spalter|split|2|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x15 (max 135)|50.00|55.00|in der Luft kurz vor dem Aufschlag 9|ja|45|19|16|0.84|9.56|0.84|9.73|8.19|
+radar2|Lidar|radar|2|sucht Gegner|fliegt normal und scannt mit einer weißen Linie; trifft die Linie einen Gegner, haftet eine grüne Kugel an ihm und explodiert nach wenigen Sekunden|1x60 (max 60)|60.00|72.60||nein|54|0|0|||0.74|11.00|8.18|
+quicksand0|Treibsand|quicksand|0|unterirdisch|viele Sandkörner fliegen durchs Gelände und explodieren unterirdisch – Schaden an Panzern darüber (je 3)|30x3 (max 90)|30.00|33.00|gleich beim Abschuss (Salve/Fächer) 30|ja|27|38|26|0.68|12.54|0.68|11.93|8.16|
+pixel0|Pixel|pixel|0|Bogen|sofort beim Aufschlag|1x35 (max 35)|35.00|88.00||nein|31|11|9|0.82|10.44|0.82|9.97|8.16|
+ghost1|Gespenster|ghost|1|Bogen|sofort beim Aufschlag|1x8 (max 40)|30.00|220.00|gleich beim Abschuss (Salve/Fächer) 5|ja|27|46|42|0.91|8.95|0.91|8.93|8.15|
+cropduster1|NoxiousDuster|cropduster|1|Bogen|sofort beim Aufschlag|1x7 (max 7)|50.00|81.00||nein|45|19|14|0.74|11.36|0.74|11.07|8.15|185852 ToxicDuster (−1 XP): Giftwolke an NimbleRaccoon erreichte mich 150 px daneben – Sicherabstand 220 px
+geo1|Sechseck|geo|1|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x30 (max 180)|75.00|77.00|in der Luft kurz vor dem Aufschlag 6|ja|68|15|11|0.73|10.64|0.73|11.10|8.14|
+sprout0|Keimling|sprout|0|Bogen|Aufschlag + je 4 Teile fliegen zu beiden Seiten raus und explodieren beim Landen (Wind!)||40.00|33.00|beim Aufschlag 8|ja|36|22|18|0.82|10.06|0.82|9.93|8.13|
+zweitausendzwoelf0|2012|zweitausendzwoelf|0|Leuchtkugel|Leuchtkugel: 3 Blitze + Flammen + Asteroiden von oben, wo die Markierung liegen bleibt||90.00|88.00||nein|81|27|18|0.67|11.89|0.67|12.18|8.12|nur ~0,5 der Wiki-XP – Blitze/Asteroiden streuen breit
+tweeter2|Woofer|tweeter|2|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x8 (max 8)|72.00|66.10|beim Aufschlag|nein|65|4|2|0.50|17.50|0.60|13.50|8.12|
+twink2|Knisterer|twink|2|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x9 (max 171)|65.00|58.00|beim Aufschlag 19|ja|59|29|22|0.76|10.50|0.76|10.66|8.09|
+fire0|Flamme|fire|0|Bogen|beim Aufschlag, aber verzögert|1x3 (max 36)|25.00|70.00|gleich beim Abschuss (Salve/Fächer) 12|ja|22|20|19|0.95|8.53|0.95|8.49|8.07|
+recruiter1|Enroller|recruiter|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|17x10 (max 170)|85.00|32.40||nein|77|0|0|||0.62|12.88|8.05|
+tweeter0|Tweeter|tweeter|0|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x13 (max 13)|65.00|57.20|beim Aufschlag|nein|59|16|10|0.62|13.50|0.62|12.79|7.99|
+spotter0|Aufklärer|spotter|0|Bogen|sofort beim Aufschlag|1x6 (max 96)|40.00|35.00|gleich beim Abschuss (Salve/Fächer) 16|ja|36|28|20|0.71|11.60|0.71|11.18|7.99|
+fountain0|Brunnen|fountain|0|Bogen|beim Aufschlag entsteht eine Fontäne – Schaden durch die herabfallenden Tropfen in der Nähe||40.00|33.00|gleich beim Abschuss (Salve/Fächer) 9|ja|36|14|13|0.93|8.23|0.93|8.58|7.97|
+godrays1|Gottheit|godrays|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x5 (max 300)|80.00|43.20|wo die Markierung liegen bleibt (von oben) 60|ja|72|37|23|0.62|12.87|0.62|12.80|7.96|
+pongslam1|PyroSlam|pongslam|1|Bogen|sofort beim Aufschlag|1x55 (max 55)|65.00|54.00||nein|59|2|1|0.50|13.00|0.68|11.65|7.95|
+botherer0|Botherer|botherer|0|sucht Gegner|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x1 (max 30)|100.00|55.00|in der Luft kurz vor dem Aufschlag 30|ja|90|24|15|0.62|12.27|0.62|12.70|7.94|
+palm2|Dreierpalme|palm|2|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x10 (max 150)|70.00|33.00|in der Luft kurz vor dem Aufschlag 15|ja|63|30|23|0.77|10.04|0.77|10.35|7.93|
+jackpot2|Ultra-Jackpot|jackpot|2|Bogen|sofort beim Aufschlag|1x120 (max 120)|60.00|58.00||nein|54|1|0|0.00||0.72|11.00|7.93|
+restrictedbar2|RedactedBar|restrictedbar|2|Bogen|sofort beim Aufschlag|1x0|55.00|58.00||nein|49|5|4|0.80|9.75|0.77|10.24|7.92|
+portal1|ASHPD|portal|1|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x60 (max 60)|60.00|88.00|beim Aufschlag|nein|54|36|23|0.64|12.65|0.64|12.36|7.89|
+spike1|Superdornen|spike|1|Bogen|sofort beim Aufschlag|1x20 (max 200)|80.00|55.00|gleich beim Abschuss (Salve/Fächer) 10|ja|72|51|31|0.61|13.06|0.61|12.99|7.89|
+rocketfire2|Flurry|rocketfire|2|Bogen|sofort beim Aufschlag|1x7 (max 112)|70.00|82.50|gleich beim Abschuss (Salve/Fächer) 16|ja|63|0|0|||0.67|11.75|7.87|
+napalm0|Napalm|napalm|0|Bogen|zerplatzt kurz vor dem Boden in 11 Flammen (Schrotfächer)||50.00|80.00|in der Luft kurz vor dem Aufschlag 11|ja|45|21|15|0.71|11.20|0.71|10.96|7.83|
+jackpot3|Lotterie|jackpot|3|Bogen|sofort beim Aufschlag|1x130 (max 130)|65.00|62.00||nein|59|0|0|||0.69|11.38|7.81|
+frog0|Kaulquappen|frog|0|Bogen|sofort beim Aufschlag|1x7 (max 84)|40.00|22.00|gleich beim Abschuss (Salve/Fächer) 12|ja|36|19|17|0.89|8.47|0.89|8.70|7.79|
+restrictedbar1|CensorBar|restrictedbar|1|Bogen|sofort beim Aufschlag|1x0|40.00|54.00||nein|36|14|11|0.79|10.09|0.79|9.91|7.78|
+spike0|Dornen|spike|0|Bogen|sofort beim Aufschlag|1x20 (max 120)|60.00|55.00|beim Aufschlag 6|ja|54|22|11|0.50|17.64|0.50|15.56|7.78|
+waterballoons1|Wasserbomben-Trio|waterballoons|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x7 (max 70)|50.00|59.40|mehrstufig 3>10|ja|45|12|9|0.75|10.44|0.75|10.38|7.78|
+acidrain0|Acid Rain|acidrain|0|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x3 (max 60)|60.00|45.00|wo die Markierung liegen bleibt (von oben) 20|ja|54|19|12|0.63|12.83|0.63|12.29|7.76|
+acidrain1|Acid Hail|acidrain|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x3 (max 33)|80.00|48.60|wo die Markierung liegen bleibt (von oben) 11|ja|72|2|1|0.50|17.00|0.58|13.25|7.74|
+quicksand1|Wüste|quicksand|1|unterirdisch|viele Sandkörner fliegen durchs Gelände und explodieren unterirdisch – Schaden an Panzern darüber (je 3)|35x3 (max 105)|35.00|38.50|gleich beim Abschuss (Salve/Fächer) 35|ja|31|28|19|0.68|11.95|0.68|11.36|7.71|
+bounsplode2|Dreifach-Hüpfplosion|bounsplode|2|Bogen|sofort beim Aufschlag|3x6 (max 18)|90.00|55.00||nein|81|30|22|0.73|9.86|0.73|10.49|7.69|
+punisher0|Punisher|punisher|0|sucht Gegner|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x1 (max 1)|120.00|55.00|in der Luft kurz vor dem Aufschlag 60|ja|109|26|15|0.58|12.60|0.58|13.32|7.69|
+tormentor0|Tormentor|tormentor|0|sucht Gegner|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x1 (max 1)|110.00|55.00|in der Luft kurz vor dem Aufschlag 40|ja|99|23|13|0.57|13.08|0.57|13.54|7.65|
+disco0|Diskokugel|disco|0|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x6 (max 120)|40.00|15.40|wo die Markierung liegen bleibt (von oben) 20|ja|36|39|36|0.92|8.11|0.92|8.28|7.64|
+needle1|Dual-Nadelwerfer|needle|1|Bogen|sofort beim Aufschlag|1x10 (max 200)|65.00|37.80|gleich beim Abschuss (Salve/Fächer) 20|ja|59|37|28|0.76|9.86|0.76|10.09|7.63|
+turret1|Geschützmeute|turret|1|sucht Gegner|baut 3 Mini-Geschütze (je etwas schwächer) – nah an einem Gegner oder an 3 verteilten Gegnern||70.00|88.00|gleich beim Abschuss (Salve/Fächer) 3|nein|63|44|29|0.66|11.48|0.66|11.52|7.59|
+shadow1|Finsterschatten|shadow|1|Bogen|sofort beim Aufschlag|1x45 (max 45)|45.00|143.00||teils|40|19|13|0.68|11.54|0.68|11.08|7.58|
 sunflower1|Helianthus|sunflower|1|Bogen|sofort beim Aufschlag|1x10 (max 320)|90.00|48.60|mehrstufig beim Aufschlag 1>2>4>8>16>32|ja|81|0|0|||0.57|13.25|7.55|
-rocketfire0|Rocket Fire|rocketfire|0|Bogen|sofort beim Aufschlag|1x20 (max 80)|50.00|82.50|gleich beim Abschuss (Salve/Fächer) 4|nein|45|8|6|0.75|11.17|0.70|10.75|7.51|
-train0|Zug|train|0|Bogen|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x7 (max 56)|40.00|60.00|gleich beim Abschuss (Salve/Fächer) 8|ja|36|20|14|0.70|11.14|0.70|10.71|7.50|
-air4|AC-130|air|4|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x30 (max 90)|70.00|137.50|wo die Markierung liegen bleibt (von oben) 3|teils|63|6|4|0.67|12.25|0.63|11.97|7.50|
-cluster2|Verrückter Klumpen|cluster|2|Bogen|Salve aus verschiedenen Geschossen (Schuss, Splitter, Brecher, Einmal-Abpraller; +Roller; +Gräber) mit reduziertem Schaden – jedes Teil hat sein eigenes Verhalten, aus der Nähe am besten||80.00|63.80|gleich beim Abschuss (verschiedene Geschosse)|nein|72|13|9|0.69|9.89|0.69|10.82|7.49|
-build1|Mega-Bauarbeiter|build|1|Bogen|sofort beim Aufschlag|4x18 (max 72)|40.00|132.00||teils|36|16|12|0.75|10.17|0.75|9.97|7.48|
-fireworks1|Großes Finale|fireworks|1|Bogen|sofort beim Aufschlag|1x8 (max 480)|90.00|33.00|gleich beim Abschuss (Salve/Fächer) 60|ja|81|16|11|0.69|9.73|0.69|10.83|7.44|
-oddball1|Oddbomb|oddball|1|Bogen|Ball hüpft/rollt weiter und lässt Totenköpfe fallen (je 10), explodiert erst, wenn er liegen bleibt|1x40 (max 40)|60.00|48.60|gleich beim Abschuss (Salve/Fächer) 8|ja|54|30|22|0.73|9.95|0.73|10.15|7.44|Oddbomb 164612: Plan 4/4 auf SVN, echt hüpfte sie nach dem Ring über SVN hinweg nach rechts, Explosion erst in Ruhe weit weg – Zufall
+tangent2|Tangentensturmangriff|tangent|2|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x20 (max 20)|70.00|66.00|in der Luft kurz vor dem Aufschlag|nein|63|4|3|0.75|8.33|0.72|10.47|7.55|
+bulge1|Großer Aufschütter|bulge|1|Bogen|sofort beim Aufschlag – baut einen Hügel statt eines Kraters|1x30 (max 30)|30.00|187.00||ja|27|37|28|0.76|10.18|0.76|9.96|7.54|
+sunburst1|Sonneneruption|sunburst|1|gerade|Strahlen fliegen gerade bis zum Treffer, prallen am Rand ab; zusätzlich Funken weit hinaus||50.00|59.40|mehrstufig beim Aufschlag 24>1>15|ja|45|31|19|0.61|12.79|0.61|12.26|7.51|
+dropper1|Magischer Schauer|dropper|1|Bogen|lässt während des ganzen Flugs laufend Ladungen fallen – hoch und stark genau über das Ziel schießen (max 300 auf einen Gegner)| (max 300)|50.00|66.00|in der Luft kurz vor dem Aufschlag|nein|45|36|27|0.75|9.96|0.75|10.01|7.51|
+train0|Zug|train|0|Bogen|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x7 (max 56)|40.00|60.00|gleich beim Abschuss (Salve/Fächer) 8|ja|36|23|16|0.70|11.19|0.70|10.79|7.50|
+sawblade1|Schlitzsäge|sawblade|1|Bogen|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x35 (max 35)|35.00|48.60||nein|31|22|13|0.59|14.00|0.59|12.65|7.47|
+sawblade0|Sägeblatt|sawblade|0|Bogen|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x30 (max 30)|30.00|45.00||nein|27|24|18|0.75|10.22|0.75|9.90|7.43|
+cactus0|Kaktus|cactus|0|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x10 (max 120)|60.00|33.00|in der Luft kurz vor dem Aufschlag 12|ja|54|25|20|0.80|8.85|0.80|9.28|7.42|
 volcano1|Eruption|volcano|1|Bogen|sofort beim Aufschlag|1x20 (max 20)|40.00|165.00|gleich beim Abschuss (Salve/Fächer) 10|ja|36|2|2|1.00|9.50|0.78|9.50|7.42|
-fighter1|Schwerer Kampfjet|fighter|1|sucht Gegner|Jet fliegt wie ein Schuss, am Scheitel feuert er 4 Raketen nacheinander, jede auf den Gegner, der dem Jet gerade am nächsten ist (Hindernisse blocken)|4x26.5 (max 106)|95.00|88.00|am Scheitel (4 Raketen) 4|nein|86|37|21|0.57|12.90|0.57|13.04|7.40|
-area2|Flächenangriff|area|2|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|10x15 (max 150)|60.00|88.00|beim Aufschlag|nein|54|0|0|||0.67|11.00|7.40|
-palm2|Dreierpalme|palm|2|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x10 (max 150)|70.00|33.00|in der Luft kurz vor dem Aufschlag 15|ja|63|27|20|0.74|9.55|0.74|9.99|7.40|
-turret1|Geschützmeute|turret|1|sucht Gegner|baut 3 Mini-Geschütze (je etwas schwächer) – nah an einem Gegner oder an 3 verteilten Gegnern||70.00|88.00|gleich beim Abschuss (Salve/Fächer) 3|nein|63|34|22|0.65|11.27|0.65|11.36|7.35|
-pixel3|Ultrapixel|pixel|3|Bogen|sofort beim Aufschlag|1x50 (max 50)|50.00|88.00||nein|45|17|10|0.59|13.60|0.59|12.48|7.34|
-pixel0|Pixel|pixel|0|Bogen|sofort beim Aufschlag|1x35 (max 35)|35.00|88.00||nein|31|7|6|0.86|9.50|0.79|9.33|7.34|
+fighter1|Schwerer Kampfjet|fighter|1|sucht Gegner|Jet fliegt wie ein Schuss, am Scheitel feuert er 4 Raketen nacheinander, jede auf den Gegner, der dem Jet gerade am nächsten ist (Hindernisse blocken)|4x26.5 (max 106)|95.00|88.00|am Scheitel (4 Raketen) 4|nein|86|40|23|0.57|12.74|0.57|12.90|7.42|
+horizon0|Horizont|horizon|0|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|10x10 (max 100)|30.00|22.00|beim Aufschlag|nein|27|19|14|0.74|10.50|0.74|10.04|7.40|
+fountain2|Rasensprenger|fountain|2|Bogen|beim Aufschlag entsteht eine Fontäne – Schaden durch die herabfallenden Tropfen in der Nähe|1x10 (max 120)|60.00|63.80|mehrstufig beim Aufschlag 3>12|ja|54|21|13|0.62|12.31|0.62|11.94|7.39|
+banana1|Bananensplit|banana|1|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x25 (max 50)|60.00|77.00|in der Luft kurz vor dem Aufschlag 2|nein|54|28|19|0.68|10.84|0.68|10.88|7.38|
+witch2|Ghule|witch|2|Bogen|sofort beim Aufschlag|1x110 + 1x22 + 1x11 (max 143)|90.00|77.00|gleich beim Abschuss (Salve/Fächer) 5|ja|81|29|18|0.62|11.50|0.62|11.88|7.37|
+jam0|Gedudel|jam|0|Bogen|sofort beim Aufschlag|1x5 (max 70)|35.00|33.00|gleich beim Abschuss (Salve/Fächer) 14|ja|31|19|16|0.84|8.62|0.84|8.74|7.36|185455 Rock 'n' Roll (0 XP, Härte 1/4): Noten fliegen als breites Band; am Ring prallte nur ein Teil Richtung Lanbiz ab, der Rest flo
+restrictedbar0|Restricted Bar|restrictedbar|0|Bogen|sofort beim Aufschlag|1x0|50.00|50.00||nein|45|23|18|0.78|9.17|0.78|9.40|7.36|
+pinata0|Pinata|pinata|0|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x6 (max 96)|40.00|33.00|wo die Markierung liegen bleibt (von oben) 16|ja|36|13|9|0.69|11.22|0.69|10.61|7.34|
+fountain1|Springbrunnen|fountain|1|Bogen|beim Aufschlag entsteht eine Fontäne – Schaden durch die herabfallenden Tropfen in der Nähe||55.00|33.00|gleich beim Abschuss (Salve/Fächer) 17|ja|49|15|11|0.73|9.73|0.73|10.01|7.34|
 volcano0|Vulkan|volcano|0|Bogen|sofort beim Aufschlag|1x20 (max 20)|30.00|165.00|gleich beim Abschuss (Salve/Fächer) 6|ja|27|3|3|1.00|10.33|0.78|9.34|7.33|
-bulge1|Großer Aufschütter|bulge|1|Bogen|sofort beim Aufschlag – baut einen Hügel statt eines Kraters|1x30 (max 30)|30.00|187.00||ja|27|27|20|0.74|10.15|0.74|9.87|7.31|
-split2|Super-Spalter|split|2|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x15 (max 135)|50.00|55.00|in der Luft kurz vor dem Aufschlag 9|ja|45|15|12|0.80|8.67|0.80|9.13|7.31|
-shadow1|Finsterschatten|shadow|1|Bogen|sofort beim Aufschlag|1x45 (max 45)|45.00|143.00||teils|40|15|10|0.67|11.50|0.67|10.96|7.31|
-tunnel3|Mega-Tunneler|tunnel|3|Bogen|sofort beim Aufschlag|1x60 (max 60)|60.00|165.00||ja|54|15|9|0.60|12.78|0.60|12.14|7.29|
-pinata0|Pinata|pinata|0|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x6 (max 96)|40.00|33.00|wo die Markierung liegen bleibt (von oben) 16|ja|36|12|8|0.67|11.75|0.67|10.88|7.26|
-gravits1|Gräber|gravits|1|Bogen|sofort beim Aufschlag|1x18 (max 108)|60.00|66.00|gleich beim Abschuss (Salve/Fächer) 6|ja|54|23|18|0.78|8.78|0.78|9.26|7.25|192906 (0 XP, Plan 4/4): Gräber = senkrechte Reihe aus 6 Kugeln, die wie ein Stärke-Fächer fliegen (Bogenhöhen ≈ 0,85/0,90/1,0/1,04/1
-dead1|Tödlicher Aufstieg|dead|1|sucht Gegner|muss erst unter die Erde, stoppt senkrecht UNTER einem Gegner und steigt in ihn auf|1x35 (max 35)|35.00|55.00||nein|31|26|17|0.65|11.59|0.65|11.03|7.21|
-frog1|Frösche|frog|1|Bogen|sofort beim Aufschlag|1x7 (max 105)|50.00|33.00|gleich beim Abschuss (Salve/Fächer) 15|ja|45|17|12|0.71|10.17|0.71|10.19|7.19|
-shadow2|Todesschatten|shadow|2|Bogen|sofort beim Aufschlag|1x50 (max 50)|50.00|165.00||ja|45|26|13|0.50|15.92|0.50|14.35|7.17|
-kiss2|Smooch|kiss|2|Bogen|sofort beim Aufschlag|1x35 (max 35)|35.00|34.80||nein|31|1|1|1.00|19.00|0.66|10.77|7.16|
-boomerang0|Bumerang|boomerang|0|Bogen|sofort beim Aufschlag|1x50 (max 50)|50.00|66.00||nein|45|24|14|0.58|12.79|0.58|12.12|7.07|
-flower0|Blume|flower|0|Bogen|sofort beim Aufschlag|15x8 (max 120)|90.00|44.00||nein|81|21|14|0.67|9.64|0.67|10.59|7.06|
-permaroller0|Permaroller|permaroller|0|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x70 (max 70)|70.00|60.00|beim Aufschlag|nein|63|1|0|0.00||0.60|11.75|7.05|
-carpetbomb1|Riesenbombenteppich|carpetbomb|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x7 (max 140)|65.00|165.00|wo die Markierung liegen bleibt (von oben) 20|ja|59|11|7|0.64|10.86|0.64|11.07|7.05|
-tangent2|Tangentensturmangriff|tangent|2|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x20 (max 20)|70.00|66.00|in der Luft kurz vor dem Aufschlag|nein|63|2|1|0.50|7.00|0.64|10.96|7.04|
-pongslam1|PyroSlam|pongslam|1|Bogen|sofort beim Aufschlag|1x55 (max 55)|65.00|54.00||nein|59|2|1|0.50|13.00|0.60|11.65|7.03|
-fleet1|Große Flotte|fleet|1|Bogen|sofort beim Aufschlag|1x4 (max 80)|45.00|33.00|gleich beim Abschuss (Salve/Fächer) 20|ja|40|17|13|0.76|8.92|0.76|9.19|7.03|
-zweitausendzwoelf0|2012|zweitausendzwoelf|0|Leuchtkugel|Leuchtkugel: 3 Blitze + Flammen + Asteroiden von oben, wo die Markierung liegen bleibt||90.00|88.00||nein|81|17|11|0.65|9.73|0.65|10.83|7.01|nur ~0,5 der Wiki-XP – Blitze/Asteroiden streuen breit
-recruiter2|Enlister|recruiter|2|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|20x10 (max 200)|100.00|34.80||nein|90|0|0|||0.50|14.00|7.00|
-dig0|Bagger|dig|0|Bogen|bei JEDEM Aufschlag (springt weiter)|5x12 (max 60)|50.00|55.00||nein|45|8|6|0.75|8.83|0.73|9.48|6.97|
-drone1|Heavy Drone|drone|1|sucht Gegner|stärkere Drohne, explodiert bei Kontakt (20)||40.00|0.00|mehrstufig 4>40>10|ja|36|18|13|0.72|9.69|0.72|9.64|6.96|
-rocketfire2|Flurry|rocketfire|2|Bogen|sofort beim Aufschlag|1x7 (max 112)|70.00|82.50|gleich beim Abschuss (Salve/Fächer) 16|ja|63|0|0|||0.59|11.75|6.95|
-jam0|Gedudel|jam|0|Bogen|sofort beim Aufschlag|1x5 (max 70)|35.00|33.00|gleich beim Abschuss (Salve/Fächer) 14|ja|31|16|13|0.81|8.31|0.81|8.53|6.93|185455 Rock 'n' Roll (0 XP, Härte 1/4): Noten fliegen als breites Band; am Ring prallte nur ein Teil Richtung Lanbiz ab, der Rest flo
-dropper1|Magischer Schauer|dropper|1|Bogen|lässt während des ganzen Flugs laufend Ladungen fallen – hoch und stark genau über das Ziel schießen (max 300 auf einen Gegner)| (max 300)|50.00|66.00|in der Luft kurz vor dem Aufschlag|nein|45|24|17|0.71|9.65|0.71|9.78|6.93|
-stream1|Bach|stream|1|Bogen|sofort beim Aufschlag|1x6 (max 120)|60.00|54.00|gleich beim Abschuss (Salve/Fächer) 20|ja|54|13|10|0.77|8.00|0.77|9.00|6.92|
-kiss1|French Kiss|kiss|1|Bogen|sofort beim Aufschlag|1x30 (max 30)|30.00|32.40||nein|27|2|2|1.00|12.00|0.72|9.68|6.92|
-drill1|Stampfer|drill|1|Bogen|sofort beim Aufschlag|1x20 (max 20)|66.00|110.00||teils|59|31|19|0.61|11.21|0.61|11.26|6.90|0-XP-Prüfung: Stampfer streifte nur den Ringrand (Härte 1/4) – nur mit Härte ≥ 2 schießen
-kamikaze0|Kamikaze|kamikaze|0|Leuchtkugel|nach der Markierung Kugelhagel von oben (je 15), danach stürzt das Flugzeug in der Nähe ab|1x15 (max 15)|90.00|110.00||teils|81|25|14|0.56|11.93|0.56|12.28|6.87|
-tangent0|Tangentenschuss|tangent|0|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x20 (max 20)|50.00|66.00|in der Luft kurz vor dem Aufschlag|nein|45|24|19|0.79|8.26|0.79|8.68|6.87|
-chunk0|Bröckchen|chunk|0|Bogen|sofort beim Aufschlag|1x45 (max 45)|45.00|44.00||nein|40|14|9|0.64|11.11|0.64|10.67|6.86|
-madbirds0|Wütende Vögel|madbirds|0|Bogen|sofort beim Aufschlag|1x40 (max 40)|40.00|99.00||nein|36|13|9|0.69|10.11|0.69|9.89|6.85|
-deceiver2|Verwirrer|deceiver|2|Bogen|sofort beim Aufschlag|1x140 (max 140)|70.00|58.00||nein|63|0|0|||0.58|11.75|6.85|
-waterballoons2|Wasserschlacht|waterballoons|2|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x6 (max 30)|70.00|63.80|mehrstufig 10>5|ja|63|16|10|0.62|10.50|0.62|10.92|6.82|
-permaroller1|Heavy Permaroller|permaroller|1|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x90 (max 90)|90.00|64.80|beim Aufschlag|nein|81|0|0|||0.51|13.25|6.81|
-sawblade1|Schlitzsäge|sawblade|1|Bogen|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x35 (max 35)|35.00|48.60||nein|31|17|9|0.53|14.89|0.53|12.83|6.79|
-horizon1|Feger|horizon|1|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|30x2 (max 60)|60.00|97.20|beim Aufschlag|nein|54|26|17|0.65|10.18|0.65|10.36|6.78|0-XP-Prüfung: Feger prallt am Ring ~30 px anders ab als geplant
-count3|Zähler 6000|count|3|Bogen|sofort beim Aufschlag|1x6 + 1x3 (max 126)|50.00|49.60|gleich beim Abschuss (Salve/Fächer) 21|ja|45|0|0|||0.66|10.25|6.75|
-punisher0|Punisher|punisher|0|sucht Gegner|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x1 (max 1)|120.00|55.00|in der Luft kurz vor dem Aufschlag 60|ja|109|15|8|0.53|10.88|0.53|12.65|6.75|
-count2|Zähler 5000|count|2|Bogen|sofort beim Aufschlag|1x4 (max 60)|45.00|46.40|gleich beim Abschuss (Salve/Fächer) 15|ja|40|9|8|0.89|6.62|0.86|7.88|6.74|
-rock1|Felsbrocken|rock|1|Bogen|sofort beim Aufschlag|1x28 (max 110)|60.00|60.50||nein|54|14|8|0.57|12.25|0.57|11.77|6.73|
-restrictedbar0|Restricted Bar|restrictedbar|0|Bogen|sofort beim Aufschlag|1x0|50.00|50.00||nein|45|16|12|0.75|8.42|0.75|8.96|6.72|
-x1|O-Angriff|x|1|Bogen|sofort beim Aufschlag|1x10 (max 160)|60.00|38.50|gleich beim Abschuss (Salve/Fächer) 16|ja|54|20|15|0.75|8.27|0.75|8.95|6.71|
+area2|Flächenangriff|area|2|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|10x15 (max 150)|60.00|88.00|beim Aufschlag|nein|54|0|0|||0.67|11.00|7.33|
+summon0|Beschwörer|summon|0|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x10 (max 100)|50.00|40.00|beim Aufschlag 10|ja|45|8|6|0.75|11.17|0.68|10.75|7.32|
+stickybomb1|Haftbomben Trio|stickybomb|1|Bogen|sofort beim Aufschlag|1x20 (max 60)|45.00|110.00|gleich beim Abschuss (Salve/Fächer) 3|teils|40|10|7|0.70|10.86|0.70|10.45|7.31|
+bumper1|Bumper Array|bumper|1|Bogen|Geschosse fliegen gespiegelt ZU DIR zurück und prallen kurz vor deinem Panzer an einer unsichtbaren Einmal-Bande ab – erst dann treffen sie|1x12 (max 168)|55.00|60.50|gleich beim Abschuss (Salve/Fächer) 14|ja|49|7|4|0.57|15.25|0.58|12.68|7.31|184939 (0 XP, Härte 2/4): die Bomben flogen als breiter Fächer aus vielen Bögen (Landepunkte über ~500 px verteilt), keiner bei Lanbi
+fireworks1|Großes Finale|fireworks|1|Bogen|sofort beim Aufschlag|1x8 (max 480)|90.00|33.00|gleich beim Abschuss (Salve/Fächer) 60|ja|81|18|12|0.67|10.00|0.67|10.96|7.30|
+drone1|Heavy Drone|drone|1|sucht Gegner|stärkere Drohne, explodiert bei Kontakt (20)||40.00|0.00|mehrstufig 4>40>10|ja|36|27|20|0.74|9.95|0.74|9.86|7.30|
+snake0|Schlange|snake|0|Bogen|sofort beim Aufschlag|15x10 (max 150)|40.00|33.00||nein|36|18|13|0.72|10.31|0.72|10.08|7.28|Kobra 164414: nach Strich+Ring flog die Schlange flach geradeaus zurück, ~50 px über dem Ziel hinweg bis zu mir (Explosion an mir) – 
+build1|Mega-Bauarbeiter|build|1|Bogen|sofort beim Aufschlag|4x18 (max 72)|40.00|132.00||teils|36|20|14|0.70|10.71|0.70|10.39|7.28|
+horizon1|Feger|horizon|1|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|30x2 (max 60)|60.00|97.20|beim Aufschlag|nein|54|37|25|0.68|10.72|0.68|10.77|7.27|0-XP-Prüfung: Feger prallt am Ring ~30 px anders ab als geplant
+cropduster0|CropDuster|cropduster|0|Bogen|sofort beim Aufschlag|1x6 (max 6)|40.00|75.00||nein|36|21|16|0.76|9.56|0.76|9.55|7.27|185852 ToxicDuster (−1 XP): Giftwolke an NimbleRaccoon erreichte mich 150 px daneben – Sicherabstand 220 px
+kiss1|French Kiss|kiss|1|Bogen|sofort beim Aufschlag|1x30 (max 30)|30.00|32.40||nein|27|4|4|1.00|10.25|0.77|9.42|7.24|
+nade1|Trinate|nade|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x25 + 3x25 (max 100)|75.00|55.00||nein|68|14|9|0.64|10.78|0.64|11.26|7.24|
+oddball1|Oddbomb|oddball|1|Bogen|Ball hüpft/rollt weiter und lässt Totenköpfe fallen (je 10), explodiert erst, wenn er liegen bleibt|1x40 (max 40)|60.00|48.60|gleich beim Abschuss (Salve/Fächer) 8|ja|54|37|27|0.73|9.70|0.73|9.91|7.23|Oddbomb 164612: Plan 4/4 auf SVN, echt hüpfte sie nach dem Ring über SVN hinweg nach rechts, Explosion erst in Ruhe weit weg – Zufall
+salt1|Salz und Pfeffer|salt|1|Bogen|sofort beim Aufschlag|1x3 + 1x2 (max 30)|30.00|11.00|mehrstufig beim Aufschlag 20>10>10|ja|27|17|14|0.82|8.79|0.82|8.78|7.23|
+snipe2|SmartSnipe|snipe|2|sucht Gegner|sofort beim Aufschlag|1x100 (max 100)|90.00|29.00||nein|81|27|14|0.52|14.14|0.52|13.91|7.21|
+dig1|Mega-Bagger|dig|1|Bogen|bei JEDEM Aufschlag (springt weiter)|4x18 (max 72)|60.00|66.00||nein|54|23|15|0.65|11.07|0.65|11.05|7.21|
+frog1|Frösche|frog|1|Bogen|sofort beim Aufschlag|1x7 (max 105)|50.00|33.00|gleich beim Abschuss (Salve/Fächer) 15|ja|45|22|15|0.68|10.67|0.68|10.56|7.20|
+zip2|Zipper-Quartett|zip|2|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|16x2 + 8x1 (max 40)|40.00|58.00|beim Aufschlag|nein|36|29|21|0.72|10.05|0.72|9.94|7.20|
+dig0|Bagger|dig|0|Bogen|bei JEDEM Aufschlag (springt weiter)|5x12 (max 60)|50.00|55.00||nein|45|12|9|0.75|9.22|0.75|9.59|7.19|
+drill1|Stampfer|drill|1|Bogen|sofort beim Aufschlag|1x20 (max 20)|66.00|110.00||teils|59|40|25|0.62|11.48|0.62|11.47|7.17|0-XP-Prüfung: Stampfer streifte nur den Ringrand (Härte 1/4) – nur mit Härte ≥ 2 schießen
+kiss2|Smooch|kiss|2|Bogen|sofort beim Aufschlag|1x35 (max 35)|35.00|34.80||nein|31|1|1|1.00|19.00|0.67|10.77|7.16|
+geo0|Quadrat|geo|0|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x30 (max 120)|60.00|88.00|in der Luft kurz vor dem Aufschlag 4|nein|54|14|9|0.64|11.22|0.64|11.14|7.16|
+break1|Doppelzerbrecher|break|1|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x18 (max 72)|45.00|55.00|beim Aufschlag 4|nein|40|21|15|0.71|10.07|0.71|10.02|7.16|Flugbild: Aufschlag selbst macht keinen Schaden, die Stücke hüpfen seitlich weiter – Volltreffer auf den Panzer bringt oft 0 XP (Wiki
+waterballoons2|Wasserschlacht|waterballoons|2|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x6 (max 30)|70.00|63.80|mehrstufig 10>5|ja|63|22|15|0.68|10.07|0.68|10.49|7.15|
+stream1|Bach|stream|1|Bogen|sofort beim Aufschlag|1x6 (max 120)|60.00|54.00|gleich beim Abschuss (Salve/Fächer) 20|ja|54|18|15|0.83|7.73|0.83|8.55|7.13|
+drill0|Bohrer|drill|0|Bogen|sofort beim Aufschlag|4x14 (max 56)|56.00|66.00||nein|50|26|18|0.69|10.17|0.69|10.28|7.12|
+dead1|Tödlicher Aufstieg|dead|1|sucht Gegner|muss erst unter die Erde, stoppt senkrecht UNTER einem Gegner und steigt in ihn auf|1x35 (max 35)|35.00|55.00||nein|31|33|21|0.64|11.67|0.64|11.18|7.11|
+tunnel3|Mega-Tunneler|tunnel|3|Bogen|sofort beim Aufschlag|1x60 (max 60)|60.00|165.00||ja|54|17|10|0.59|12.60|0.59|12.07|7.10|
+shadow2|Todesschatten|shadow|2|Bogen|sofort beim Aufschlag|1x50 (max 50)|50.00|165.00||ja|45|31|16|0.52|14.81|0.52|13.73|7.08|
+deceiver2|Verwirrer|deceiver|2|Bogen|sofort beim Aufschlag|1x140 (max 140)|70.00|58.00||nein|63|0|0|||0.60|11.75|7.07|
+terra2|Festung|terra|2|Bogen|sofort beim Aufschlag|1x40 (max 40)|40.00|110.00||teils|36|20|12|0.60|12.67|0.60|11.74|7.04|
+split0|Spalter|split|0|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x20 (max 40)|20.00|110.00|in der Luft kurz vor dem Aufschlag 2|teils|18|20|11|0.55|14.91|0.55|12.75|7.01|
+madbirds0|Wütende Vögel|madbirds|0|Bogen|sofort beim Aufschlag|1x40 (max 40)|40.00|99.00||nein|36|17|12|0.71|10.00|0.71|9.85|6.96|
+summon1|Magier|summon|1|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x6 (max 120)|60.00|43.20|beim Aufschlag 20|ja|54|1|0|0.00||0.63|11.00|6.93|
+backroll0|Rückroller|backroll|0|Bogen|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x20 (max 20)|20.00|82.50||nein|18|15|12|0.80|8.92|0.80|8.65|6.92|
+gravits1|Gräber|gravits|1|Bogen|sofort beim Aufschlag|1x18 (max 108)|60.00|66.00|gleich beim Abschuss (Salve/Fächer) 6|ja|54|36|27|0.75|8.89|0.75|9.22|6.91|192906 (0 XP, Plan 4/4): Gräber = senkrechte Reihe aus 6 Kugeln, die wie ein Stärke-Fächer fliegen (Bogenhöhen ≈ 0,85/0,90/1,0/1,04/1
+bumper0|Bumper Bombs|bumper|0|Bogen|Geschosse fliegen gespiegelt ZU DIR zurück und prallen kurz vor deinem Panzer an einer unsichtbaren Einmal-Bande ab – erst dann treffen sie|1x12 (max 144)|50.00|71.50|gleich beim Abschuss (Salve/Fächer) 12|ja|45|12|8|0.67|10.38|0.67|10.33|6.88|184939 (0 XP, Härte 2/4): die Bomben flogen als breiter Fächer aus vielen Bögen (Landepunkte über ~500 px verteilt), keiner bei Lanbi
+storm0|Blitz|storm|0|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x30 (max 30)|30.00|60.00||nein|27|11|9|0.82|8.22|0.82|8.41|6.88|
+crazyball2|Wahnsinnige Bälle|crazyball|2|Bogen|Sprünge harmlos, Explosion am Ende bzw. bei Panzerkontakt|1x5 (max 80)|45.00|33.00|gleich beim Abschuss (Salve/Fächer) 16|ja|40|24|20|0.83|7.85|0.83|8.26|6.88|0-XP-Prüfung: Plan über Portal mit Härte 1/4 – Bälle kamen anders heraus (p294: Portal nur mit Härte ≥ 2)
+terra0|Plätter|terra|0|Bogen|sofort beim Aufschlag|1x20 (max 20)|20.00|143.00||teils|18|13|10|0.77|9.40|0.77|8.93|6.87|Kick-Schutz-Notschuss, Plätter trifft selten planbar
+portal0|Portal Gun|portal|0|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x50 (max 50)|50.00|88.00|beim Aufschlag|nein|45|21|14|0.67|10.29|0.67|10.28|6.85|
+flower0|Blume|flower|0|Bogen|sofort beim Aufschlag|15x8 (max 120)|90.00|44.00||nein|81|27|18|0.67|9.44|0.67|10.27|6.85|
+kamikaze0|Kamikaze|kamikaze|0|Leuchtkugel|nach der Markierung Kugelhagel von oben (je 15), danach stürzt das Flugzeug in der Nähe ab|1x15 (max 15)|90.00|110.00||teils|81|33|18|0.55|12.33|0.55|12.53|6.84|
+recruiter0|Recruiter|recruiter|0|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|14x10 (max 140)|70.00|66.00||nein|63|2|2|1.00|10.00|0.60|11.25|6.75|
+bound1|Zweifach-Hopser|bound|1|sucht Gegner|1. Aufschlag harmlos – springt dann zum nächsten Gegner und explodiert dort (Gelände, Banden, Portale auf dem Sprungweg werden NICHT beachtet)|1x20 (max 40)|40.00|66.00|gleich beim Abschuss (Salve/Fächer) 2|nein|36|15|11|0.73|9.00|0.73|9.16|6.71|
 chopper1|Apache|chopper|1|sucht Gegner|Hubschrauber fliegt langsam, beschießt laufend den nächsten Panzer, am Ende Absturz-Explosion|1x5 + 1x25 (max 30)|65.00|63.80||nein|59|1|0|0.00||0.59|11.38|6.71|
-dig1|Mega-Bagger|dig|1|Bogen|bei JEDEM Aufschlag (springt weiter)|4x18 (max 72)|60.00|66.00||nein|54|20|12|0.60|11.25|0.60|11.18|6.71|
+snow1|Schneesturm|snow|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|3x5 (max 15)|80.00|59.40||nein|72|39|23|0.59|11.13|0.59|11.38|6.71|
 sunflower0|Sunflower|sunflower|0|Bogen|sofort beim Aufschlag|1x8 (max 216)|70.00|45.00|mehrstufig beim Aufschlag 1>3>9>27|ja|63|0|0|||0.57|11.75|6.70|
-multiball1|V-Ball|multiball|1|Bogen|sofort beim Aufschlag|1x20 (max 100)|55.00|55.00|gleich beim Abschuss (Salve/Fächer) 5|ja|49|19|13|0.68|9.46|0.68|9.78|6.69|5 Bälle, nach Bande empfindlich auf den Abprallwinkel
-sunburst1|Sonneneruption|sunburst|1|gerade|Strahlen fliegen gerade bis zum Treffer, prallen am Rand ab; zusätzlich Funken weit hinaus||50.00|59.40|mehrstufig beim Aufschlag 24>1>15|ja|45|22|12|0.55|12.92|0.55|12.13|6.62|
-build0|Bauarbeiter|build|0|Bogen|sofort beim Aufschlag|5x12 (max 60)|30.00|88.00||nein|27|13|9|0.69|10.00|0.69|9.55|6.61|
-static1|Störungskombi|static|1|sucht Gegner|sofort beim Aufschlag|1x25 (max 25)|35.00|110.00||teils|31|13|8|0.62|11.75|0.62|10.74|6.61|
-break1|Doppelzerbrecher|break|1|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x18 (max 72)|45.00|55.00|beim Aufschlag 4|nein|40|19|13|0.68|9.54|0.68|9.63|6.59|Flugbild: Aufschlag selbst macht keinen Schaden, die Stücke hüpfen seitlich weiter – Volltreffer auf den Panzer bringt oft 0 XP (Wiki
-cropduster0|CropDuster|cropduster|0|Bogen|sofort beim Aufschlag|1x6 (max 6)|40.00|75.00||nein|36|11|8|0.73|8.75|0.73|9.04|6.57|185852 ToxicDuster (−1 XP): Giftwolke an NimbleRaccoon erreichte mich 150 px daneben – Sicherabstand 220 px
-bound0|Hopser|bound|0|sucht Gegner|1. Aufschlag harmlos – springt dann zum nächsten Gegner und explodiert dort (Gelände, Banden, Portale auf dem Sprungweg werden NICHT beachtet)|1x35 (max 35)|35.00|66.00||nein|31|14|10|0.71|9.20|0.71|9.18|6.55|
-salt1|Salz und Pfeffer|salt|1|Bogen|sofort beim Aufschlag|1x3 + 1x2 (max 30)|30.00|11.00|mehrstufig beim Aufschlag 20>10>10|ja|27|13|10|0.77|8.40|0.77|8.52|6.55|
-terra0|Plätter|terra|0|Bogen|sofort beim Aufschlag|1x20 (max 20)|20.00|143.00||teils|18|11|8|0.73|9.62|0.73|9.00|6.55|Kick-Schutz-Notschuss, Plätter trifft selten planbar
-zip2|Zipper-Quartett|zip|2|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|16x2 + 8x1 (max 40)|40.00|58.00|beim Aufschlag|nein|36|24|16|0.67|9.88|0.67|9.79|6.52|
-horizon0|Horizont|horizon|0|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|10x10 (max 100)|30.00|22.00|beim Aufschlag|nein|27|14|9|0.64|10.78|0.64|10.05|6.46|
-backroll0|Rückroller|backroll|0|Bogen|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x20 (max 20)|20.00|82.50||nein|18|13|10|0.77|8.60|0.77|8.40|6.46|
-terra2|Festung|terra|2|Bogen|sofort beim Aufschlag|1x40 (max 40)|40.00|110.00||teils|36|17|10|0.59|11.70|0.59|10.97|6.45|
-backroll2|Wachsender Rückroller|backroll|2|Bogen|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x5 (max 5)|35.00|137.50|beim Aufschlag|teils|31|22|17|0.77|8.12|0.77|8.35|6.45|
-storm0|Blitz|storm|0|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x30 (max 30)|30.00|60.00||nein|27|9|7|0.78|8.29|0.76|8.48|6.44|
-recruiter1|Enroller|recruiter|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|17x10 (max 170)|85.00|32.40||nein|77|0|0|||0.50|12.88|6.44|
-shrap1|Schreddergranate|shrap|1|Bogen|sofort beim Aufschlag|1x10 (max 400)|90.00|27.50|gleich beim Abschuss (Salve/Fächer) 40|ja|81|31|17|0.55|11.29|0.55|11.74|6.44|Splittergranate 163737: Plan 4/4 landete genau wie geplant ~70 px neben 2 Gegnern, die Splitter flogen mit Wind 78 nach rechts oben w
-breakermadness1|Zerbrecherwahn|breakermadness|1|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x4 (max 256)|80.00|44.00|mehrstufig beim Aufschlag 2>4>8>16>32>64|ja|72|7|4|0.57|10.75|0.55|11.72|6.44|
-minion1|Lakaienhorde|minion|1|Bogen|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x10 (max 60)|45.00|33.00|gleich beim Abschuss (Salve/Fächer) 6|ja|40|23|17|0.74|8.35|0.74|8.70|6.43|
-spike0|Dornen|spike|0|Bogen|sofort beim Aufschlag|1x20 (max 120)|60.00|55.00|beim Aufschlag 6|ja|54|16|9|0.56|11.67|0.56|11.43|6.43|
+bumper2|Bumper Assault|bumper|2|Bogen|Geschosse fliegen gespiegelt ZU DIR zurück und prallen kurz vor deinem Panzer an einer unsichtbaren Einmal-Bande ab – erst dann treffen sie|1x12 (max 192)|60.00|58.00|gleich beim Abschuss (Salve/Fächer) 16|ja|54|1|0|0.00||0.61|11.00|6.68|184939 (0 XP, Härte 2/4): die Bomben flogen als breiter Fächer aus vielen Bögen (Landepunkte über ~500 px verteilt), keiner bei Lanbi
+split3|Spalterkette|split|3|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x18 (max 144)|60.00|66.00|mehrstufig beim Aufschlag 2>4>8|ja|54|13|8|0.62|10.75|0.62|10.85|6.67|
+multiball1|V-Ball|multiball|1|Bogen|sofort beim Aufschlag|1x20 (max 100)|55.00|55.00|gleich beim Abschuss (Salve/Fächer) 5|ja|49|21|14|0.67|9.79|0.67|10.01|6.67|5 Bälle, nach Bande empfindlich auf den Abprallwinkel
+cluster1|Absurder Klumpen|cluster|1|Bogen|Salve aus verschiedenen Geschossen (Schuss, Splitter, Brecher, Einmal-Abpraller; +Roller; +Gräber) mit reduziertem Schaden – jedes Teil hat sein eigenes Verhalten, aus der Nähe am besten||65.00|60.50|gleich beim Abschuss (verschiedene Geschosse)|nein|59|17|11|0.65|9.82|0.65|10.30|6.67|
+carpetbomb0|Bombenteppich|carpetbomb|0|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x7 (max 105)|50.00|154.00|wo die Markierung liegen bleibt (von oben) 15|ja|45|8|6|0.75|8.67|0.71|9.39|6.65|
+batterram2|Rammtrupp|batterram|2|Bogen|sofort beim Aufschlag|1x15 (max 15)|50.00|52.20||nein|45|21|14|0.67|9.86|0.67|9.96|6.64|nach Abprall gerade weiter, ab Scheitel ~4,9-fache Schwerkraft
+nade2|Multinate|nade|2|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x20 + 5x20 (max 120)|90.00|55.00||nein|81|25|14|0.56|11.36|0.56|11.86|6.64|
+breakermadness1|Zerbrecherwahn|breakermadness|1|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x4 (max 256)|80.00|44.00|mehrstufig beim Aufschlag 2>4>8>16>32>64|ja|72|10|6|0.60|9.83|0.60|11.05|6.63|
+multiball0|III-Ball|multiball|0|Bogen|sofort beim Aufschlag|1x20 (max 60)|40.00|66.00|gleich beim Abschuss (Salve/Fächer) 3|nein|36|1|1|1.00|9.00|0.70|9.42|6.58|V-Ball 162612: 0 XP, weil der Plan am eigenen Zielkegel 'abprallte' (p209 behoben), echter Flug landete ohne Bande genau auf Kerubin
+jam2|Rock ‘n‘ Roll|jam|2|Bogen|sofort beim Aufschlag|1x5 (max 100)|45.00|69.60|gleich beim Abschuss (Salve/Fächer) 20|ja|40|20|15|0.75|8.40|0.75|8.77|6.58|185455 Rock 'n' Roll (0 XP, Härte 1/4): Noten fliegen als breites Band; am Ring prallte nur ein Teil Richtung Lanbiz ab, der Rest flo
+shot1|Großer Schuss|shot|1|Bogen|sofort beim Aufschlag|1x20 (max 20)|20.00|57.20||nein|18|7|6|0.86|8.17|0.81|8.09|6.55|
+tangent0|Tangentenschuss|tangent|0|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x20 (max 20)|50.00|66.00|in der Luft kurz vor dem Aufschlag|nein|45|29|22|0.76|8.27|0.76|8.64|6.55|
+stream0|Strom|stream|0|Bogen|sofort beim Aufschlag|1x4 (max 80)|40.00|50.00|gleich beim Abschuss (Salve/Fächer) 20|ja|36|11|7|0.64|10.86|0.64|10.29|6.55|
+star1|Sternschnuppe|star|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x110 (max 110)|110.00|99.00||nein|99|30|12|0.40|17.00|0.40|16.34|6.54|Leuchtkugel rutscht nach dem Aufschlag hangabwärts weiter
+palm1|Doppelpalme|palm|1|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x12 (max 120)|55.00|33.00|in der Luft kurz vor dem Aufschlag 10|ja|49|23|15|0.65|9.80|0.65|10.01|6.53|
+count3|Zähler 6000|count|3|Bogen|sofort beim Aufschlag|1x6 + 1x3 (max 126)|50.00|49.60|gleich beim Abschuss (Salve/Fächer) 21|ja|45|0|0|||0.64|10.25|6.51|
+backroll2|Wachsender Rückroller|backroll|2|Bogen|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x5 (max 5)|35.00|137.50|beim Aufschlag|teils|31|31|24|0.77|8.25|0.77|8.40|6.50|
+static0|Störung|static|0|sucht Gegner|sofort beim Aufschlag|1x25 (max 25)|30.00|110.00||teils|27|12|7|0.58|12.86|0.58|11.15|6.50|
+minion1|Lakaienhorde|minion|1|Bogen|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x10 (max 60)|45.00|33.00|gleich beim Abschuss (Salve/Fächer) 6|ja|40|29|22|0.76|8.23|0.76|8.53|6.47|
+x1|O-Angriff|x|1|Bogen|sofort beim Aufschlag|1x10 (max 160)|60.00|38.50|gleich beim Abschuss (Salve/Fächer) 16|ja|54|28|21|0.75|8.05|0.75|8.62|6.46|
+carpetbomb1|Riesenbombenteppich|carpetbomb|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x7 (max 140)|65.00|165.00|wo die Markierung liegen bleibt (von oben) 20|ja|59|12|7|0.58|10.86|0.58|11.07|6.46|
+tunnel0|Tunneler|tunnel|0|Bogen|sofort beim Aufschlag|1x30 (max 30)|30.00|88.00||nein|27|8|6|0.75|9.50|0.70|9.16|6.45|
+stickybomb0|Haftbombe|stickybomb|0|Bogen|sofort beim Aufschlag|1x30 (max 30)|30.00|110.00||teils|27|6|5|0.83|9.60|0.70|9.18|6.45|
+fleet1|Große Flotte|fleet|1|Bogen|sofort beim Aufschlag|1x4 (max 80)|45.00|33.00|gleich beim Abschuss (Salve/Fächer) 20|ja|40|20|14|0.70|8.93|0.70|9.18|6.42|
 shell1|Schockpanzer-Trio|shell|1|Bogen|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x15 (max 45)|45.00|59.40|gleich beim Abschuss (Salve/Fächer) 3|nein|40|1|1|1.00|9.00|0.66|9.73|6.42|
-jackpot2|Ultra-Jackpot|jackpot|2|Bogen|sofort beim Aufschlag|1x120 (max 120)|60.00|58.00||nein|54|1|0|0.00||0.58|11.00|6.42|
-fleet3|Geschwader|fleet|3|Bogen|sofort beim Aufschlag|1x3 (max 96)|55.00|33.00|gleich beim Abschuss (Salve/Fächer) 32|ja|49|3|2|0.67|7.00|0.67|9.59|6.40|
-bumper1|Bumper Array|bumper|1|Bogen|Geschosse fliegen gespiegelt ZU DIR zurück und prallen kurz vor deinem Panzer an einer unsichtbaren Einmal-Bande ab – erst dann treffen sie|1x12 (max 168)|55.00|60.50|gleich beim Abschuss (Salve/Fächer) 14|ja|49|5|3|0.60|13.00|0.56|11.52|6.40|184939 (0 XP, Härte 2/4): die Bomben flogen als breiter Fächer aus vielen Bögen (Landepunkte über ~500 px verteilt), keiner bei Lanbi
-witch1|Hexenbesen|witch|1|Bogen|sofort beim Aufschlag|1x77 + 1x11 (max 88)|70.00|77.00|gleich beim Abschuss (Salve/Fächer) 3|nein|63|15|9|0.60|10.00|0.60|10.62|6.38|
-popcorn1|Popcorn|popcorn|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x1 (max 15)|50.00|59.40|wo die Markierung liegen bleibt (von oben) 15|ja|45|19|10|0.53|13.00|0.53|12.08|6.36|Körner streuen sehr breit, Treffer eher Zufall
-snow1|Schneesturm|snow|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|3x5 (max 15)|80.00|59.40||nein|72|23|13|0.57|10.77|0.57|11.25|6.36|
-spike1|Superdornen|spike|1|Bogen|sofort beim Aufschlag|1x20 (max 200)|80.00|55.00|gleich beim Abschuss (Salve/Fächer) 10|ja|72|42|23|0.55|11.39|0.55|11.59|6.35|
-crazyball2|Wahnsinnige Bälle|crazyball|2|Bogen|Sprünge harmlos, Explosion am Ende bzw. bei Panzerkontakt|1x5 (max 80)|45.00|33.00|gleich beim Abschuss (Salve/Fächer) 16|ja|40|15|12|0.80|7.08|0.80|7.90|6.32|0-XP-Prüfung: Plan über Portal mit Härte 1/4 – Bälle kamen anders heraus (p294: Portal nur mit Härte ≥ 2)
-sync1|Super-Synchros|sync|1|Bogen|Schwarm grüner Geschosse hält kurz vor dem Boden in der Luft an, bis alle stehen, dann fallen alle zusammen weiter (je 10)|1x10 (max 160)|65.00|48.60|gleich beim Abschuss (Salve/Fächer) 16|ja|59|28|21|0.75|7.71|0.75|8.42|6.31|
-palm1|Doppelpalme|palm|1|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x12 (max 120)|55.00|33.00|in der Luft kurz vor dem Aufschlag 10|ja|49|19|12|0.63|9.67|0.63|9.95|6.28|
-carpetbomb0|Bombenteppich|carpetbomb|0|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x7 (max 105)|50.00|154.00|wo die Markierung liegen bleibt (von oben) 15|ja|45|7|5|0.71|8.60|0.67|9.43|6.28|
-bound1|Zweifach-Hopser|bound|1|sucht Gegner|1. Aufschlag harmlos – springt dann zum nächsten Gegner und explodiert dort (Gelände, Banden, Portale auf dem Sprungweg werden NICHT beachtet)|1x20 (max 40)|40.00|66.00|gleich beim Abschuss (Salve/Fächer) 2|nein|36|10|7|0.70|8.57|0.70|8.96|6.27|
-rapid1|Schrotflinte|rapid|1|Bogen|sofort beim Aufschlag|1x6 (max 84)|40.00|44.00|gleich beim Abschuss (Salve/Fächer) 14|ja|36|7|5|0.71|7.60|0.73|8.55|6.27|
-sawblade0|Sägeblatt|sawblade|0|Bogen|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x30 (max 30)|30.00|45.00||nein|27|19|13|0.68|9.31|0.68|9.15|6.26|
-batterram2|Rammtrupp|batterram|2|Bogen|sofort beim Aufschlag|1x15 (max 15)|50.00|52.20||nein|45|16|10|0.62|9.90|0.62|10.02|6.26|nach Abprall gerade weiter, ab Scheitel ~4,9-fache Schwerkraft
-batterram0|Rammbock|batterram|0|Bogen|sofort beim Aufschlag|1x50 (max 50)|45.00|55.00||nein|40|9|6|0.67|9.50|0.65|9.67|6.25|nach Abprall gerade weiter, ab Scheitel ~4,9-fache Schwerkraft
-jackpot1|Mega-Jackpot|jackpot|1|Bogen|sofort beim Aufschlag|1x110 (max 110)|55.00|54.00||nein|49|1|1|1.00|23.00|0.49|12.69|6.25|
-drill0|Bohrer|drill|0|Bogen|sofort beim Aufschlag|4x14 (max 56)|56.00|66.00||nein|50|22|14|0.64|9.50|0.64|9.82|6.25|
-chance1|Vierblättriges Kleeblatt|chance|1|Bogen|beim Aufschlag, aber Glückssache: Kleeblatt explodiert nur selten (Vierblättrig ~40 %), sonst 5 Schaden|1x5 (max 5)|35.00|132.00||teils|31|29|16|0.55|11.94|0.55|11.27|6.22|0-XP-Prüfung: Kleeblatt 1/4 – Explosion bleibt meist aus, gemessen 1 XP je Treffer (Kleeblatt) – praktisch wertlos
-witch2|Ghule|witch|2|Bogen|sofort beim Aufschlag|1x110 + 1x22 + 1x11 (max 143)|90.00|77.00|gleich beim Abschuss (Salve/Fächer) 5|ja|81|20|11|0.55|10.36|0.55|11.27|6.20|
-fury1|Rage|fury|1|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x5 (max 100)|75.00|64.80|mehrstufig beim Aufschlag 5>20|ja|68|4|1|0.25|14.00|0.50|12.44|6.19|
-spotter1|Aufklärer XL|spotter|1|Bogen|sofort beim Aufschlag|1x6 (max 114)|50.00|37.80|gleich beim Abschuss (Salve/Fächer) 19|ja|45|12|7|0.58|10.86|0.58|10.60|6.19|
-multiball0|III-Ball|multiball|0|Bogen|sofort beim Aufschlag|1x20 (max 60)|40.00|66.00|gleich beim Abschuss (Salve/Fächer) 3|nein|36|1|1|1.00|9.00|0.66|9.42|6.18|V-Ball 162612: 0 XP, weil der Plan am eigenen Zielkegel 'abprallte' (p209 behoben), echter Flug landete ohne Bande genau auf Kerubin
-build2|Construction|build|2|Bogen|sofort beim Aufschlag|6x4 (max 48)|30.00|0.00|gleich beim Abschuss (Salve/Fächer) 12|ja|27|17|12|0.71|8.75|0.71|8.75|6.18|
-pongslam0|PongSlam|pongslam|0|Bogen|sofort beim Aufschlag|1x35 (max 35)|45.00|50.00||nein|40|4|3|0.75|10.00|0.62|9.92|6.18|
-fire1|Brand|fire|1|Bogen|beim Aufschlag, aber verzögert|2x2 (max 60)|45.00|75.60|gleich beim Abschuss (Salve/Fächer) 15|ja|40|17|13|0.76|7.38|0.76|8.08|6.18|
-bumper2|Bumper Assault|bumper|2|Bogen|Geschosse fliegen gespiegelt ZU DIR zurück und prallen kurz vor deinem Panzer an einer unsichtbaren Einmal-Bande ab – erst dann treffen sie|1x12 (max 192)|60.00|58.00|gleich beim Abschuss (Salve/Fächer) 16|ja|54|1|0|0.00||0.56|11.00|6.15|184939 (0 XP, Härte 2/4): die Bomben flogen als breiter Fächer aus vielen Bögen (Landepunkte über ~500 px verteilt), keiner bei Lanbi
-fleet0|Flotte|fleet|0|Bogen|sofort beim Aufschlag|1x5 (max 55)|35.00|33.00|gleich beim Abschuss (Salve/Fächer) 11|ja|31|12|9|0.75|7.67|0.75|8.19|6.14|
-jack1|Kotzende Kürbislaterne|jack|1|Leuchtkugel|Kürbis spuckt vorher eine Salve Kerne (bremst dabei), danach Explosion||70.00|59.40||nein|63|1|0|0.00||0.52|11.75|6.14|
-nade3|Granatenhagel|nade|3|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|14x8 + 1x50 (max 162)|80.00|132.00||teils|72|18|10|0.56|10.30|0.56|11.03|6.13|
-jam2|Rock ‘n‘ Roll|jam|2|Bogen|sofort beim Aufschlag|1x5 (max 100)|45.00|69.60|gleich beim Abschuss (Salve/Fächer) 20|ja|40|16|11|0.69|8.45|0.69|8.90|6.12|185455 Rock 'n' Roll (0 XP, Härte 1/4): Noten fliegen als breites Band; am Ring prallte nur ein Teil Richtung Lanbiz ab, der Rest flo
-jackpot3|Lotterie|jackpot|3|Bogen|sofort beim Aufschlag|1x130 (max 130)|65.00|62.00||nein|59|0|0|||0.54|11.38|6.09|
-fish0|Guppys|fish|0|Bogen|sofort beim Aufschlag|1x10 + 1x1 (max 50)|30.00|2.20|mehrstufig beim Aufschlag 5>5|ja|27|19|14|0.74|8.07|0.74|8.25|6.08|
-tunnel0|Tunneler|tunnel|0|Bogen|sofort beim Aufschlag|1x30 (max 30)|30.00|88.00||nein|27|7|5|0.71|9.80|0.65|9.28|6.07|
-portal0|Portal Gun|portal|0|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x50 (max 50)|50.00|88.00|beim Aufschlag|nein|45|16|10|0.62|9.40|0.62|9.68|6.05|
+build2|Construction|build|2|Bogen|sofort beim Aufschlag|6x4 (max 48)|30.00|0.00|gleich beim Abschuss (Salve/Fächer) 12|ja|27|23|17|0.74|8.65|0.74|8.67|6.41|
+pinata1|Fiesta|pinata|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x5 (max 50)|60.00|33.00|mehrstufig beim Aufschlag 3>10|ja|54|21|15|0.71|8.27|0.71|8.95|6.39|
+tangent1|Tangentenangriff|tangent|1|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x20 (max 20)|60.00|66.00|in der Luft kurz vor dem Aufschlag|nein|54|29|20|0.69|8.80|0.69|9.24|6.37|
+cropduster2|ToxicDuster|cropduster|2|Bogen|sofort beim Aufschlag|1x8 (max 8)|60.00|87.00||nein|54|2|0|0.00||0.58|11.00|6.37|185852 ToxicDuster (−1 XP): Giftwolke an NimbleRaccoon erreichte mich 150 px daneben – Sicherabstand 220 px
+popcorn1|Popcorn|popcorn|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x1 (max 15)|50.00|59.40|wo die Markierung liegen bleibt (von oben) 15|ja|45|22|12|0.55|12.25|0.55|11.66|6.36|Körner streuen sehr breit, Treffer eher Zufall
+shrap1|Schreddergranate|shrap|1|Bogen|sofort beim Aufschlag|1x10 (max 400)|90.00|27.50|gleich beim Abschuss (Salve/Fächer) 40|ja|81|42|25|0.60|10.08|0.60|10.61|6.31|Splittergranate 163737: Plan 4/4 landete genau wie geplant ~70 px neben 2 Gegnern, die Splitter flogen mit Wind 78 nach rechts oben w
+multiball2|XI-Ball|multiball|2|Bogen|sofort beim Aufschlag|1x10 (max 110)|50.00|44.00|gleich beim Abschuss (Salve/Fächer) 11|ja|45|25|19|0.76|7.79|0.76|8.30|6.31|V-Ball 162612: 0 XP, weil der Plan am eigenen Zielkegel 'abprallte' (p209 behoben), echter Flug landete ohne Bande genau auf Kerubin
+sync1|Super-Synchros|sync|1|Bogen|Schwarm grüner Geschosse hält kurz vor dem Boden in der Luft an, bis alle stehen, dann fallen alle zusammen weiter (je 10)|1x10 (max 160)|65.00|48.60|gleich beim Abschuss (Salve/Fächer) 16|ja|59|36|26|0.72|8.12|0.72|8.64|6.24|
+nade3|Granatenhagel|nade|3|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|14x8 + 1x50 (max 162)|80.00|132.00||teils|72|22|12|0.55|11.00|0.55|11.44|6.24|
+build0|Bauarbeiter|build|0|Bogen|sofort beim Aufschlag|5x12 (max 60)|30.00|88.00||nein|27|17|11|0.65|10.00|0.65|9.61|6.22|
+wander1|Double Wanderer|wander|1|Bogen|wandert nach der Landung ein paar Sekunden zufällig herum, dann kleine Explosion – Glückssache|2x55 (max 110)|80.00|54.00|beim Aufschlag|nein|72|11|5|0.45|14.80|0.45|13.65|6.20|
+count2|Zähler 5000|count|2|Bogen|sofort beim Aufschlag|1x4 (max 60)|45.00|46.40|gleich beim Abschuss (Salve/Fächer) 15|ja|40|16|13|0.81|6.77|0.81|7.63|6.20|
+boomerang0|Bumerang|boomerang|0|Bogen|sofort beim Aufschlag|1x50 (max 50)|50.00|66.00||nein|45|33|17|0.52|12.47|0.52|11.97|6.16|
+fury0|Fury|fury|0|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x5 (max 125)|60.00|60.00|beim Aufschlag 25|ja|54|4|3|0.75|11.00|0.56|11.00|6.14|
+cat1|Kätzchen|cat|1|Bogen|sofort beim Aufschlag|1x12 (max 120)|50.00|44.00|gleich beim Abschuss (Salve/Fächer) 10|ja|45|13|8|0.62|9.75|0.62|9.94|6.12|
+fire1|Brand|fire|1|Bogen|beim Aufschlag, aber verzögert|2x2 (max 60)|45.00|75.60|gleich beim Abschuss (Salve/Fächer) 15|ja|40|24|18|0.75|7.67|0.75|8.15|6.11|
+stickybomb2|Minenleger|stickybomb|2|Bogen|sofort beim Aufschlag|1x20 (max 20)|60.00|110.00||teils|54|15|8|0.53|11.62|0.53|11.38|6.07|
 relocator0|Relocator|relocator|0|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x60 (max 60)|60.00|99.00|beim Aufschlag|nein|54|1|0|0.00||0.55|11.00|6.05|
-rain1|Hagel|rain|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x7 (max 105)|55.00|75.60|wo die Markierung liegen bleibt (von oben) 15|ja|49|17|10|0.59|10.10|0.59|10.28|6.04|
-shot1|Großer Schuss|shot|1|Bogen|sofort beim Aufschlag|1x20 (max 20)|20.00|57.20||nein|18|6|5|0.83|8.00|0.75|8.00|6.01|
-split0|Spalter|split|0|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x20 (max 40)|20.00|110.00|in der Luft kurz vor dem Aufschlag 2|teils|18|12|9|0.75|8.00|0.75|8.00|6.00|
-cropduster2|ToxicDuster|cropduster|2|Bogen|sofort beim Aufschlag|1x8 (max 8)|60.00|87.00||nein|54|2|0|0.00||0.54|11.00|5.98|185852 ToxicDuster (−1 XP): Giftwolke an NimbleRaccoon erreichte mich 150 px daneben – Sicherabstand 220 px
+rapid1|Schrotflinte|rapid|1|Bogen|sofort beim Aufschlag|1x6 (max 84)|40.00|44.00|gleich beim Abschuss (Salve/Fächer) 14|ja|36|10|7|0.70|8.00|0.70|8.62|6.04|
+crazyball1|Verrückte Bälle|crazyball|1|Bogen|Sprünge harmlos, Explosion am Ende bzw. bei Panzerkontakt|1x6 (max 72)|40.00|33.00|gleich beim Abschuss (Salve/Fächer) 12|ja|36|25|19|0.76|7.47|0.76|7.90|6.00|Alberne Bälle 162831: Plan streifte Kerubins Oberkante (24 px), echt 40–50 px rechts vorbei in die Grube
+fleet3|Geschwader|fleet|3|Bogen|sofort beim Aufschlag|1x3 (max 96)|55.00|33.00|gleich beim Abschuss (Salve/Fächer) 32|ja|49|7|4|0.57|9.50|0.59|10.12|5.99|
+star0|Sternenfeuer|star|0|Bogen|sofort beim Aufschlag|1x18 (max 108)|70.00|33.00|gleich beim Abschuss (Salve/Fächer) 6|ja|63|22|13|0.59|9.46|0.59|10.10|5.97|
+fury1|Rage|fury|1|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x5 (max 100)|75.00|64.80|mehrstufig beim Aufschlag 5>20|ja|68|4|1|0.25|14.00|0.48|12.44|5.95|
+rain1|Hagel|rain|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x7 (max 105)|55.00|75.60|wo die Markierung liegen bleibt (von oben) 15|ja|49|25|15|0.60|9.67|0.60|9.91|5.94|
 taser0|Taser|taser|0|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x75 (max 75)|75.00|40.00|beim Aufschlag|nein|68|1|0|0.00||0.49|12.12|5.94|
-fury0|Fury|fury|0|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x5 (max 125)|60.00|60.00|beim Aufschlag 25|ja|54|2|2|1.00|10.50|0.54|10.86|5.91|
-rocketfire1|Rocket Cluster|rocketfire|1|Bogen|sofort beim Aufschlag|1x12 (max 96)|60.00|82.50|gleich beim Abschuss (Salve/Fächer) 8|ja|54|7|3|0.43|13.00|0.50|11.75|5.90|
-recruiter0|Recruiter|recruiter|0|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|14x10 (max 140)|70.00|66.00||nein|63|0|0|||0.50|11.75|5.88|
-snake1|Python|snake|1|Bogen|sofort beim Aufschlag|25x10 (max 250)|60.00|44.00||nein|54|20|10|0.50|12.10|0.50|11.73|5.87|Kobra 164414: nach Strich+Ring flog die Schlange flach geradeaus zurück, ~50 px über dem Ziel hinweg bis zu mir (Explosion an mir) – 
-throwstar1|Multistern|throwstar|1|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x20 (max 200)|70.00|33.00|beim Aufschlag 10|ja|63|16|9|0.56|9.67|0.56|10.41|5.86|
-salt3|Cayenne|salt|3|Bogen|sofort beim Aufschlag|2x3 (max 36)|45.00|49.60|gleich beim Abschuss (Salve/Fächer) 12|ja|40|11|7|0.64|8.71|0.64|9.20|5.85|
-kiss0|Kiss|kiss|0|Bogen|sofort beim Aufschlag|1x25 (max 25)|25.00|30.00||nein|22|9|6|0.67|9.00|0.67|8.72|5.84|
-snake0|Schlange|snake|0|Bogen|sofort beim Aufschlag|15x10 (max 150)|40.00|33.00||nein|36|13|8|0.62|9.38|0.62|9.42|5.80|Kobra 164414: nach Strich+Ring flog die Schlange flach geradeaus zurück, ~50 px über dem Ziel hinweg bis zu mir (Explosion an mir) – 
-cluster1|Absurder Klumpen|cluster|1|Bogen|Salve aus verschiedenen Geschossen (Schuss, Splitter, Brecher, Einmal-Abpraller; +Roller; +Gräber) mit reduziertem Schaden – jedes Teil hat sein eigenes Verhalten, aus der Nähe am besten||65.00|60.50|gleich beim Abschuss (verschiedene Geschosse)|nein|59|13|7|0.54|10.29|0.54|10.74|5.78|
-crazyball1|Verrückte Bälle|crazyball|1|Bogen|Sprünge harmlos, Explosion am Ende bzw. bei Panzerkontakt|1x6 (max 72)|40.00|33.00|gleich beim Abschuss (Salve/Fächer) 12|ja|36|21|15|0.71|7.60|0.71|8.07|5.77|Alberne Bälle 162831: Plan streifte Kerubins Oberkante (24 px), echt 40–50 px rechts vorbei in die Grube
-pinata1|Fiesta|pinata|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x5 (max 50)|60.00|33.00|mehrstufig beim Aufschlag 3>10|ja|54|18|12|0.67|7.67|0.67|8.65|5.76|
+batterram3|Rammtrupp-Duo|batterram|3|Bogen|sofort beim Aufschlag|1x10 (max 10)|60.00|55.80||nein|54|0|0|||0.54|11.00|5.90|nach Abprall gerade weiter, ab Scheitel ~4,9-fache Schwerkraft
+banana2|Bananenstaude|banana|2|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x15 (max 75)|60.00|55.00|in der Luft kurz vor dem Aufschlag 5|ja|54|32|17|0.53|11.12|0.53|11.09|5.89|
+cluster0|Bizarrer Klumpen|cluster|0|Bogen|Salve aus verschiedenen Geschossen (Schuss, Splitter, Brecher, Einmal-Abpraller; +Roller; +Gräber) mit reduziertem Schaden – jedes Teil hat sein eigenes Verhalten, aus der Nähe am besten||60.00|60.50|gleich beim Abschuss (verschiedene Geschosse)|nein|54|16|11|0.69|7.45|0.69|8.56|5.89|
+chance1|Vierblättriges Kleeblatt|chance|1|Bogen|beim Aufschlag, aber Glückssache: Kleeblatt explodiert nur selten (Vierblättrig ~40 %), sonst 5 Schaden|1x5 (max 5)|35.00|132.00||teils|31|38|19|0.50|12.42|0.50|11.73|5.87|0-XP-Prüfung: Kleeblatt 1/4 – Explosion bleibt meist aus, gemessen 1 XP je Treffer (Kleeblatt) – praktisch wertlos
+tunnel2|Tunnelsalve|tunnel|2|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x20 (max 180)|80.00|55.00|wo die Markierung liegen bleibt (von oben) 9|ja|72|21|9|0.43|14.33|0.43|13.68|5.86|
+chunk0|Bröckchen|chunk|0|Bogen|sofort beim Aufschlag|1x45 (max 45)|45.00|44.00||nein|40|21|11|0.52|11.73|0.52|11.15|5.84|
+jam1|Mucke|jam|1|Bogen|sofort beim Aufschlag|1x5 (max 85)|40.00|33.00|gleich beim Abschuss (Salve/Fächer) 17|ja|36|14|10|0.71|7.50|0.71|8.17|5.83|185455 Rock 'n' Roll (0 XP, Härte 1/4): Noten fliegen als breites Band; am Ring prallte nur ein Teil Richtung Lanbiz ab, der Rest flo
+roll0|Roller|roll|0|Bogen|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x20 (max 20)|20.00|33.00||nein|18|10|7|0.70|8.57|0.70|8.33|5.83|
+air1|Helikopter-Schlag|air|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x20 (max 180)|80.00|82.50|wo die Markierung liegen bleibt (von oben) 9|ja|72|18|9|0.50|11.11|0.50|11.61|5.80|185817 (0 XP): Markierung rutschte hangabwärts, Bombenband ~190 px breit schlug rechts davon über MIR ein – Sicherabstand 230 px (p29
+spotter1|Aufklärer XL|spotter|1|Bogen|sofort beim Aufschlag|1x6 (max 114)|50.00|37.80|gleich beim Abschuss (Salve/Fächer) 19|ja|45|15|8|0.53|11.25|0.53|10.87|5.79|
+fish0|Guppys|fish|0|Bogen|sofort beim Aufschlag|1x10 + 1x1 (max 50)|30.00|2.20|mehrstufig beim Aufschlag 5>5|ja|27|20|14|0.70|8.07|0.70|8.25|5.77|
+snake1|Python|snake|1|Bogen|sofort beim Aufschlag|25x10 (max 250)|60.00|44.00||nein|54|24|12|0.50|11.75|0.50|11.53|5.76|Kobra 164414: nach Strich+Ring flog die Schlange flach geradeaus zurück, ~50 px über dem Ziel hinweg bis zu mir (Explosion an mir) – 
 earlybird0|Early Bird|earlybird|0|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x100 (max 100)|100.00|60.00|in der Luft kurz vor dem Aufschlag|nein|90|0|0|||0.41|14.00|5.74|
 earlybird1|Early Worm|earlybird|1|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x100 (max 100)|100.00|64.80|in der Luft kurz vor dem Aufschlag|nein|90|0|0|||0.41|14.00|5.74|
-jam1|Mucke|jam|1|Bogen|sofort beim Aufschlag|1x5 (max 85)|40.00|33.00|gleich beim Abschuss (Salve/Fächer) 17|ja|36|11|8|0.73|6.88|0.73|7.88|5.73|185455 Rock 'n' Roll (0 XP, Härte 1/4): Noten fliegen als breites Band; am Ring prallte nur ein Teil Richtung Lanbiz ab, der Rest flo
-fleet2|Superflotte|fleet|2|Bogen|sofort beim Aufschlag|1x3 (max 81)|50.00|33.00|gleich beim Abschuss (Salve/Fächer) 27|ja|45|24|14|0.58|9.64|0.58|9.80|5.72|
-jackpot0|Jackpot|jackpot|0|Bogen|sofort beim Aufschlag|1x100 (max 100)|50.00|50.00||nein|45|4|2|0.50|12.00|0.53|10.75|5.71|
-gull0|Babymöwe|gull|0|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x15 (max 15)|40.00|165.00|in der Luft kurz vor dem Aufschlag|ja|36|8|6|0.75|7.17|0.69|8.23|5.71|
-bumper0|Bumper Bombs|bumper|0|Bogen|Geschosse fliegen gespiegelt ZU DIR zurück und prallen kurz vor deinem Panzer an einer unsichtbaren Einmal-Bande ab – erst dann treffen sie|1x12 (max 144)|50.00|71.50|gleich beim Abschuss (Salve/Fächer) 12|ja|45|9|5|0.56|10.40|0.55|10.32|5.69|184939 (0 XP, Härte 2/4): die Bomben flogen als breiter Fächer aus vielen Bögen (Landepunkte über ~500 px verteilt), keiner bei Lanbi
-zip0|Zipper|zip|0|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|8x4 (max 32)|32.00|121.00|beim Aufschlag|teils|29|16|10|0.62|9.20|0.62|9.10|5.69|
-stream0|Strom|stream|0|Bogen|sofort beim Aufschlag|1x4 (max 80)|40.00|50.00|gleich beim Abschuss (Salve/Fächer) 20|ja|36|7|4|0.57|8.50|0.63|9.06|5.67|
-tangent1|Tangentenangriff|tangent|1|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x20 (max 20)|60.00|66.00|in der Luft kurz vor dem Aufschlag|nein|54|23|14|0.61|8.71|0.61|9.32|5.67|
-shrap0|Splittergranate|shrap|0|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x10 (max 300)|70.00|27.50|wo die Markierung liegen bleibt (von oben) 30|ja|63|18|9|0.50|11.00|0.50|11.27|5.63|Splittergranate 163737: Plan 4/4 landete genau wie geplant ~70 px neben 2 Gegnern, die Splitter flogen mit Wind 78 nach rechts oben w
-roll0|Roller|roll|0|Bogen|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x20 (max 20)|20.00|33.00||nein|18|9|6|0.67|8.67|0.67|8.36|5.63|
-batterram3|Rammtrupp-Duo|batterram|3|Bogen|sofort beim Aufschlag|1x10 (max 10)|60.00|55.80||nein|54|0|0|||0.51|11.00|5.61|nach Abprall gerade weiter, ab Scheitel ~4,9-fache Schwerkraft
-wander1|Double Wanderer|wander|1|Bogen|wandert nach der Landung ein paar Sekunden zufällig herum, dann kleine Explosion – Glückssache|2x55 (max 110)|80.00|54.00|beim Aufschlag|nein|72|10|4|0.40|15.75|0.40|13.94|5.58|
-gull1|Möwe|gull|1|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x18 (max 18)|50.00|192.50|in der Luft kurz vor dem Aufschlag|ja|45|13|7|0.54|10.43|0.54|10.35|5.58|
-twink0|Glänzer|twink|0|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x5 (max 75)|35.00|50.00|beim Aufschlag 15|ja|31|17|11|0.65|8.36|0.65|8.60|5.57|
-gravits0|Gräberchen|gravits|0|Bogen|sofort beim Aufschlag|1x20 (max 80)|50.00|66.00|gleich beim Abschuss (Salve/Fächer) 4|nein|45|18|10|0.56|9.80|0.56|9.95|5.53|192906 (0 XP, Plan 4/4): Gräber = senkrechte Reihe aus 6 Kugeln, die wie ein Stärke-Fächer fliegen (Bogenhöhen ≈ 0,85/0,90/1,0/1,04/1
-air1|Helikopter-Schlag|air|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x20 (max 180)|80.00|82.50|wo die Markierung liegen bleibt (von oben) 9|ja|72|13|6|0.46|11.50|0.46|11.95|5.52|185817 (0 XP): Markierung rutschte hangabwärts, Bombenband ~190 px breit schlug rechts davon über MIR ein – Sicherabstand 230 px (p29
+permaroller1|Heavy Permaroller|permaroller|1|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x90 (max 90)|90.00|64.80|beim Aufschlag|nein|81|0|0|||0.43|13.25|5.71|
+throwstar1|Multistern|throwstar|1|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x20 (max 200)|70.00|33.00|beim Aufschlag 10|ja|63|18|10|0.56|9.40|0.56|10.18|5.66|
+ringer0|Ringer|ringer|0|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x40 (max 40)|40.00|77.00|beim Aufschlag|nein|36|14|7|0.50|12.57|0.50|11.29|5.65|
+witch1|Hexenbesen|witch|1|Bogen|sofort beim Aufschlag|1x77 + 1x11 (max 88)|70.00|77.00|gleich beim Abschuss (Salve/Fächer) 3|nein|63|17|9|0.53|10.00|0.53|10.62|5.62|
+multiball3|XXV-Ball|multiball|3|Bogen|sofort beim Aufschlag|1x6 (max 150)|60.00|68.20|gleich beim Abschuss (Salve/Fächer) 25|ja|54|14|9|0.64|7.44|0.64|8.71|5.60|V-Ball 162612: 0 XP, weil der Plan am eigenen Zielkegel 'abprallte' (p209 behoben), echter Flug landete ohne Bande genau auf Kerubin
+zip0|Zipper|zip|0|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|8x4 (max 32)|32.00|121.00|beim Aufschlag|teils|29|20|12|0.60|9.50|0.60|9.32|5.59|
+hidblade1|Geheime Klinge|hidblade|1|Bogen|sofort beim Aufschlag|1x45 (max 45)|45.00|37.80||nein|40|2|2|1.00|12.00|0.53|10.48|5.56|
+fleet2|Superflotte|fleet|2|Bogen|sofort beim Aufschlag|1x3 (max 81)|50.00|33.00|gleich beim Abschuss (Salve/Fächer) 27|ja|45|26|15|0.58|9.40|0.58|9.61|5.55|
+kiss0|Kiss|kiss|0|Bogen|sofort beim Aufschlag|1x25 (max 25)|25.00|30.00||nein|22|13|8|0.62|9.38|0.62|8.99|5.53|
+hover0|Schwebeball|hover|0|Bogen|sofort beim Aufschlag|1x50 (max 50)|50.00|82.50||nein|45|17|9|0.53|10.56|0.53|10.45|5.53|
+fleet0|Flotte|fleet|0|Bogen|sofort beim Aufschlag|1x5 (max 55)|35.00|33.00|gleich beim Abschuss (Salve/Fächer) 11|ja|31|16|11|0.69|7.55|0.69|8.04|5.53|
+spaz2|Fantasmus|spaz|2|Bogen|sofort beim Aufschlag|1x99 (max 99)|50.00|264.00||ja|45|29|13|0.45|13.08|0.45|12.29|5.51|Spasmus = Notschuss-Waffe, praktisch nicht planbar
 shank2|Schwert|shank|2|gerade|Klinge kommt aus dem Rohr, geht durchs Gelände, trifft jeden Gegner auf der Linie – aber nur in kurzer Reichweite (Messer ~29, Dolch ~46, Schwert ~63 PU)|1x80 (max 80)|80.00|138.60||teils|72|2|0|0.00||0.44|12.50|5.50|
-skel0|Schädelschuss|skel|0|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x20 (max 20)|50.00|60.50|in der Luft kurz vor dem Aufschlag 3|nein|45|1|0|0.00||0.53|10.25|5.43|
-multiball2|XI-Ball|multiball|2|Bogen|sofort beim Aufschlag|1x10 (max 110)|50.00|44.00|gleich beim Abschuss (Salve/Fächer) 11|ja|45|16|11|0.69|6.82|0.69|7.89|5.42|V-Ball 162612: 0 XP, weil der Plan am eigenen Zielkegel 'abprallte' (p209 behoben), echter Flug landete ohne Bande genau auf Kerubin
+needle0|Nadelwerfer|needle|0|Bogen|sofort beim Aufschlag|1x10 (max 150)|50.00|35.00|gleich beim Abschuss (Salve/Fächer) 15|ja|45|22|13|0.59|8.92|0.59|9.29|5.49|
+madbirds1|Verärgerte Vögel|madbirds|1|Bogen|roter Vogel (30) direkt, dann blauer Vogel, der sich in 3 teilt||60.00|99.00|in der Luft kurz vor dem Aufschlag|nein|54|17|9|0.53|10.00|0.53|10.36|5.48|
+fighter0|Kampfjet|fighter|0|sucht Gegner|Jet fliegt wie ein Schuss, am Scheitel feuert er 4 Raketen nacheinander, jede auf den Gegner, der dem Jet gerade am nächsten ist (Hindernisse blocken)|4x20 (max 80)|70.00|88.00|am Scheitel (4 Raketen) 4|nein|63|29|16|0.55|9.31|0.55|9.89|5.46|
+twink0|Glänzer|twink|0|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x5 (max 75)|35.00|50.00|beim Aufschlag 15|ja|31|20|13|0.65|8.08|0.65|8.37|5.44|
+hidblade2|Verborgene Klinge|hidblade|2|Bogen|sofort beim Aufschlag|1x50 (max 50)|50.00|40.60||nein|45|2|0|0.00||0.53|10.25|5.43|
+cat0|Katze|cat|0|Bogen|sofort beim Aufschlag|1x40 (max 40)|40.00|88.00||nein|36|11|6|0.55|10.33|0.55|9.95|5.43|
+stickybomb3|Haftbomben-Regen|stickybomb|3|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|9x20 (max 180)|90.00|44.00||nein|81|15|5|0.33|19.20|0.33|16.23|5.41|
 taser1|Heavy Taser|taser|1|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x85 (max 85)|85.00|43.20|beim Aufschlag|nein|77|0|0|||0.42|12.88|5.41|
-stickybomb1|Haftbomben Trio|stickybomb|1|Bogen|sofort beim Aufschlag|1x20 (max 60)|45.00|110.00|gleich beim Abschuss (Salve/Fächer) 3|teils|40|7|4|0.57|10.25|0.54|10.04|5.41|
-stickybomb0|Haftbombe|stickybomb|0|Bogen|sofort beim Aufschlag|1x30 (max 30)|30.00|110.00||teils|27|4|3|0.75|10.67|0.57|9.47|5.40|
-carpetbomb2|Feuerbomben|carpetbomb|2|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x7 (max 180)|90.00|165.00|wo die Markierung liegen bleibt (von oben) 20|ja|81|29|15|0.52|9.47|0.52|10.41|5.39|
-count1|Zähler 4000|count|1|Bogen|sofort beim Aufschlag|1x5 (max 50)|35.00|43.20|gleich beim Abschuss (Salve/Fächer) 10|ja|31|10|6|0.60|8.83|0.60|8.97|5.38|
-needle0|Nadelwerfer|needle|0|Bogen|sofort beim Aufschlag|1x10 (max 150)|50.00|35.00|gleich beim Abschuss (Salve/Fächer) 15|ja|45|14|8|0.57|8.88|0.57|9.40|5.37|
-split3|Spalterkette|split|3|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x18 (max 144)|60.00|66.00|mehrstufig beim Aufschlag 2>4>8|ja|54|11|6|0.55|8.83|0.55|9.82|5.36|
-geo0|Quadrat|geo|0|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x30 (max 120)|60.00|88.00|in der Luft kurz vor dem Aufschlag 4|nein|54|10|5|0.50|10.40|0.50|10.70|5.35|
-arrow0|Pfeil|arrow|0|Bogen|sofort beim Aufschlag|1x80 (max 80)|80.00|22.00||nein|72|21|8|0.38|15.00|0.38|14.04|5.35|
+salt3|Cayenne|salt|3|Bogen|sofort beim Aufschlag|2x3 (max 36)|45.00|49.60|gleich beim Abschuss (Salve/Fächer) 12|ja|40|12|7|0.58|8.71|0.58|9.20|5.37|
+tunnel1|Torpedos|tunnel|1|Bogen|sofort beim Aufschlag|1x11 (max 99)|50.00|66.00|gleich beim Abschuss (Salve/Fächer) 9|ja|45|12|7|0.58|8.43|0.58|9.19|5.36|
 magnet1|Magnetoide|magnet|1|sucht Gegner|sofort beim Aufschlag|1x3 (max 60)|40.00|33.00|gleich beim Abschuss (Salve/Fächer) 20|ja|36|0|0|||0.56|9.50|5.35|
-static0|Störung|static|0|sucht Gegner|sofort beim Aufschlag|1x25 (max 25)|30.00|110.00||teils|27|8|4|0.50|11.75|0.53|10.08|5.34|
-roll2|Wachsender Roller|roll|2|Bogen|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x48 (max 48)|35.00|55.00||nein|31|17|12|0.71|6.92|0.71|7.57|5.34|wachsender Roller, nach Bande empfindlich (Nachbarn ≤ 5 = Glückssache)
-spaz2|Fantasmus|spaz|2|Bogen|sofort beim Aufschlag|1x99 (max 99)|50.00|264.00||ja|45|24|10|0.42|14.10|0.42|12.82|5.34|Spasmus = Notschuss-Waffe, praktisch nicht planbar
-pixel1|Megapixel|pixel|1|Bogen|sofort beim Aufschlag|1x40 (max 40)|40.00|88.00||nein|36|10|5|0.50|11.80|0.50|10.65|5.33|
-banana2|Bananenstaude|banana|2|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x15 (max 75)|60.00|55.00|in der Luft kurz vor dem Aufschlag 5|ja|54|24|12|0.50|10.42|0.50|10.59|5.29|
-stickybomb3|Haftbomben-Regen|stickybomb|3|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|9x20 (max 180)|90.00|44.00||nein|81|10|3|0.30|24.67|0.30|17.53|5.26|
-dualroller0|Dualroller|dualroller|0|Bogen|sofort beim Aufschlag|1x20 (max 20)|40.00|33.00|beim Aufschlag|nein|36|15|9|0.60|8.33|0.60|8.75|5.25|
-cat1|Kätzchen|cat|1|Bogen|sofort beim Aufschlag|1x12 (max 120)|50.00|44.00|gleich beim Abschuss (Salve/Fächer) 10|ja|45|9|5|0.56|8.80|0.55|9.53|5.24|
-madbirds1|Verärgerte Vögel|madbirds|1|Bogen|roter Vogel (30) direkt, dann blauer Vogel, der sich in 3 teilt||60.00|99.00|in der Luft kurz vor dem Aufschlag|nein|54|12|6|0.50|10.00|0.50|10.45|5.23|
-fighter0|Kampfjet|fighter|0|sucht Gegner|Jet fliegt wie ein Schuss, am Scheitel feuert er 4 Raketen nacheinander, jede auf den Gegner, der dem Jet gerade am nächsten ist (Hindernisse blocken)|4x20 (max 80)|70.00|88.00|am Scheitel (4 Raketen) 4|nein|63|24|13|0.54|8.77|0.54|9.60|5.20|
+chicken2|Hähnchenabschuss|chicken|2|Bogen|sofort beim Aufschlag|1x22 (max 110)|60.00|60.50|gleich beim Abschuss (Salve/Fächer) 5|ja|54|23|13|0.57|8.85|0.57|9.44|5.34|
+dualroller0|Dualroller|dualroller|0|Bogen|sofort beim Aufschlag|1x20 (max 20)|40.00|33.00|beim Aufschlag|nein|36|22|13|0.59|8.85|0.59|9.03|5.33|
+bound0|Hopser|bound|0|sucht Gegner|1. Aufschlag harmlos – springt dann zum nächsten Gegner und explodiert dort (Gelände, Banden, Portale auf dem Sprungweg werden NICHT beachtet)|1x35 (max 35)|35.00|66.00||nein|31|19|11|0.58|9.18|0.58|9.16|5.31|
+strobe0|Blitzer|strobe|0|Bogen|sofort beim Aufschlag|1x4 (max 4)|56.00|121.00||teils|50|17|8|0.47|11.62|0.47|11.27|5.30|
+shrap0|Splittergranate|shrap|0|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x10 (max 300)|70.00|27.50|wo die Markierung liegen bleibt (von oben) 30|ja|63|22|10|0.45|11.60|0.45|11.65|5.30|Splittergranate 163737: Plan 4/4 landete genau wie geplant ~70 px neben 2 Gegnern, die Splitter flogen mit Wind 78 nach rechts oben w
+skeet1|Olympisches Tontaubenschießen|skeet|1|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x10 (max 270)|60.00|33.00|mehrstufig 3>9>27|ja|54|0|0|||0.48|11.00|5.29|
+carpetbomb2|Feuerbomben|carpetbomb|2|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x7 (max 180)|90.00|165.00|wo die Markierung liegen bleibt (von oben) 20|ja|81|31|16|0.52|9.31|0.52|10.25|5.29|
+oddball0|Oddball|oddball|0|Bogen|Ball hüpft/rollt weiter und lässt Totenköpfe fallen (je 10), explodiert erst, wenn er liegen bleibt|1x10 (max 100)|50.00|45.00|gleich beim Abschuss (Salve/Fächer) 10|ja|45|29|16|0.55|9.38|0.55|9.58|5.29|Oddbomb 164612: Plan 4/4 auf SVN, echt hüpfte sie nach dem Ring über SVN hinweg nach rechts, Explosion erst in Ruhe weit weg – Zufall
+gull0|Babymöwe|gull|0|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x15 (max 15)|40.00|165.00|in der Luft kurz vor dem Aufschlag|ja|36|9|6|0.67|7.17|0.64|8.23|5.28|
+batterram0|Rammbock|batterram|0|Bogen|sofort beim Aufschlag|1x50 (max 50)|45.00|55.00||nein|40|11|6|0.55|9.50|0.55|9.67|5.27|nach Abprall gerade weiter, ab Scheitel ~4,9-fache Schwerkraft
+air4|AC-130|air|4|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x30 (max 90)|70.00|137.50|wo die Markierung liegen bleibt (von oben) 3|teils|63|11|5|0.45|11.40|0.45|11.57|5.26|
+rock0|Stein|rock|0|Bogen|sofort beim Aufschlag|1x20 (max 58)|40.00|60.50||nein|36|18|10|0.56|9.40|0.56|9.43|5.24|
 relocator1|Displacement Bomb|relocator|1|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x60 (max 60)|60.00|198.00|beim Aufschlag|ja|54|0|0|||0.47|11.00|5.19|
 chopper0|Helikopter|chopper|0|sucht Gegner|Hubschrauber fliegt langsam, beschießt laufend den nächsten Panzer, am Ende Absturz-Explosion|1x4 + 1x20 (max 24)|50.00|48.40||nein|45|0|0|||0.51|10.25|5.18|
-jack0|Kürbislaterne|jack|0|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|3x3 + 1x40 + 1x10 (max 59)|60.00|55.00|mehrstufig 6>6|ja|54|2|1|0.50|12.00|0.46|11.17|5.17|
-summon1|Magier|summon|1|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x6 (max 120)|60.00|43.20|beim Aufschlag 20|ja|54|1|0|0.00||0.47|11.00|5.17|
-tunnel1|Torpedos|tunnel|1|Bogen|sofort beim Aufschlag|1x11 (max 99)|50.00|66.00|gleich beim Abschuss (Salve/Fächer) 9|ja|45|9|5|0.56|8.40|0.55|9.32|5.17|
-cluster0|Bizarrer Klumpen|cluster|0|Bogen|Salve aus verschiedenen Geschossen (Schuss, Splitter, Brecher, Einmal-Abpraller; +Roller; +Gräber) mit reduziertem Schaden – jedes Teil hat sein eigenes Verhalten, aus der Nähe am besten||60.00|60.50|gleich beim Abschuss (verschiedene Geschosse)|nein|54|13|8|0.62|6.75|0.62|8.38|5.16|
 shank0|Messer|shank|0|gerade|Klinge kommt aus dem Rohr, geht durchs Gelände, trifft jeden Gegner auf der Linie – aber nur in kurzer Reichweite (Messer ~29, Dolch ~46, Schwert ~63 PU)|1x80 (max 80)|80.00|63.80||nein|72|0|0|||0.41|12.50|5.16|
 shank1|Dolch|shank|1|gerade|Klinge kommt aus dem Rohr, geht durchs Gelände, trifft jeden Gegner auf der Linie – aber nur in kurzer Reichweite (Messer ~29, Dolch ~46, Schwert ~63 PU)|1x80 (max 80)|80.00|101.20||teils|72|0|0|||0.41|12.50|5.16|
-mole1|Maulwürfe|mole|1|Bogen|beim Aufschlag entstehen 3 Maulwürfe, die je 25 Schaden machen|3x25 (max 75)|40.00|99.00|gleich beim Abschuss (Salve/Fächer) 3|nein|36|26|13|0.50|10.54|0.50|10.25|5.12|
-star1|Sternschnuppe|star|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x110 (max 110)|110.00|99.00||nein|99|23|7|0.30|18.29|0.30|16.81|5.12|Leuchtkugel rutscht nach dem Aufschlag hangabwärts weiter
-multiball3|XXV-Ball|multiball|3|Bogen|sofort beim Aufschlag|1x6 (max 150)|60.00|68.20|gleich beim Abschuss (Salve/Fächer) 25|ja|54|11|6|0.55|8.00|0.55|9.36|5.11|V-Ball 162612: 0 XP, weil der Plan am eigenen Zielkegel 'abprallte' (p209 behoben), echter Flug landete ohne Bande genau auf Kerubin
+spaz1|Spasmus|spaz|1|Bogen|sofort beim Aufschlag|1x89 (max 89)|45.00|242.00||ja|40|18|7|0.39|15.57|0.39|13.20|5.13|Spasmus = Notschuss-Waffe, praktisch nicht planbar
+dead0|Tödlicher Fall|dead|0|sucht Gegner|stoppt senkrecht ÜBER einem Gegner und fällt auf ihn (nur wenn Winkel/Stärke reichen)|1x25 (max 25)|25.00|55.00||nein|22|25|15|0.60|8.60|0.60|8.54|5.13|
+arrow0|Pfeil|arrow|0|Bogen|sofort beim Aufschlag|1x80 (max 80)|80.00|22.00||nein|72|22|8|0.36|15.00|0.36|14.04|5.10|
+sync0|Synchros|sync|0|Bogen|Schwarm grüner Geschosse hält kurz vor dem Boden in der Luft an, bis alle stehen, dann fallen alle zusammen weiter (je 10)|1x10 (max 120)|50.00|45.00|gleich beim Abschuss (Salve/Fächer) 12|ja|45|23|14|0.61|7.71|0.61|8.38|5.10|
+bulge0|Aufschütter|bulge|0|Bogen|sofort beim Aufschlag – baut einen Hügel statt eines Kraters|1x20 (max 20)|20.00|110.00||teils|18|14|8|0.57|9.50|0.57|8.92|5.10|
+ping1|Pinger|ping|1|Bogen|Salve kleiner Geschosse in ZUFÄLLIGEN Winkeln, windanfällig – Glückssache||30.00|33.00|mehrstufig beim Aufschlag 3>3|ja|27|21|12|0.57|8.92|0.57|8.87|5.07|
 breakermadness0|Zerbrecherwahnsinn|breakermadness|0|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x6 (max 192)|70.00|44.00|mehrstufig beim Aufschlag 2>4>8>16>32|ja|63|19|9|0.47|10.11|0.47|10.70|5.07|
 magnet0|Magnete|magnet|0|Bogen|sofort beim Aufschlag|1x14 (max 154)|60.00|33.00|gleich beim Abschuss (Salve/Fächer) 11|ja|54|1|1|1.00|7.00|0.49|10.33|5.06|
-hover0|Schwebeball|hover|0|Bogen|sofort beim Aufschlag|1x50 (max 50)|50.00|82.50||nein|45|16|8|0.50|10.00|0.50|10.10|5.05|
-stickybomb2|Minenleger|stickybomb|2|Bogen|sofort beim Aufschlag|1x20 (max 20)|60.00|110.00||teils|54|11|5|0.45|11.20|0.45|11.10|5.05|
-hidblade2|Verborgene Klinge|hidblade|2|Bogen|sofort beim Aufschlag|1x50 (max 50)|50.00|40.60||nein|45|2|0|0.00||0.49|10.25|5.04|
+pixel1|Megapixel|pixel|1|Bogen|sofort beim Aufschlag|1x40 (max 40)|40.00|88.00||nein|36|13|6|0.46|12.17|0.46|10.95|5.06|
+salt0|Pfeffer|salt|0|Bogen|sofort beim Aufschlag|1x3 (max 30)|20.00|11.00|gleich beim Abschuss (Salve/Fächer) 10|ja|18|5|2|0.40|10.00|0.59|8.57|5.05|
+roll2|Wachsender Roller|roll|2|Bogen|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x48 (max 48)|35.00|55.00||nein|31|18|12|0.67|6.92|0.67|7.57|5.04|wachsender Roller, nach Bande empfindlich (Nachbarn ≤ 5 = Glückssache)
+hidblade0|Versteckte Klinge|hidblade|0|Bogen|sofort beim Aufschlag|1x40 (max 40)|40.00|35.00||nein|36|0|0|||0.53|9.50|5.04|
 shockwave0|Schockwelle|shockwave|0|sucht Gegner|geht vom EIGENEN Panzer aus, trifft Panzer in Reichweite und springt über Panzer (auch tote) als Kette weiter – 40 je Panzer, mehrere Ziele möglich|1x40 (max 40)|40.00|187.00||ja|36|0|0|||0.53|9.50|5.04|
 shockwave1|Schallwelle|shockwave|1|sucht Gegner|geht vom EIGENEN Panzer aus, trifft Panzer in Reichweite und springt über Panzer (auch tote) als Kette weiter – 40 je Panzer, mehrere Ziele möglich|1x40 (max 40)|40.00|209.00||ja|36|0|0|||0.53|9.50|5.04|
-sync0|Synchros|sync|0|Bogen|Schwarm grüner Geschosse hält kurz vor dem Boden in der Luft an, bis alle stehen, dann fallen alle zusammen weiter (je 10)|1x10 (max 120)|50.00|45.00|gleich beim Abschuss (Salve/Fächer) 12|ja|45|19|11|0.58|7.82|0.58|8.58|4.97|
-beacon1|Mega-Leuchtfeuer|beacon|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x20 (max 220)|60.00|55.00|wo die Markierung liegen bleibt (von oben) 11|ja|54|12|5|0.42|12.80|0.42|11.90|4.96|
-tunnel2|Tunnelsalve|tunnel|2|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x20 (max 180)|80.00|55.00|wo die Markierung liegen bleibt (von oben) 9|ja|72|15|6|0.40|12.17|0.40|12.32|4.93|
-moons0|Monde|moons|0|Bogen|sofort beim Aufschlag|1x22 (max 110)|30.00|66.00|gleich beim Abschuss (Salve/Fächer) 5|ja|27|22|11|0.50|10.27|0.50|9.80|4.90|
-salt0|Pfeffer|salt|0|Bogen|sofort beim Aufschlag|1x3 (max 30)|20.00|11.00|gleich beim Abschuss (Salve/Fächer) 10|ja|18|5|2|0.40|10.00|0.57|8.57|4.89|
-skeet1|Olympisches Tontaubenschießen|skeet|1|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x10 (max 270)|60.00|33.00|mehrstufig 3>9>27|ja|54|0|0|||0.44|11.00|4.88|
-shot0|Schuss|shot|0|Bogen|sofort beim Aufschlag|1x10 (max 10)|10.00|44.00||nein|9|6|4|0.67|7.50|0.66|7.36|4.88|
-deceiver0|Verblüffer|deceiver|0|Bogen|sofort beim Aufschlag|1x100 (max 100)|50.00|50.00||nein|45|11|5|0.45|11.20|0.45|10.72|4.88|
-oddball0|Oddball|oddball|0|Bogen|Ball hüpft/rollt weiter und lässt Totenköpfe fallen (je 10), explodiert erst, wenn er liegen bleibt|1x10 (max 100)|50.00|45.00|gleich beim Abschuss (Salve/Fächer) 10|ja|45|24|12|0.50|9.50|0.50|9.72|4.86|Oddbomb 164612: Plan 4/4 auf SVN, echt hüpfte sie nach dem Ring über SVN hinweg nach rechts, Explosion erst in Ruhe weit weg – Zufall
-gull2|Mamamöwe|gull|2|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x21 (max 21)|60.00|220.00|in der Luft kurz vor dem Aufschlag|ja|54|15|6|0.40|13.00|0.40|12.09|4.84|
-count0|Zähler 3000|count|0|Bogen|sofort beim Aufschlag|1x8 + 1x6 (max 48)|30.00|40.00|gleich beim Abschuss (Salve/Fächer) 6|ja|27|6|3|0.50|7.67|0.58|8.34|4.83|
-star0|Sternenfeuer|star|0|Bogen|sofort beim Aufschlag|1x18 (max 108)|70.00|33.00|gleich beim Abschuss (Salve/Fächer) 6|ja|63|14|7|0.50|8.14|0.50|9.65|4.82|
-fire2|Inferno|fire|2|Bogen|beim Aufschlag, aber verzögert|2x3 (max 90)|65.00|81.20|gleich beim Abschuss (Salve/Fächer) 15|ja|59|19|11|0.58|6.91|0.58|8.30|4.81|
+gravits0|Gräberchen|gravits|0|Bogen|sofort beim Aufschlag|1x20 (max 80)|50.00|66.00|gleich beim Abschuss (Salve/Fächer) 4|nein|45|25|13|0.52|9.38|0.52|9.62|5.00|192906 (0 XP, Plan 4/4): Gräber = senkrechte Reihe aus 6 Kugeln, die wie ein Stärke-Fächer fliegen (Bogenhöhen ≈ 0,85/0,90/1,0/1,04/1
+moons0|Monde|moons|0|Bogen|sofort beim Aufschlag|1x22 (max 110)|30.00|66.00|gleich beim Abschuss (Salve/Fächer) 5|ja|27|25|12|0.48|10.92|0.48|10.28|4.93|
+permaroller0|Permaroller|permaroller|0|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x70 (max 70)|70.00|60.00|beim Aufschlag|nein|63|7|2|0.29|15.50|0.38|12.82|4.87|
+mole1|Maulwürfe|mole|1|Bogen|beim Aufschlag entstehen 3 Maulwürfe, die je 25 Schaden machen|3x25 (max 75)|40.00|99.00|gleich beim Abschuss (Salve/Fächer) 3|nein|36|39|19|0.49|10.11|0.49|9.98|4.86|
+gull1|Möwe|gull|1|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x18 (max 18)|50.00|192.50|in der Luft kurz vor dem Aufschlag|ja|45|19|9|0.47|10.22|0.47|10.23|4.85|
+yinyang0|Yin Yang|yinyang|0|Bogen|sofort beim Aufschlag|1x20 (max 40)|20.00|66.00|gleich beim Abschuss (Salve/Fächer) 2|nein|18|27|16|0.59|8.12|0.59|8.10|4.80|
 air0|Luftangriff|air|0|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x20 (max 60)|45.00|137.50|wo die Markierung liegen bleibt (von oben) 3|teils|40|10|5|0.50|9.20|0.50|9.54|4.77|
-rock0|Stein|rock|0|Bogen|sofort beim Aufschlag|1x20 (max 58)|40.00|60.50||nein|36|16|8|0.50|9.50|0.50|9.50|4.75|
-asteroid0|Asteroiden|asteroid|0|Bogen|sofort beim Aufschlag|1x18 (max 72)|50.00|60.50|gleich beim Abschuss (Salve/Fächer) 4|nein|45|16|8|0.50|8.88|0.50|9.40|4.70|Wiki: Kometen Wind x2; Kometen nach langer Bandenstrecke vorbei (Abprallwinkel, nicht Wind)
-dead0|Tödlicher Fall|dead|0|sucht Gegner|stoppt senkrecht ÜBER einem Gegner und fällt auf ihn (nur wenn Winkel/Stärke reichen)|1x25 (max 25)|25.00|55.00||nein|22|21|12|0.57|8.17|0.57|8.23|4.70|
-skel1|Skelett|skel|1|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x10 (max 10)|50.00|49.50|in der Luft kurz vor dem Aufschlag 7|ja|45|0|0|||0.45|10.25|4.66|
+chicken1|Hähnchenkatapult|chicken|1|Bogen|sofort beim Aufschlag|1x22 (max 88)|50.00|60.50|gleich beim Abschuss (Salve/Fächer) 4|nein|45|17|9|0.53|8.22|0.53|8.95|4.74|
+count1|Zähler 4000|count|1|Bogen|sofort beim Aufschlag|1x5 (max 50)|35.00|43.20|gleich beim Abschuss (Salve/Fächer) 10|ja|31|12|6|0.50|9.67|0.50|9.42|4.71|
+count0|Zähler 3000|count|0|Bogen|sofort beim Aufschlag|1x8 + 1x6 (max 48)|30.00|40.00|gleich beim Abschuss (Salve/Fächer) 6|ja|27|6|3|0.50|7.67|0.56|8.34|4.70|
+deceiver0|Verblüffer|deceiver|0|Bogen|sofort beim Aufschlag|1x100 (max 100)|50.00|50.00||nein|45|12|5|0.42|12.20|0.42|11.22|4.68|
+beacon1|Mega-Leuchtfeuer|beacon|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x20 (max 220)|60.00|55.00|wo die Markierung liegen bleibt (von oben) 11|ja|54|16|6|0.38|13.67|0.38|12.45|4.67|
+nade0|Granate|nade|0|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x50 (max 50)|50.00|88.00||nein|45|13|5|0.38|14.00|0.38|12.12|4.66|
+wander2|Triple Wanderer|wander|2|Bogen|wandert nach der Landung ein paar Sekunden zufällig herum, dann kleine Explosion – Glückssache|3x40 (max 120)|80.00|58.00||nein|72|0|0|||0.37|12.50|4.66|
+skel0|Schädelschuss|skel|0|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x20 (max 20)|50.00|60.50|in der Luft kurz vor dem Aufschlag 3|nein|45|1|0|0.00||0.45|10.25|4.66|
+skel1|Skelett|skel|1|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x10 (max 10)|50.00|49.50|in der Luft kurz vor dem Aufschlag 7|ja|45|1|0|0.00||0.45|10.25|4.66|
+fish2|Goldfische|fish|2|Bogen|sofort beim Aufschlag|1x10 + 1x1 (max 80)|45.00|8.80|mehrstufig beim Aufschlag 8>8|ja|40|27|14|0.52|8.64|0.52|8.97|4.65|
 laserbeam3|Mega-Laser|laserbeam|3|durch Gelände|nur beim Kontakt mit einem Gegner (Gelände egal)|1x80 (max 80)|80.00|31.00||nein|72|0|0|||0.37|12.50|4.62|
-cat0|Katze|cat|0|Bogen|sofort beim Aufschlag|1x40 (max 40)|40.00|88.00||nein|36|9|4|0.44|11.00|0.45|10.17|4.61|
-ping1|Pinger|ping|1|Bogen|Salve kleiner Geschosse in ZUFÄLLIGEN Winkeln, windanfällig – Glückssache||30.00|33.00|mehrstufig beim Aufschlag 3>3|ja|27|17|9|0.53|8.67|0.53|8.70|4.60|
-bulge0|Aufschütter|bulge|0|Bogen|sofort beim Aufschlag – baut einen Hügel statt eines Kraters|1x20 (max 20)|20.00|110.00||teils|18|10|5|0.50|10.20|0.50|9.10|4.55|
-chicken1|Hähnchenkatapult|chicken|1|Bogen|sofort beim Aufschlag|1x22 (max 88)|50.00|60.50|gleich beim Abschuss (Salve/Fächer) 4|nein|45|16|8|0.50|8.38|0.50|9.10|4.55|
+jump1|Dreifach-Springer|jump|1|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x20 (max 80)|45.00|66.00|in der Luft kurz vor dem Aufschlag 4|nein|40|31|16|0.52|8.50|0.52|8.83|4.56|
 area0|Krater|area|0|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|30x4 (max 120)|60.00|22.00|beim Aufschlag|nein|54|11|5|0.45|9.00|0.45|10.00|4.55|
-hidblade0|Versteckte Klinge|hidblade|0|Bogen|sofort beim Aufschlag|1x40 (max 40)|40.00|35.00||nein|36|0|0|||0.48|9.50|4.54|
-crazyball0|Alberne Bälle|crazyball|0|Bogen|Sprünge harmlos, Explosion am Ende bzw. bei Panzerkontakt|1x7 (max 63)|35.00|33.00|gleich beim Abschuss (Salve/Fächer) 9|ja|31|17|10|0.59|7.00|0.59|7.71|4.53|Alberne Bälle 162831: Plan streifte Kerubins Oberkante (24 px), echt 40–50 px rechts vorbei in die Grube
+superball1|Superflummi|superball|1|Bogen|Sprünge harmlos, Explosion am Ende bzw. bei Panzerkontakt|1x140 (max 140)|80.00|88.00||nein|72|26|6|0.23|25.50|0.23|19.59|4.52|
 quake1|Mega-Beben|quake|1|global|sofort ohne Zielen: trifft ALLE Gegner auf der Karte (auch durch Schilde), Mega-Beben auch dich selbst|1x15 (max 15)|15.00|97.20||alle|13|1|1|1.00|15.00|0.51|8.85|4.52|
+jump0|Springer|jump|0|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x20 (max 40)|30.00|66.00|in der Luft kurz vor dem Aufschlag 2|nein|27|19|9|0.47|9.89|0.47|9.48|4.49|
 laserbeam2|Ultra-Laser|laserbeam|2|durch Gelände|nur beim Kontakt mit einem Gegner (Gelände egal)|1x75 (max 75)|75.00|29.00||nein|68|0|0|||0.37|12.12|4.49|
-ping2|Pingflut|ping|2|Bogen|Salve kleiner Geschosse in ZUFÄLLIGEN Winkeln, windanfällig – Glückssache||45.00|33.00|mehrstufig beim Aufschlag 3>3|ja|40|18|9|0.50|8.33|0.50|8.88|4.44|
-satellite1|UFO|satellite|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x50 (max 50)|50.00|110.00||teils|45|20|9|0.45|9.44|0.45|9.73|4.38|2/12 Treffer: Markierung steigt nach ~0,5 s senkrecht auf, Angriff von oben – Bahn-Plan sagt wenig
-hidblade1|Geheime Klinge|hidblade|1|Bogen|sofort beim Aufschlag|1x45 (max 45)|45.00|37.80||nein|40|1|1|1.00|14.00|0.41|10.56|4.36|
-wander2|Triple Wanderer|wander|2|Bogen|wandert nach der Landung ein paar Sekunden zufällig herum, dann kleine Explosion – Glückssache|3x40 (max 120)|80.00|58.00||nein|72|0|0|||0.35|12.50|4.35|
+shot0|Schuss|shot|0|Bogen|sofort beim Aufschlag|1x10 (max 10)|10.00|44.00||nein|9|11|7|0.64|6.86|0.64|7.02|4.47|
+moons1|Orbitale|moons|1|Bogen|sofort beim Aufschlag|1x17 (max 153)|35.00|66.00|gleich beim Abschuss (Salve/Fächer) 9|ja|31|41|18|0.44|10.44|0.44|10.16|4.46|
+asteroid0|Asteroiden|asteroid|0|Bogen|sofort beim Aufschlag|1x18 (max 72)|50.00|60.50|gleich beim Abschuss (Salve/Fächer) 4|nein|45|17|8|0.47|8.88|0.47|9.40|4.43|Wiki: Kometen Wind x2; Kometen nach langer Bandenstrecke vorbei (Abprallwinkel, nicht Wind)
+fire2|Inferno|fire|2|Bogen|beim Aufschlag, aber verzögert|2x3 (max 90)|65.00|81.20|gleich beim Abschuss (Salve/Fächer) 15|ja|59|23|12|0.52|7.25|0.52|8.46|4.42|
+ping2|Pingflut|ping|2|Bogen|Salve kleiner Geschosse in ZUFÄLLIGEN Winkeln, windanfällig – Glückssache||45.00|33.00|mehrstufig beim Aufschlag 3>3|ja|40|20|10|0.50|8.20|0.50|8.76|4.38|
+drone0|Drohne|drone|0|sucht Gegner|Drohne wählt am Scheitel ZUFÄLLIG einen Spieler und schießt durchs Gelände auf ihn (je 8)|1x8 (max 256)|32.00|0.00|mehrstufig 4>32|ja|29|15|7|0.47|9.71|0.47|9.38|4.38|
 laserbeam1|Großer Laser|laserbeam|1|durch Gelände|nur beim Kontakt mit einem Gegner (Gelände egal)|1x70 (max 70)|70.00|27.00||nein|63|0|0|||0.37|11.75|4.35|
-chicken2|Hähnchenabschuss|chicken|2|Bogen|sofort beim Aufschlag|1x22 (max 110)|60.00|60.50|gleich beim Abschuss (Salve/Fächer) 5|ja|54|17|8|0.47|8.00|0.47|9.15|4.31|
-fireworks0|Feuerwerk|fireworks|0|Bogen|sofort beim Aufschlag|1x8 (max 288)|60.00|33.00|gleich beim Abschuss (Salve/Fächer) 36|ja|54|9|3|0.33|12.00|0.38|11.38|4.28|
-jump0|Springer|jump|0|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x20 (max 40)|30.00|66.00|in der Luft kurz vor dem Aufschlag 2|nein|27|18|8|0.44|10.00|0.44|9.52|4.23|
-rapid0|Schnellfeuer|rapid|0|Bogen|sofort beim Aufschlag|1x5 (max 50)|25.00|44.00|gleich beim Abschuss (Salve/Fächer) 10|ja|22|5|1|0.20|7.00|0.52|8.15|4.21|
+penetrate1|Eindringling v2|penetrate|1|Bogen|sofort beim Aufschlag|1x20 (max 140)|40.00|60.50|gleich beim Abschuss (Salve/Fächer) 7|ja|36|31|12|0.39|11.92|0.39|11.21|4.34|
+rapid0|Schnellfeuer|rapid|0|Bogen|sofort beim Aufschlag|1x5 (max 50)|25.00|44.00|gleich beim Abschuss (Salve/Fächer) 10|ja|22|6|2|0.33|6.50|0.54|7.84|4.25|
+chicken0|Hähnchenschleuder|chicken|0|Bogen|sofort beim Aufschlag|1x22 (max 22)|40.00|60.50|gleich beim Abschuss (Salve/Fächer) 3|nein|36|11|5|0.45|9.20|0.45|9.35|4.25|
+satellite1|UFO|satellite|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x50 (max 50)|50.00|110.00||teils|45|23|10|0.43|9.50|0.43|9.75|4.24|2/12 Treffer: Markierung steigt nach ~0,5 s senkrecht auf, Angriff von oben – Bahn-Plan sagt wenig
 laserbeam0|Laser|laserbeam|0|durch Gelände|nur beim Kontakt mit einem Gegner (Gelände egal)|1x65 (max 65)|65.00|25.00||nein|59|0|0|||0.37|11.38|4.21|
 quake0|Erdbeben|quake|0|global|sofort ohne Zielen: trifft ALLE Gegner auf der Karte (auch durch Schilde), Mega-Beben auch dich selbst|1x10 (max 10)|10.00|90.00||alle|9|0|0|||0.58|7.25|4.21|
-through1|Donnerbüchse|through|1|Bogen|Kugeln fliegen durchs Gelände und machen nur an Gegnern Schaden|1x15 (max 180)|90.00|22.00|gleich beim Abschuss (Salve/Fächer) 12|ja|81|3|0|0.00||0.31|13.25|4.15|
-summon0|Beschwörer|summon|0|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x10 (max 100)|50.00|40.00|beim Aufschlag 10|ja|45|0|0|||0.40|10.25|4.13|
-yinyang0|Yin Yang|yinyang|0|Bogen|sofort beim Aufschlag|1x20 (max 40)|20.00|66.00|gleich beim Abschuss (Salve/Fächer) 2|nein|18|19|10|0.53|7.70|0.53|7.80|4.11|
-nade0|Granate|nade|0|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x50 (max 50)|50.00|88.00||nein|45|11|4|0.36|12.50|0.36|11.25|4.09|
-strobe0|Blitzer|strobe|0|Bogen|sofort beim Aufschlag|1x4 (max 4)|56.00|121.00||teils|50|11|4|0.36|11.75|0.36|11.17|4.06|
-popcorn0|Körner|popcorn|0|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x8 (max 120)|40.00|55.00|wo die Markierung liegen bleibt (von oben) 15|ja|36|6|2|0.33|7.00|0.46|8.79|4.05|Körner streuen sehr breit, Treffer eher Zufall
+yinyang1|Yin Yang Yong|yinyang|1|durch Gelände|nur beim Kontakt mit einem Gegner (Gelände egal)|1x20 (max 60)|30.00|66.00|gleich beim Abschuss (Salve/Fächer) 3|nein|27|35|18|0.51|8.00|0.51|8.16|4.20|
+gull2|Mamamöwe|gull|2|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x21 (max 21)|60.00|220.00|in der Luft kurz vor dem Aufschlag|ja|54|20|7|0.35|12.57|0.35|11.92|4.17|
+through0|Muskete|through|0|Bogen|Kugeln fliegen durchs Gelände und machen nur an Gegnern Schaden|1x15 (max 120)|70.00|22.00|gleich beim Abschuss (Salve/Fächer) 8|ja|63|9|4|0.44|7.00|0.43|9.64|4.13|
+through1|Donnerbüchse|through|1|Bogen|Kugeln fliegen durchs Gelände und machen nur an Gegnern Schaden|1x15 (max 180)|90.00|22.00|gleich beim Abschuss (Salve/Fächer) 12|ja|81|3|0|0.00||0.31|13.25|4.07|
+crazyball0|Alberne Bälle|crazyball|0|Bogen|Sprünge harmlos, Explosion am Ende bzw. bei Panzerkontakt|1x7 (max 63)|35.00|33.00|gleich beim Abschuss (Salve/Fächer) 9|ja|31|19|10|0.53|7.00|0.53|7.71|4.06|Alberne Bälle 162831: Plan streifte Kerubins Oberkante (24 px), echt 40–50 px rechts vorbei in die Grube
 rifle2|AK-47|rifle|2|gerade|Salve gerade ohne Schwerkraft, Schaden unabhängig vom Abstand|1x9 (max 72)|72.00|20.90|gleich beim Abschuss (Salve/Fächer) 8|ja|65|0|0|||0.34|11.90|4.05|
-ping0|Mini-Pinger|ping|0|Bogen|Salve kleiner Geschosse in ZUFÄLLIGEN Winkeln, windanfällig – Glückssache|1x10 (max 30)|15.00|33.00|gleich beim Abschuss (Salve/Fächer) 3|nein|13|10|6|0.60|6.00|0.60|6.74|4.04|
-fish2|Goldfische|fish|2|Bogen|sofort beim Aufschlag|1x10 + 1x1 (max 80)|45.00|8.80|mehrstufig beim Aufschlag 8>8|ja|40|20|10|0.50|7.10|0.50|8.03|4.01|
-jump1|Dreifach-Springer|jump|1|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x20 (max 80)|45.00|66.00|in der Luft kurz vor dem Aufschlag 4|nein|40|24|11|0.46|8.09|0.46|8.65|3.96|
-penetrate0|Eindringling|penetrate|0|Bogen|sofort beim Aufschlag|1x20 (max 100)|30.00|60.50|beim Aufschlag 5|ja|27|19|9|0.47|7.89|0.47|8.20|3.88|
-x0|X-Angriff|x|0|Bogen|sofort beim Aufschlag|1x8 (max 104)|45.00|38.50|gleich beim Abschuss (Salve/Fächer) 13|ja|40|11|5|0.45|7.20|0.45|8.54|3.88|
-snow0|Schneeball|snow|0|Bogen|Sprünge harmlos, Explosion am Ende bzw. bei Panzerkontakt|1x5 (max 5)|60.00|55.00||nein|54|14|6|0.43|7.33|0.43|9.00|3.86|
-chicken0|Hähnchenschleuder|chicken|0|Bogen|sofort beim Aufschlag|1x22 (max 22)|40.00|60.50|gleich beim Abschuss (Salve/Fächer) 3|nein|36|10|4|0.40|9.75|0.40|9.61|3.84|
-ringer0|Ringer|ringer|0|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x40 (max 40)|40.00|77.00|beim Aufschlag|nein|36|10|4|0.40|9.75|0.40|9.61|3.84|
-yinyang1|Yin Yang Yong|yinyang|1|durch Gelände|nur beim Kontakt mit einem Gegner (Gelände egal)|1x20 (max 60)|30.00|66.00|gleich beim Abschuss (Salve/Fächer) 3|nein|27|26|12|0.46|8.00|0.46|8.22|3.79|
-asteroid1|Kometen|asteroid|1|Bogen|sofort beim Aufschlag|1x20 (max 100)|70.00|60.50|gleich beim Abschuss (Salve/Fächer) 5|ja|63|18|7|0.39|8.29|0.39|9.73|3.78|Wiki: Kometen Wind x2; Kometen nach langer Bandenstrecke vorbei (Abprallwinkel, nicht Wind)
-rainbow1|Mega-Regenbogen|rainbow|1|durch Gelände|nur beim Kontakt mit einem Gegner (Gelände egal)|1x20 (max 120)|70.00|22.00|gleich beim Abschuss (Salve/Fächer) 6|ja|63|24|11|0.46|6.64|0.46|8.23|3.77|
-palm0|Palme|palm|0|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x15 (max 75)|40.00|33.00|in der Luft kurz vor dem Aufschlag 5|ja|36|14|6|0.43|8.17|0.43|8.77|3.76|
+rainbow1|Mega-Regenbogen|rainbow|1|durch Gelände|nur beim Kontakt mit einem Gegner (Gelände egal)|1x20 (max 120)|70.00|22.00|gleich beim Abschuss (Salve/Fächer) 6|ja|63|25|12|0.48|7.00|0.48|8.40|4.03|
+minion0|Lakaien|minion|0|Bogen|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x10 (max 40)|30.00|33.00|gleich beim Abschuss (Salve/Fächer) 4|nein|27|23|11|0.48|8.27|0.48|8.42|4.03|
+palm0|Palme|palm|0|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x15 (max 75)|40.00|33.00|in der Luft kurz vor dem Aufschlag 5|ja|36|15|7|0.47|8.00|0.47|8.62|4.03|
+shot2|Heftiger Schuss|shot|2|Bogen|sofort beim Aufschlag|1x30 (max 30)|30.00|81.40||nein|27|13|6|0.46|8.67|0.46|8.70|4.02|
+skeet0|Tontaubenschießen|skeet|0|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x10 (max 210)|50.00|33.00|mehrstufig 3>7>21|ja|45|12|5|0.42|8.80|0.42|9.53|3.97|
+ping0|Mini-Pinger|ping|0|Bogen|Salve kleiner Geschosse in ZUFÄLLIGEN Winkeln, windanfällig – Glückssache|1x10 (max 30)|15.00|33.00|gleich beim Abschuss (Salve/Fächer) 3|nein|13|14|8|0.57|6.50|0.57|6.93|3.96|
+satellite0|Satellit|satellite|0|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x50 (max 50)|50.00|88.00||nein|45|22|8|0.36|11.25|0.36|10.87|3.95|2/12 Treffer: Markierung steigt nach ~0,5 s senkrecht auf, Angriff von oben – Bahn-Plan sagt wenig
+superball0|Flummi|superball|0|Bogen|Sprünge harmlos, Explosion am Ende bzw. bei Panzerkontakt|1x100 (max 100)|60.00|88.00||nein|54|17|6|0.35|11.33|0.35|11.18|3.95|
+rainbow0|Regenbogen|rainbow|0|durch Gelände|nur beim Kontakt mit einem Gegner (Gelände egal)|1x10 (max 60)|35.00|8.80|gleich beim Abschuss (Salve/Fächer) 6|ja|31|15|7|0.47|7.29|0.47|8.05|3.76|
+snow0|Schneeball|snow|0|Bogen|Sprünge harmlos, Explosion am Ende bzw. bei Panzerkontakt|1x5 (max 5)|60.00|55.00||nein|54|17|7|0.41|7.71|0.41|9.08|3.74|
 rifle1|M16|rifle|1|gerade|Salve gerade ohne Schwerkraft, Schaden unabhängig vom Abstand|1x10 (max 60)|60.00|19.40|gleich beim Abschuss (Salve/Fächer) 6|ja|54|0|0|||0.34|11.00|3.74|
-bounsplode1|Zweifach-Hüpfplosion|bounsplode|1|Bogen|sofort beim Aufschlag|2x7 (max 14)|70.00|60.50||nein|63|13|5|0.38|7.60|0.38|9.68|3.72|
 rampage1|Randale|rampage|1|Bogen|sofort beim Aufschlag|1x15 (max 90)|40.00|64.80|gleich beim Abschuss (Salve/Fächer) 6|ja|36|0|0|||0.39|9.50|3.71|
-sunburst0|Sonnensalve|sunburst|0|Bogen|sofort beim Aufschlag|1x8 (max 120)|30.00|55.00|mehrstufig beim Aufschlag 24>1>15|ja|27|13|6|0.46|7.33|0.46|7.98|3.68|
-skeet0|Tontaubenschießen|skeet|0|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x10 (max 210)|50.00|33.00|mehrstufig 3>7>21|ja|45|9|3|0.33|10.00|0.36|10.16|3.67|
-through0|Muskete|through|0|Bogen|Kugeln fliegen durchs Gelände und machen nur an Gegnern Schaden|1x15 (max 120)|70.00|22.00|gleich beim Abschuss (Salve/Fächer) 8|ja|63|2|1|0.50|8.00|0.33|11.12|3.66|
-waterballoons0|Wasserbombe|waterballoons|0|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x8 (max 80)|30.00|55.00|mehrstufig 1>10|ja|27|14|6|0.43|8.33|0.43|8.52|3.65|
+witch0|Böse Hexe|witch|0|Bogen|sofort beim Aufschlag|1x66 (max 66)|66.00|77.00||nein|59|15|4|0.27|16.75|0.27|13.81|3.68|
+waterballoons0|Wasserbombe|waterballoons|0|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x8 (max 80)|30.00|55.00|mehrstufig 1>10|ja|27|16|7|0.44|8.14|0.44|8.40|3.67|
+sunburst0|Sonnensalve|sunburst|0|Bogen|sofort beim Aufschlag|1x8 (max 120)|30.00|55.00|mehrstufig beim Aufschlag 24>1>15|ja|27|15|7|0.47|7.14|0.47|7.81|3.65|
+beacon0|Leuchtfeuer|beacon|0|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x20 (max 200)|45.00|55.00|wo die Markierung liegen bleibt (von oben) 10|ja|40|22|6|0.27|16.17|0.27|13.31|3.63|
 glock2|Desert Eagle|glock|2|gerade|Salve gerade ohne Schwerkraft, jede Kugel trifft bei Kontakt|3x18 (max 54)|54.00|20.90|gleich beim Abschuss (Salve/Fächer) 3|nein|49|0|0|||0.34|10.55|3.59|
-minion0|Lakaien|minion|0|Bogen|beim Rollen an Panzern bzw. am Ende der Rollstrecke|1x10 (max 40)|30.00|33.00|gleich beim Abschuss (Salve/Fächer) 4|nein|27|18|8|0.44|7.62|0.44|8.06|3.58|
-satellite0|Satellit|satellite|0|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x50 (max 50)|50.00|88.00||nein|45|18|6|0.33|10.83|0.33|10.57|3.52|2/12 Treffer: Markierung steigt nach ~0,5 s senkrecht auf, Angriff von oben – Bahn-Plan sagt wenig
-moons1|Orbitale|moons|1|Bogen|sofort beim Aufschlag|1x17 (max 153)|35.00|66.00|gleich beim Abschuss (Salve/Fächer) 9|ja|31|34|13|0.38|9.15|0.38|9.15|3.50|
-beacon0|Leuchtfeuer|beacon|0|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x20 (max 200)|45.00|55.00|wo die Markierung liegen bleibt (von oben) 10|ja|40|18|5|0.28|15.20|0.28|12.54|3.48|
+bounsplode0|Hüpfplosion|bounsplode|0|Bogen|sofort beim Aufschlag|9x10 (max 90)|50.00|66.00||nein|45|13|5|0.38|8.40|0.38|9.32|3.59|
+x0|X-Angriff|x|0|Bogen|sofort beim Aufschlag|1x8 (max 104)|45.00|38.50|gleich beim Abschuss (Salve/Fächer) 13|ja|40|12|5|0.42|7.20|0.42|8.54|3.56|
+bounsplode1|Zweifach-Hüpfplosion|bounsplode|1|Bogen|sofort beim Aufschlag|2x7 (max 14)|70.00|60.50||nein|63|19|7|0.37|8.00|0.37|9.56|3.52|
 rain0|Regen|rain|0|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x3 (max 90)|45.00|70.00|wo die Markierung liegen bleibt (von oben) 30|ja|40|14|6|0.43|6.67|0.43|8.12|3.48|
-spaz1|Spasmus|spaz|1|Bogen|sofort beim Aufschlag|1x89 (max 89)|45.00|242.00||ja|40|13|4|0.31|13.00|0.31|11.26|3.47|Spasmus = Notschuss-Waffe, praktisch nicht planbar
-witch0|Böse Hexe|witch|0|Bogen|sofort beim Aufschlag|1x66 (max 66)|66.00|77.00||nein|59|10|3|0.30|11.67|0.30|11.53|3.46|
 rifle0|M4|rifle|0|gerade|Salve gerade ohne Schwerkraft, Schaden unabhängig vom Abstand|1x6 (max 48)|48.00|18.00|gleich beim Abschuss (Salve/Fächer) 8|ja|43|0|0|||0.34|10.10|3.43|
-rainbow0|Regenbogen|rainbow|0|durch Gelände|nur beim Kontakt mit einem Gegner (Gelände egal)|1x10 (max 60)|35.00|8.80|gleich beim Abschuss (Salve/Fächer) 6|ja|31|14|6|0.43|7.00|0.43|7.97|3.41|
+fireworks0|Feuerwerk|fireworks|0|Bogen|sofort beim Aufschlag|1x8 (max 288)|60.00|33.00|gleich beim Abschuss (Salve/Fächer) 36|ja|54|10|3|0.30|12.00|0.30|11.38|3.41|
 rampage0|Wutanfall|rampage|0|Bogen|sofort beim Aufschlag|1x15 (max 60)|30.00|60.00|gleich beim Abschuss (Salve/Fächer) 4|nein|27|0|0|||0.39|8.75|3.41|
-fish1|Bitterfische|fish|1|Bogen|sofort beim Aufschlag|1x12 + 1x1 (max 60)|40.00|4.40|mehrstufig beim Aufschlag 5>5|ja|36|11|4|0.36|8.25|0.36|8.94|3.25|
-drone0|Drohne|drone|0|sucht Gegner|Drohne wählt am Scheitel ZUFÄLLIG einen Spieler und schießt durchs Gelände auf ihn (je 8)|1x8 (max 256)|32.00|0.00|mehrstufig 4>32|ja|29|11|4|0.36|9.00|0.36|8.94|3.25|
+asteroid1|Kometen|asteroid|1|Bogen|sofort beim Aufschlag|1x20 (max 100)|70.00|60.50|gleich beim Abschuss (Salve/Fächer) 5|ja|63|21|7|0.33|9.00|0.33|10.15|3.38|Wiki: Kometen Wind x2; Kometen nach langer Bandenstrecke vorbei (Abprallwinkel, nicht Wind)
+bfg1|BFG-9000|bfg|1|Bogen|sofort beim Aufschlag|1x80 (max 80)|75.00|77.00||nein|68|24|6|0.25|14.67|0.25|13.51|3.38|
+batterram1|Rammbock-Duo|batterram|1|Bogen|sofort beim Aufschlag|1x35 (max 35)|55.00|55.00||nein|49|15|5|0.33|9.60|0.33|10.11|3.37|nach Abprall gerade weiter, ab Scheitel ~4,9-fache Schwerkraft
+penetrate0|Eindringling|penetrate|0|Bogen|sofort beim Aufschlag|1x20 (max 100)|30.00|60.50|beim Aufschlag 5|ja|27|22|9|0.41|7.89|0.41|8.20|3.35|
+mole0|Maulwurfshügel|mole|0|Bogen|beim Aufschlag entsteht ein Maulwurfshügel/Maulwurf, der Schaden in der Nähe macht|1x50 (max 50)|30.00|110.00||teils|27|23|7|0.30|12.29|0.30|10.81|3.29|
+banana0|Banane|banana|0|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x45 + 1x15 (max 60)|60.00|77.00|in der Luft kurz vor dem Aufschlag|nein|54|11|3|0.27|13.67|0.27|12.00|3.27|
 glock1|M9|glock|1|gerade|Salve gerade ohne Schwerkraft, jede Kugel trifft bei Kontakt|1x8 (max 40)|40.00|19.40|gleich beim Abschuss (Salve/Fächer) 5|ja|36|0|0|||0.34|9.50|3.23|
-shot2|Heftiger Schuss|shot|2|Bogen|sofort beim Aufschlag|1x30 (max 30)|30.00|81.40||nein|27|11|4|0.36|9.00|0.36|8.86|3.22|
-superball0|Flummi|superball|0|Bogen|Sprünge harmlos, Explosion am Ende bzw. bei Panzerkontakt|1x100 (max 100)|60.00|88.00||nein|54|14|4|0.29|11.50|0.29|11.22|3.21|
-banana0|Banane|banana|0|Bogen|teilt sich kurz vor dem Aufschlag, Teile treffen direkt|1x45 + 1x15 (max 60)|60.00|77.00|in der Luft kurz vor dem Aufschlag|nein|54|9|2|0.22|15.50|0.26|12.29|3.20|
+break0|Zerbrecher|break|0|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x20 (max 40)|30.00|66.00|beim Aufschlag 2|nein|27|9|3|0.33|8.33|0.37|8.59|3.20|Flugbild: Aufschlag selbst macht keinen Schaden, die Stücke hüpfen seitlich weiter – Volltreffer auf den Panzer bringt oft 0 XP (Wiki
 pinpoint1|Nadeln|pinpoint|1|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x4 (max 80)|45.00|13.20|wo die Markierung liegen bleibt (von oben) 20|ja|40|11|3|0.27|14.67|0.27|11.67|3.18|
-cat3|Katzen und Hunde|cat|3|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x12 (max 168)|60.00|26.40|wo die Markierung liegen bleibt (von oben) 14|ja|54|5|0|0.00||0.29|11.00|3.15|
 dropper0|Bombenladung|dropper|0|Bogen|lässt am Scheitel der Bahn eine Ladung (60) fallen – der Scheitel muss genau über dem Ziel liegen|1x60 (max 60)|60.00|66.00|in der Luft kurz vor dem Aufschlag|nein|54|25|9|0.36|7.22|0.36|8.57|3.09|
-bounce2|Fünfmal-Hüpfer|bounce|2|Bogen|Sprünge harmlos, Explosion am Ende bzw. bei Panzerkontakt|1x60 (max 60)|60.00|66.00||nein|54|12|3|0.25|14.33|0.25|12.25|3.06|
 uzi0|UZI|uzi|0|gerade|Salve gerade ohne Schwerkraft mit Streuung – aus der Nähe am besten|1x5 (max 50)|40.00|18.00|gleich beim Abschuss (Salve/Fächer) 10|ja|36|1|0|0.00||0.32|9.50|3.04|
-bounce1|Dreimal-Hüpfer|bounce|1|Bogen|Sprünge harmlos, Explosion am Ende bzw. bei Panzerkontakt|1x45 (max 45)|45.00|66.00||nein|40|15|4|0.27|13.25|0.27|11.38|3.03|
-penetrate1|Eindringling v2|penetrate|1|Bogen|sofort beim Aufschlag|1x20 (max 140)|40.00|60.50|gleich beim Abschuss (Salve/Fächer) 7|ja|36|22|6|0.27|12.17|0.27|10.95|2.99|
+bounce2|Fünfmal-Hüpfer|bounce|2|Bogen|Sprünge harmlos, Explosion am Ende bzw. bei Panzerkontakt|1x60 (max 60)|60.00|66.00||nein|54|16|4|0.25|13.50|0.25|12.11|3.03|
 glock0|Glock|glock|0|gerade|Salve gerade ohne Schwerkraft, jede Kugel trifft bei Kontakt|1x10 (max 30)|30.00|18.00|gleich beim Abschuss (Salve/Fächer) 3|nein|27|0|0|||0.34|8.75|2.98|
-break0|Zerbrecher|break|0|Bogen|Aufschlag selbst harmlos – Schaden machen die freigesetzten Teile/Effekte|1x20 (max 40)|30.00|66.00|beim Aufschlag 2|nein|27|8|2|0.25|8.00|0.35|8.54|2.96|Flugbild: Aufschlag selbst macht keinen Schaden, die Stücke hüpfen seitlich weiter – Volltreffer auf den Panzer bringt oft 0 XP (Wiki
+popcorn0|Körner|popcorn|0|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x8 (max 120)|40.00|55.00|wo die Markierung liegen bleibt (von oben) 15|ja|36|8|2|0.25|7.00|0.34|8.79|2.96|Körner streuen sehr breit, Treffer eher Zufall
+hover1|Schwerer Schwebeball|hover|1|Bogen|sofort beim Aufschlag|1x70 (max 70)|70.00|82.50||nein|63|27|6|0.22|14.33|0.22|13.16|2.92|
 uzi2|P90|uzi|2|gerade|Salve gerade ohne Schwerkraft mit Streuung – aus der Nähe am besten|1x4 (max 72)|55.00|20.90|gleich beim Abschuss (Salve/Fächer) 18|ja|49|0|0|||0.27|10.62|2.91|
-bounce0|Einmal-Hüpfer|bounce|0|Bogen|Sprünge harmlos, Explosion am Ende bzw. bei Panzerkontakt|1x30 (max 30)|30.00|66.00||nein|27|6|2|0.33|12.00|0.30|9.68|2.86|
-wander0|Wanderer|wander|0|Bogen|wandert nach der Landung ein paar Sekunden zufällig herum, dann kleine Explosion – Glückssache|1x100 (max 100)|80.00|50.00||nein|72|9|2|0.22|10.00|0.24|11.79|2.85|
+wander0|Wanderer|wander|0|Bogen|wandert nach der Landung ein paar Sekunden zufällig herum, dann kleine Explosion – Glückssache|1x100 (max 100)|80.00|50.00||nein|72|9|2|0.22|10.00|0.25|11.79|2.89|
+chance0|Kleeblatt|chance|0|Bogen|beim Aufschlag, aber Glückssache: Kleeblatt explodiert nur selten (Vierblättrig ~40 %), sonst 5 Schaden|1x5 (max 5)|25.00|110.00||teils|22|17|7|0.41|6.00|0.41|6.99|2.88|0-XP-Prüfung: Kleeblatt 1/4 – Explosion bleibt meist aus, gemessen 1 XP je Treffer (Kleeblatt) – praktisch wertlos
+pinpoint0|Nadelspitzen|pinpoint|0|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x4 (max 60)|35.00|6.60|wo die Markierung liegen bleibt (von oben) 15|ja|31|14|4|0.29|11.25|0.29|10.07|2.88|
+bounce1|Dreimal-Hüpfer|bounce|1|Bogen|Sprünge harmlos, Explosion am Ende bzw. bei Panzerkontakt|1x45 (max 45)|45.00|66.00||nein|40|16|4|0.25|13.25|0.25|11.38|2.84|
 uzi1|MP5|uzi|1|gerade|Salve gerade ohne Schwerkraft mit Streuung – aus der Nähe am besten|1x5 (max 60)|50.00|19.40|gleich beim Abschuss (Salve/Fächer) 12|ja|45|0|0|||0.27|10.25|2.81|
-hover1|Schwerer Schwebeball|hover|1|Bogen|sofort beim Aufschlag|1x70 (max 70)|70.00|82.50||nein|63|24|5|0.21|14.80|0.21|13.28|2.77|
-mole0|Maulwurfshügel|mole|0|Bogen|beim Aufschlag entsteht ein Maulwurfshügel/Maulwurf, der Schaden in der Nähe macht|1x50 (max 50)|30.00|110.00||teils|27|20|5|0.25|13.20|0.25|10.97|2.74|
-pinpoint0|Nadelspitzen|pinpoint|0|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x4 (max 60)|35.00|6.60|wo die Markierung liegen bleibt (von oben) 15|ja|31|11|3|0.27|11.00|0.27|9.83|2.68|
-money2|Geldregen|money|2|Bogen|sofort beim Aufschlag|1x5 (max 100)|50.00|46.40|gleich beim Abschuss (Salve/Fächer) 20|ja|45|0|0|||0.25|10.25|2.58|
-bfg0|BFG-IOOO|bfg|0|Bogen|sofort beim Aufschlag|1x60 (max 60)|55.00|66.00||nein|49|17|4|0.24|10.50|0.24|10.57|2.49|
-money1|Dollarnoten|money|1|Bogen|sofort beim Aufschlag|1x6 (max 90)|45.00|43.20|gleich beim Abschuss (Salve/Fächer) 15|ja|40|0|0|||0.25|9.88|2.49|
-superball1|Superflummi|superball|1|Bogen|Sprünge harmlos, Explosion am Ende bzw. bei Panzerkontakt|1x140 (max 140)|80.00|88.00||nein|72|20|3|0.15|20.00|0.15|15.31|2.30|
-pinpoint2|Stifte und Nadeln|pinpoint|2|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x4 (max 100)|55.00|13.20|wo die Markierung liegen bleibt (von oben) 25|ja|49|12|2|0.17|19.50|0.17|13.16|2.19|
-bfg1|BFG-9000|bfg|1|Bogen|sofort beim Aufschlag|1x80 (max 80)|75.00|77.00||nein|68|19|3|0.16|16.00|0.16|13.58|2.14|
-chance0|Kleeblatt|chance|0|Bogen|beim Aufschlag, aber Glückssache: Kleeblatt explodiert nur selten (Vierblättrig ~40 %), sonst 5 Schaden|1x5 (max 5)|25.00|110.00||teils|22|10|3|0.30|4.33|0.30|6.86|2.06|0-XP-Prüfung: Kleeblatt 1/4 – Explosion bleibt meist aus, gemessen 1 XP je Treffer (Kleeblatt) – praktisch wertlos
-asteroid2|Asteroidenhagel|asteroid|2|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x30 (max 120)|80.00|88.00|wo die Markierung liegen bleibt (von oben) 4|nein|72|17|3|0.18|9.00|0.18|11.19|1.97|Wiki: Kometen Wind x2; Kometen nach langer Bandenstrecke vorbei (Abprallwinkel, nicht Wind)
-money0|Fette Kohle|money|0|Bogen|sofort beim Aufschlag|1x7 (max 70)|35.00|40.00|gleich beim Abschuss (Salve/Fächer) 10|ja|31|28|7|0.25|6.86|0.25|7.80|1.95|
-spaz0|Zuckung|spaz|0|Bogen|sofort beim Aufschlag|1x79 (max 79)|40.00|220.00||ja|36|10|2|0.20|10.00|0.20|9.64|1.93|Spasmus = Notschuss-Waffe, praktisch nicht planbar
-batterram1|Rammbock-Duo|batterram|1|Bogen|sofort beim Aufschlag|1x35 (max 35)|55.00|55.00||nein|49|11|2|0.18|10.00|0.18|10.45|1.90|nach Abprall gerade weiter, ab Scheitel ~4,9-fache Schwerkraft
-bounsplode0|Hüpfplosion|bounsplode|0|Bogen|sofort beim Aufschlag|9x10 (max 90)|50.00|66.00||nein|45|10|2|0.20|6.50|0.20|9.18|1.84|
-snipe0|Sniper|snipe|0|Bogen|sofort beim Aufschlag|1x100 (max 100)|85.00|25.00||nein|77|10|1|0.10|11.00|0.10|12.56|1.26|
-bounce3|Siebenmal-Hüpfer|bounce|3|Bogen|Sprünge harmlos, Explosion am Ende bzw. bei Panzerkontakt|1x75 (max 75)|75.00|74.40||nein|68|11|0|0.00||0.05|12.12|0.61|
+asteroid2|Asteroidenhagel|asteroid|2|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x30 (max 120)|80.00|88.00|wo die Markierung liegen bleibt (von oben) 4|nein|72|18|4|0.22|11.00|0.22|11.83|2.63|Wiki: Kometen Wind x2; Kometen nach langer Bandenstrecke vorbei (Abprallwinkel, nicht Wind)
+snipe0|Sniper|snipe|0|Bogen|sofort beim Aufschlag|1x100 (max 100)|85.00|25.00||nein|77|11|2|0.18|17.50|0.18|14.20|2.58|
+money2|Geldregen|money|2|Bogen|sofort beim Aufschlag|1x5 (max 100)|50.00|46.40|gleich beim Abschuss (Salve/Fächer) 20|ja|45|0|0|||0.25|10.25|2.51|
+bfg0|BFG-IOOO|bfg|0|Bogen|sofort beim Aufschlag|1x60 (max 60)|55.00|66.00||nein|49|21|5|0.24|10.40|0.24|10.51|2.50|
+cat3|Katzen und Hunde|cat|3|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x12 (max 168)|60.00|26.40|wo die Markierung liegen bleibt (von oben) 14|ja|54|10|2|0.20|15.00|0.20|12.14|2.43|
+money1|Dollarnoten|money|1|Bogen|sofort beim Aufschlag|1x6 (max 90)|45.00|43.20|gleich beim Abschuss (Salve/Fächer) 15|ja|40|0|0|||0.25|9.88|2.42|
+fish1|Bitterfische|fish|1|Bogen|sofort beim Aufschlag|1x12 + 1x1 (max 60)|40.00|4.40|mehrstufig beim Aufschlag 5>5|ja|36|15|4|0.27|8.25|0.27|8.94|2.39|
+bounce0|Einmal-Hüpfer|bounce|0|Bogen|Sprünge harmlos, Explosion am Ende bzw. bei Panzerkontakt|1x30 (max 30)|30.00|66.00||nein|27|8|2|0.25|12.00|0.24|9.68|2.37|
+pinpoint2|Stifte und Nadeln|pinpoint|2|Leuchtkugel|erst wo die Markierung liegen bleibt (Angriff von oben/danach)|1x4 (max 100)|55.00|13.20|wo die Markierung liegen bleibt (von oben) 25|ja|49|13|2|0.15|19.50|0.15|13.16|2.02|
+money0|Fette Kohle|money|0|Bogen|sofort beim Aufschlag|1x7 (max 70)|35.00|40.00|gleich beim Abschuss (Salve/Fächer) 10|ja|31|33|8|0.24|7.50|0.24|8.12|1.97|
+spaz0|Zuckung|spaz|0|Bogen|sofort beim Aufschlag|1x79 (max 79)|40.00|220.00||ja|36|14|2|0.14|10.00|0.14|9.64|1.38|Spasmus = Notschuss-Waffe, praktisch nicht planbar
+bounce3|Siebenmal-Hüpfer|bounce|3|Bogen|Sprünge harmlos, Explosion am Ende bzw. bei Panzerkontakt|1x75 (max 75)|75.00|74.40||nein|68|14|0|0.00||0.05|12.12|0.61|
 healthaura0|Health Aura|healthaura|0|heilt|kein Schaden – heilt um den eigenen Panzer||0.00|0.00||nein|0|0|0|||0.33|0.00|0.00|
 healthaura1|Health Aura+|healthaura|1|heilt|kein Schaden – heilt um den eigenen Panzer||0.00|0.00||nein|0|0|0|||0.33|0.00|0.00|
 healthaura2|Health Aura++|healthaura|2|heilt|kein Schaden – heilt um den eigenen Panzer||0.00|0.00||nein|0|0|0|||0.33|0.00|0.00|
