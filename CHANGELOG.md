@@ -22,6 +22,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 - On dark maps the glowing disc of a black hole is no longer read as ground.
 - The coloured result board is no longer mistaken for the own turn.
 - Lobby setup closes a dropdown that was left open before reading the settings. Before, the bot could get stuck there.
+- The dashboard shows the real bot version. It stayed at 1.0.0 in the earlier releases.
 
 ## [1.2.0] - 2026-12-13
 

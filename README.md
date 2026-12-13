@@ -24,6 +24,7 @@ An XP-farming bot for ShellShock Live on Steam. It joins or hosts XP-farm lobbie
 - **Weapon choice.** A database of 438 weapon levels (damage, flight type, splits, radius) ranks the weapons in hand by expected XP.
 - **Movement.** Drives towards the map edge at round start, and to a better spot when no safe bounce shot is possible from where it stands.
 - **Crates.** Collects crates whenever they are reachable.
+- **Account XP.** Reads the account total in the lobby and reports what each round credited.
 - **Dashboard control.** Start and stop, live view, flow graph, history and every setting in the Bot Control Center, with a setup assistant for the first start.
 - **Never spends.** No purchases, never plays Ranked, never bets gears.
 
@@ -77,7 +78,7 @@ The installer checks for the dashboard (1.0.0 or newer) and installs it when nee
 ## Use
 
 1. In the dashboard, **Just Play** starts with the defaults. **Custom** lets you change lobby, turn time, kicking, 3x speed, aiming and more.
-2. While the bot plays, leave mouse and keyboard alone, because it controls the game window. Press **Stop** in the dashboard to end it.
+2. For each of its own inputs the bot brings the game window to the front, then gives your window and mouse position back. It waits up to 0.8 seconds for a pause in your typing. You can keep using the PC, but expect short interruptions. Press **Stop** in the dashboard to end it.
 3. After each round start the bot writes "gl hf Sunerhegy" once in the game chat. That is the project's watermark.
 
 ## Configuration
