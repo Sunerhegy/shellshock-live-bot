@@ -280,6 +280,38 @@ class Menue:
             self.f.taste("esc")
             time.sleep(1)
 
+    def _multiplikator_messen(self, einstellungen) -> bool:
+        """einmalige Messung – welcher XP-Faktor gilt bei 2/3/4/6 Spielern (sonst gleiche Einstellungen)?
+        Nur in der eigenen, leeren Lobby. Ergebnis in daten/multiplikator.json; danach nie wieder."""
+        import json
+        from pathlib import Path
+        ziel = Path(__file__).resolve().parents[1] / "daten" / "multiplikator.json"
+        if ziel.exists():
+            return False
+        try:
+            if sum(1 for s in self.spieler() if s.get("belegt")) != 1:
+                return False
+            labels = [l for l, _nr, _s in einstellungen]
+            i = labels.index("Spieler")
+            werte = {}
+            for n in ("2", "3", "4", "6", "8"):
+                if not self.setze(i, "Spieler", n):
+                    werte[n] = None
+                    continue
+                img = self.f.bild()
+                txt = " ".join(q.text for q in ocr.lesen(img, (1590, 546, 165, 40), skala=3.0)) if img is not None else ""
+                werte[n] = txt
+                self.log(f"XP-Faktor bei {n} Spielern: {txt}")
+            ziel.write_text(json.dumps(werte, ensure_ascii=False), encoding="utf-8")
+            return True
+        except Exception as ex:
+            self.log(f"{type(ex).__name__}: {ex}")
+            try:
+                ziel.write_text("{}", encoding="utf-8")
+            except OSError:
+                pass
+            return True
+
     def einrichten(self, name: str, einstellungen) -> bool:
         _, z = self.lesen((600, 120, 900, 110))
         if not ocr.finde(z, name):
@@ -292,6 +324,8 @@ class Menue:
             falsch = [(i, l, soll, ist[i]) for i, (l, _nr, soll) in enumerate(einstellungen)
                       if ist[i] is None or ocr.normal(ist[i]) != ocr.normal(soll)]
             if not falsch:
+                if self._multiplikator_messen(einstellungen):
+                    continue
                 return True
             for i, label, soll, wert in falsch:
                 if wert is None and durchgang < 2:

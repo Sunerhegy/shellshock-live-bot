@@ -31,7 +31,7 @@ class Konstanten:
     k_w: float = 0.42
     e: float = 1.0
     rohr: float = 22.0
-    rohr_hoehe: float = 10.0
+    rohr_hoehe: float = -2.55
     breite_ref: int = 1875
     hoehe_ref: int = 1360
     schuesse: int = 0
@@ -246,10 +246,12 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
             _bz = abpr[i] != sch_abpr[i]
             if _bz.any():
                 _gb = i[_bz]
+                sch_abpr[_gb] = abpr[_gb]
+                _flach = sch_an[_gb] & (np.abs(vy[_gb]) < 0.25 * np.maximum(np.hypot(vx[_gb], vy[_gb]), 1e-6))
+                _gb = _gb[~_flach]
                 sch_an[_gb] = False
                 sch_fertig[_gb] = False
                 sch_rest[_gb] = float(schweben_s)
-                sch_abpr[_gb] = abpr[_gb]
             vy_alt = vy[i].copy()
             vy[i] += ay * dt
             neu_an = ~sch_fertig[i] & ~sch_an[i] & (vy_alt < 0) & (vy[i] >= 0)
@@ -1164,7 +1166,7 @@ def zielen(feld: Feld, k: Konstanten, wind: float, splash: float = 70.0, zeit_ma
         wert2[top] += 30 * halt + (60 * (halt >= 4) if gruendlich else 0)
         if not gruendlich:
             wert2[top] += 40 * (halt >= 4)
-        wert2[top] -= 150 * (selbst_v > 0)
+        wert2[top] -= 300 * (selbst_v > 0)
         wert2[top] -= 80 * _boden_fail
         wert2[top] -= 60 * _strich_fail
         if PFLICHT_BANDE:
@@ -1239,6 +1241,62 @@ def sicherer_schuss(feld: Feld, k: Konstanten, wind: float, schwerkraft: float =
     if de[b] < 200:
         return None
     return float(W.ravel()[b]), float(S.ravel()[b])
+
+
+def naher_versuch(feld: Feld, k: Konstanten, wind: float, schwerkraft: float = 1.0,
+                  wind_faktor: float = 1.0) -> tuple[float, float, float, int] | None:
+    """(36 Pflichtschüsse nach p383 mit sicherem Notschuss „weit weg von mir“ brachten Ø 0,9 XP): kein
+    Treffer-Plan -> Bahn (mit Bande, wenn Pflicht), deren Ende einem Gegner am nächsten kommt; die Nachbarbahnen zählen
+    mit (Streuung). Nie < 150 px bei mir. Liefert (Winkel, Stärke, Abstand px, Ziel-Index) oder None."""
+    if not feld.ziele:
+        return None
+    zl = np.array(feld.ziele, np.float64).reshape(-1, 2)
+
+    def _abst(Wf, Sf, **kw):
+        e = simulieren(feld, k, Wf, Sf, wind, schwerkraft=schwerkraft, wind_faktor=wind_faktor, **kw)
+        ok = (e.panzer != 99) & ~np.isnan(e.ende_x) & (e.ende_art != 3)
+        if PFLICHT_BANDE:
+            ok &= e.abpraller > 0
+        ok &= np.hypot(e.ende_x - feld.ich[0], e.ende_y - feld.ich[1]) > 150
+        d = np.hypot(e.ende_x[:, None] - zl[None, :, 0], e.ende_y[:, None] - zl[None, :, 1])
+        d = np.where(np.isnan(d), 1e4, d)
+        treff = (e.ende_art == 2) & (e.panzer >= 0) & (e.panzer < 99)
+        dm = np.where(treff, 0.0, d.min(axis=1))
+        zi = np.where(treff, e.panzer, d.argmin(axis=1))
+        dm = np.where(ok, dm, 1e4)
+        return dm, zi
+
+    W, S = np.meshgrid(np.arange(9, 172, 2.0), np.arange(10, 101, 2.0), indexing="ij")
+    dm, zi = _abst(W.ravel(), S.ravel())
+    g = np.minimum(dm.reshape(W.shape), 2000.0)
+    nb = (np.roll(g, 1, 0) + np.roll(g, -1, 0) + np.roll(g, 1, 1) + np.roll(g, -1, 1)) / 4.0
+    score = g + 0.5 * nb
+    b = int(np.argmin(score))
+    if g.ravel()[b] >= 1e3:
+        return None
+    try:
+        kd = np.argsort(score.ravel())[:60]
+        kd = kd[g.ravel()[kd] < 1e3]
+        wv = max(4.0, 0.08 * abs(float(wind)))
+        T = [(1.0, 0, 0, 0, 0, 0), (0.988, 0, 0, 0, 0, 0), (1.012, 0, 0, 0, 0, 0), (1.0, -wv, 0, 0, 0, 0), (1.0, wv, 0, 0, 0, 0),
+             (1.0, 0, -1, 0, 0, 0), (1.0, 0, 1, 0, 0, 0), (1.0, 0, 0, -5, 0, 0), (1.0, 0, 0, 5, 0, 0),
+             (1.0, 0, 0, 0, -6, 0), (1.0, 0, 0, 0, 6, 0), (1.0, 0, 0, 0, 0, -10)]
+        n_ = len(kd)
+        rep = lambda i: np.concatenate([np.full(n_, float(t[i])) for t in T])
+        dv, _z = _abst(np.concatenate([W.ravel()[kd] + t[2] for t in T]), np.concatenate([S.ravel()[kd] * t[0] for t in T]),
+                       wind_arr=float(wind) + rep(1), kreis_d=rep(3), strich_d=2.0 * rep(3), strich_n=rep(4), boden_d=rep(5))
+        dv = np.where(dv >= 1e4, 800.0, np.minimum(dv, 400.0)).reshape(len(T), n_)
+        j = int(np.argmin(dv.mean(axis=0) + 0.2 * dv[0]))
+        return float(W.ravel()[kd[j]]), float(S.ravel()[kd[j]]), float(dv[0][j]), int(zi[kd[j]])
+    except Exception:
+        pass
+    w0, s0 = float(W.ravel()[b]), float(S.ravel()[b])
+    W2, S2 = np.meshgrid(np.arange(w0 - 2, w0 + 2.01, 0.5), np.clip(np.arange(s0 - 2, s0 + 2.01, 0.5), 1, 100), indexing="ij")
+    dm2, zi2 = _abst(W2.ravel(), S2.ravel())
+    b2 = int(np.argmin(dm2))
+    if dm2[b2] < dm[b]:
+        return float(W2.ravel()[b2]), float(S2.ravel()[b2]), float(dm2[b2]), int(zi2[b2])
+    return w0, s0, float(dm[b]), int(zi[b])
 
 
 def kalibrieren(k: Konstanten, start: tuple[float, float], winkel: float, staerke: float, wind: float,

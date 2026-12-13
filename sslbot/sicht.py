@@ -1323,6 +1323,8 @@ def zeichnen(rgb: np.ndarray, lage: Lage, bahn: list[tuple[float, float]] | None
 
 def xp_hud(rgb: np.ndarray) -> int | None:
     """Runden-XP unten links neben dem Panzer-Symbol („+37 XP“) – verlässlicher als die Einblendung im Feld."""
+    if rgb is None:
+        return None
     h, w = rgb.shape[:2]
     x0, y0 = _s(w, h, 105, 1285)
     x1, y1 = _s(w, h, 255, 1345)

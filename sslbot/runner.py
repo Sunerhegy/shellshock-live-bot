@@ -15,11 +15,14 @@ import numpy as np
 from PIL import Image
 
 from . import ocr, overlay_daten, physik, sicht, tempo, waffen
+from . import konto
 from . import waffen_db
 from .beschreibung import LOBBY_STANDARD
 from .fenster import Fenster
 from .menue import Menue
 from .steuerung import Steuerung
+
+DATEN = waffen.DATEN
 
 STEAM_URL = "steam://rungameid/326460"
 WASSERZEICHEN_CHAT = "gl hf Sunerhegy"
@@ -62,6 +65,7 @@ class Runner:
     def __init__(self, link) -> None:
         self.link = link
         self.f = Fenster()
+        self.f.sanft = bool(self.e("spiel.sanft", True))
         self.f.log_fn = lambda t: self.log("warn", "fenster", t)
         self.m = Menue(self.f, lambda t: self.log("info", "lobby", t))
         self.st = Steuerung(self.f, lambda t: self.log("info", "zielen", t))
@@ -156,6 +160,90 @@ class Runner:
             self.log("info", "befehl", "Nicht mehr warten: Trödler werden sofort rausgeworfen")
             self.sofort_kicken = True
 
+    def _konto_xp(self, z: str, img) -> None:
+        """Kontostand lesen; gilt erst, wenn zwei Lesungen im Abstand >= 2 s gleich sind (Zähler läuft evtl. hoch)."""
+        try:
+            if getattr(self, "_konto_ok", False) and time.time() - getattr(self, "_konto_t", 0) < 45:
+                return
+            xp = konto.lesen(img, z)
+            if xp is None:
+                return
+            vor = getattr(self, "_konto_kand", None)
+            if vor is None or vor[0] != xp:
+                self._konto_kand = (xp, time.time())
+                return
+            if time.time() - vor[1] < 2:
+                return
+            self._konto_ok, self._konto_t = True, time.time()
+            alt = konto.letzter()
+            if alt and xp == alt["xp"]:
+                return
+            if alt and not 0 < xp - alt["xp"] < 60000:
+                self._konto_zweifel = getattr(self, "_konto_zweifel", 0) + 1
+                self._konto_ok = False
+                if self._konto_zweifel < 3:
+                    return
+            self._konto_zweifel = 0
+            roh = int(getattr(self, "_runden_xp", 0) or 0) if getattr(self, "_runde_gespielt", False) else None
+            platz = getattr(self, "_erg_platz", None) if roh is not None else None
+            konto.merken(xp, roh=roh, platz=platz, schuesse=self.metr.get("schuesse"))
+            plus = xp - alt["xp"] if alt else 0
+            self.melden(konto_xp=xp, konto_plus=plus)
+            self.log("info", "konto", f"Konto-XP: {xp} ({plus:+d} gutgeschrieben"
+                                      + (f"; im Spiel angezeigt {roh}, Faktor {plus / roh:.1f}" if roh else "")
+                                      + (f"; {platz}" if platz else "") + ")")
+            self._runde_gespielt, self._erg_platz = False, None
+        except Exception as ex:
+            self.log("debug", "konto", f"{ex}")
+
+    def _tagesbonus(self, img) -> bool:
+        """„TÄGLICHER SIEG – ABHOLEN“ rechts unten im Hauptmenü (gratis) – lag bisher immer ungenutzt da."""
+        try:
+            if time.time() - getattr(self, "_tb_t", 0) < 900 or img is None:
+                return False
+            h, w = img.shape[:2]
+            f, g = w / 1875.0, h / 1360.0
+            ber = (int(1400 * f), int(880 * g), int(345 * f), int(370 * g))
+            tr = next((q for q in ocr.lesen(img, ber, skala=2.0) if "ABHOL" in q.text.upper()), None)
+            if tr is None:
+                return False
+            self._tb_t = time.time()
+            Image.fromarray(img).save(DATEN / "debug" / f"{time.strftime('%H%M%S')}_bonus_vor.jpg", quality=80)
+            x, y = tr.mitte
+            self.log("info", "konto", f"Tagesbonus „ABHOLEN“ bei ({x:.0f},{y:.0f}) – klicke ihn an")
+            self.f.klick(x, y)
+            time.sleep(2.5)
+            img2 = self.f.bild()
+            if img2 is not None:
+                Image.fromarray(img2).save(DATEN / "debug" / f"{time.strftime('%H%M%S')}_bonus_nach.jpg", quality=80)
+                self.log("info", "konto", "Nach dem Abholen: " + " | ".join(q.text for q in ocr.lesen(img2))[:400] + "")
+            self._konto_ok = False
+            return True
+        except Exception as ex:
+            self.log("debug", "konto", f"{ex}")
+            return False
+
+    def _ergebnis_sichern(self, z: str, img, zeilen) -> None:
+        """Ergebnisbild einer Runde speichern + Text loggen (woraus sich die Gutschrift zusammensetzt)."""
+        try:
+            if not getattr(self, "_runde_gespielt", False) or z not in ("unbekannt", "im_spiel"):
+                return
+            txt = [q.text.strip() for q in zeilen or []]
+            gr = " | ".join(txt).upper()
+            if not any(m in gr for m in ("NIEDERLAGE", "SIEG", "MVP", "GEWONNEN", "VERLOREN", "BONUS")):
+                return
+            if "SPIEL VERLASSEN" in gr or time.time() - getattr(self, "_erg_t", 0) < 1.5 or getattr(self, "_erg_n", 0) >= 12:
+                return
+            self._erg_t, self._erg_n = time.time(), getattr(self, "_erg_n", 0) + 1
+            if "NIEDERLAGE" in gr or "VERLOREN" in gr:
+                self._erg_platz = "Niederlage"
+            elif "SIEG" in gr or "GEWONNEN" in gr:
+                self._erg_platz = "Sieg"
+            Image.fromarray(img).save(DATEN / "debug" / f"{time.strftime('%H%M%S')}_ergebnis{self._erg_n}.jpg", quality=80)
+            self.log("info", "ergebnis", f"Ergebnisbild {self._erg_n}: {' | '.join(txt)[:600]}")
+        except Exception as ex:
+            self.log("debug", "ergebnis", f"{ex}")
+
     def schritt(self) -> None:
         if not self.f.finden() or not self.f.offen():
             self.melden(zustand="Spiel zu")
@@ -178,13 +266,16 @@ class Runner:
         self.live(img)
         if z == "im_spiel":
             self._nachtrag_pruefen(img)
+        self._ergebnis_sichern(z, img, zeilen)
+        if z in ("lobby", "hauptmenue"):
+            self._konto_xp(z, img)
         if z == "unbekannt" and self.zustand_alt == "im_spiel":
             self.weg_seit = getattr(self, "weg_seit", None) or time.time()
             if time.time() - self.weg_seit < 30:
                 z = "im_spiel"
         else:
             self.weg_seit = None
-        if z != self.zustand_alt:
+        if z != self.zustand_alt and not (z in ("overlay", "steamfenster") and self.zustand_alt == "im_spiel"):
             self.log("debug", "zustand", f"{self.zustand_alt} -> {z}")
             if self.zustand_alt == "im_spiel" and z != "im_spiel":
                 self.runde_vorbei()
@@ -194,6 +285,10 @@ class Runner:
                 self.spiel_seit = time.time()
                 self.log("info", "spiel", "Runde gestartet")
                 self._glhf_offen = 2
+                self._runde_gespielt = True
+                self._runden_xp = 0
+                self._erg_n = 0
+                self._konto_ok = False
                 self._panzer_merk = {}
                 self._modus_bande = None
                 self.st.letzter_winkel = None
@@ -278,6 +373,8 @@ class Runner:
         elif z in ("titel", "hauptmenue", "mehrspieler", "kartenwahl"):
             self.unbekannt_seit = None
             self.lobby_ok = False
+            if z == "hauptmenue" and self._tagesbonus(img):
+                return
             if getattr(self, "fremd_titel", None):
                 _kick = any("rausgeworfen" in q.text.lower() or "kicked" in q.text.lower() for q in zeilen or [])
                 _sp = getattr(self, "beitritt_sperre", {})
@@ -774,10 +871,14 @@ class Runner:
             self.link.update(activity="Im Spiel – warte auf meinen Zug")
             if any("SCHLIE" in q.text.upper() and "CHAT" in q.text.upper() for q in zeilen or []):
                 self.chat_zu()
-            self.zahnraeder_sammeln(img)
-            self.glhf_senden()
-            self.gg_senden()
-            if self.e("spiel.tab", True) and time.time() - getattr(self, "tab_t", 0) > 20 and \
+            _ruhig = not self.f.sanft or self.f.nutzer_pause() > 1.5
+            if _ruhig:
+                self.zahnraeder_sammeln(img)
+                self.glhf_senden()
+                self.gg_senden()
+                self.f.zurueckgeben()
+            if self.e("spiel.tab", True) and _ruhig and \
+                    time.time() - getattr(self, "tab_t", 0) > (150 if self.f.nutzer_aktiv() else 20) and \
                     not any("SCHLIE" in q.text.upper() and "CHAT" in q.text.upper() for q in zeilen or []):
                 try:
                     self.tab_lesen()
@@ -803,11 +904,17 @@ class Runner:
                 self.log("info", "zielen", f"Zug spät erkannt – Timer zeigt nur noch {self._zug_timer0} s, schnelle "
                                            f"Waffenwahl")
         self._eile = False
+        self._endspiel = False
         try:
             _tb75 = getattr(self, "tab", None) or {}
             _lb75 = (sum(1 for d in _tb75.values() if not d.get("tot"))
                      if getattr(self, "_tab_runde", None) == self.spiel_seit and len(_tb75) >= 4 else 0)
-            if 1 <= _lb75 <= 2 or (self._zug_timer0 is not None and 0 < self._zug_timer0 <= 22):
+            if (1 <= _lb75 <= 2 and self._zug_timer0 is not None and self._zug_timer0 >= 24
+                    and getattr(self, "_eil_runde", None) != self.spiel_seit):
+                self._endspiel = True
+                self.log("info", "zielen", f"Endspiel: {_lb75} Gegner lebend, Timer {self._zug_timer0} – genug Zeit, "
+                                           f"rechne gründlich")
+            elif 1 <= _lb75 <= 2 or (self._zug_timer0 is not None and 0 < self._zug_timer0 <= 22):
                 self._eile = True
                 self.log("info", "zielen", f"Eilmodus: {_lb75 if _lb75 else '?'} Gegner lebend laut Tab, Timer "
                                            f"{self._zug_timer0} – schnelle Wahl, Schnellplan, sofort feuern")
@@ -857,6 +964,8 @@ class Runner:
             frist = min(frist, self._zug_frist0)
         if getattr(self, "_eile", False):
             frist = min(frist, zug_t0 + 15.0)
+        elif getattr(self, "_endspiel", False):
+            frist = min(frist, zug_t0 + 21.0)
         if lage.waffe is None and lage.zugzeit is None and not lage.kreise and not lage.striche:
             self.im_zug = False
             self.link.sleep(1.5)
@@ -1326,6 +1435,9 @@ class Runner:
                 if _immer83:
                     self.log("info", "zielen", f"Kein sicherer Treffer-Plan – {'suche erst neue Stellung, ' if time.time() < frist - 11 else ''}"
                                                f"schieße auf jeden Fall")
+                    _ft86 = self._fast_treffer(feld, k, lage, w, frist)
+                    if _ft86 is not None:
+                        winkel, staerke = _ft86
                 else:
                     self._leer_zuege = _n + 1
                     self.log("info", "zielen", f"Kein Gegner/keine Kiste treffbar – schieße NICHT, "
@@ -1420,6 +1532,12 @@ class Runner:
                                 self.log("info", "zielen", f"Nach der Fahrt neu geplant: {winkel:.0f}°/{staerke:.0f} -> "
                                                            f"{'Gegner %d' % plan.ziel if _ok83 else 'kein sicherer Treffer'}, "
                                                            f"Wert {plan.bewertung:.0f}, Härte {plan.robust // 100}/4")
+                                if not _ok83:
+                                    _ft86 = self._fast_treffer(feld, k, lage, w, frist)
+                                    if _ft86 is not None:
+                                        winkel, staerke = _ft86
+                            elif (_ft86b := self._fast_treffer(feld, k, lage, w, frist)) is not None:
+                                winkel, staerke = _ft86b
                             else:
                                 _sw83 = physik.sicherer_schuss(feld, k, float(lage.wind or 0),
                                                                schwerkraft=(w.schwerkraft if w else 1.0),
@@ -1459,15 +1577,20 @@ class Runner:
                 self.log("info", "zielen", f"Zugzeit vorbei – Spiel hat den eingestellten Schuss {winkel:.0f}°/{staerke:.0f} "
                                            f"selbst ausgelöst ({'EINGERASTET' if _ein79 else 'Munition jetzt 0'}, p379)")
                 self.xp_vor = sicht.xp_hud(vor)
+                self._runden_xp = max(int(getattr(self, "_runden_xp", 0) or 0), int(self.xp_vor or 0))
                 self.metr["schuesse"] += 1
                 self.letzter_schuss = time.time()
                 self.melden()
                 self.nach_schuss(img, lage, plan, winkel, staerke)
                 return
+            if getattr(self, "_endspiel", False):
+                self._eil_runde = self.spiel_seit
+                self.log("info", "zielen", "Endspiel-Zug verpasst – ab jetzt wieder Eilmodus in dieser Runde")
             self.log("warn", "zielen", f"FEUERN schon aus – Zugzeit abgelaufen, Schuss verpasst "
                                        f"({time.time() - bild_t:.0f} s nach dem Zugbild, Zugzeit gelesen: {lage.zugzeit})")
             return
         self.xp_vor = sicht.xp_hud(vor)
+        self._runden_xp = max(int(getattr(self, "_runden_xp", 0) or 0), int(self.xp_vor or 0))
         self.xp_nachtrag(self.xp_vor)
         self.st.feuern()
         self.metr["schuesse"] += 1
@@ -1558,8 +1681,28 @@ class Runner:
             else:
                 waffen.nachlernen(l["wid"], war_treffer or not neu_treffer, plus)
         self.metr["xp_runde"] = vor_jetzt
+        self._runden_xp = max(int(getattr(self, "_runden_xp", 0) or 0), int(vor_jetzt or 0))
         self.log("info", "schuss", f"Nachtrag {l['waffe']}: +{plus} XP kamen verspätet an "
                                      f"(gemeldet {alt}, real {alt + plus}) [{l['marke']}]")
+
+    def _fast_treffer(self, feld, k, lage, w, frist):
+        """(Winkel, Stärke) einer Bahn, die knapp neben/auf einem Gegner endet, oder None."""
+        if feld is None or k is None or time.time() > frist - 4:
+            return None
+        try:
+            _t86 = time.time()
+            nv = physik.naher_versuch(feld, k, float(lage.wind or 0), schwerkraft=(w.schwerkraft if w else 1.0),
+                                      wind_faktor=(w.wind if w else 1.0))
+            if nv is None or nv[2] > 260:
+                self.log("info", "zielen", f"Fast-Treffer: keine Bahn ≤ 260 px an einem Gegner "
+                                           f"({'keine' if nv is None else format(nv[2], '.0f') + ' px'}, {time.time() - _t86:.1f} s)")
+                return None
+            self.log("info", "zielen", f"Fast-Treffer statt Notschuss: {nv[0]:.1f}°/{nv[1]:.0f} – Bahn endet {nv[2]:.0f} px "
+                                       f"neben Gegner {nv[3]} ({time.time() - _t86:.1f} s)")
+            return nv[0], nv[1]
+        except Exception as ex:
+            self.log("debug", "zielen", f"Fast-Treffer: {ex}")
+            return None
 
     def zahnraeder_sammeln(self, img) -> None:
         """herumliegende Zahnräder (goldener Kranz, grüne Mitte) mit der Maus überfahren = einsammeln.
@@ -1708,7 +1851,9 @@ class Runner:
     def tab_lesen(self) -> None:
         """Tab halten -> Spielertabelle (Name, LP, Panzerung, tot). Ergebnis in self.tab {norm: {...}}."""
         from sslbot.fenster import user32, VK
-        self.f.nach_vorne()
+        if not self.f._sicher_vorne():
+            self.tab_t = time.time()
+            return
         vk = VK["tab"]
         sc = user32.MapVirtualKeyW(vk, 0)
         user32.keybd_event(vk, sc, 0, 0)
@@ -1717,6 +1862,8 @@ class Runner:
             img = self.f.bild()
         finally:
             user32.keybd_event(vk, sc, 2, 0)
+            self.f._eigene_eingabe()
+            self.f.zurueckgeben()
         self.tab_t = time.time()
         if img is None:
             return
@@ -2349,6 +2496,28 @@ class Runner:
         except Exception as ex:
             self.log("debug", "zielen", f"{ex}")
 
+    def _kisten_ziele_weg(self, img, lage) -> None:
+        """(13.12. Horizont 004408: rote Waffenkiste in der Grube galt als Gegner, der Schuss ging dorthin, 0 XP; eine
+        zweite lag neben mir): ein „Gegner“ genau auf einer Kiste (≤ 16 px) ist die Kiste – ein echter
+        Panzer hätte sie eingesammelt. Auf 60 Bildern kein echter Gegner betroffen."""
+        try:
+            if img is None or lage is None or not lage.panzer or not any(not p.eigen for p in lage.panzer):
+                return
+            f = img.shape[1] / 1875.0
+            ki = sicht.boden_kisten(img, lage.hud_y, ())
+            weg = [p for p in lage.panzer if not p.eigen
+                   and any(math.hypot(float(p.x) - q[0], float(p.y) - q[1]) <= 16.0 * f for q in ki)]
+            if not weg:
+                return
+            lage.panzer = [p for p in lage.panzer if p not in weg]
+            _k = tuple(int(p.x) // 40 for p in weg)
+            if getattr(self, "_kisten_ziel_log", None) != _k:
+                self._kisten_ziel_log = _k
+                self.log("info", "zielen", "Kiste statt Gegner, kein Ziel: "
+                                           + ", ".join(f"{(p.name or '?').strip()} x={p.x:.0f}" for p in weg) + "")
+        except Exception as ex:
+            self.log("debug", "zielen", f"{ex}")
+
     def _wrack_ziele_weg(self, lage) -> None:
         """(25.11. Flotte 124602): Namensschild des toten <Spieler> überlappte das des lebenden <Spieler> -> ein
         „Gegner“ stand genau auf dem Wrack (x 785–811), Schuss schlug wie geplant dort ein, 0 XP. Gegner auf einem
@@ -2430,6 +2599,7 @@ class Runner:
             self.log("debug", "zielen", f"Wrack-Prüfung Fehler: {ex}")
         self._wrack_ziele_weg(lage)
         self._phantom_weg(lage)
+        self._kisten_ziele_weg(img, lage)
         self._loch_merken(lage)
         try:
             self._banden_bewegung(lage)
@@ -2599,7 +2769,8 @@ class Runner:
             _rest63 = frist - time.time()
             _ich63 = (math.hypot(l2.ich.x - ich.x, l2.ich.y - ich.y) if l2.ich is not None else 0.0)
             _nur_ich63 = all(g_.startswith("ich bewegt") for g_ in geaendert) and _ich63 <= 15.0
-            if _rest63 < 7.0 or _nur_ich63:
+            _gerutscht98 = _ich63 > 25.0 and _rest63 >= 2.0
+            if (_rest63 < 7.0 and not _gerutscht98) or _nur_ich63:
                 teile.append(f"neu gerechnet ({dt:.1f} s): {', '.join(geaendert[:3])} – neuer Plan "
                              f"{p2.winkel:.0f}°/{p2.staerke:.0f} wäre ein großer Wechsel "
                              f"({'nur Messrauschen am eigenen Panzer' if _nur_ich63 else f'nur noch {_rest63:.0f} s'}), "
@@ -2609,7 +2780,8 @@ class Runner:
             self.st.einstellen(self.st.bot_zu_spiel(p2.winkel), p2.staerke, (l2.ich.x, l2.ich.y), bis=frist - 1.0)
             wie = "neu eingestellt"
         r2 = self.st.pruefen(self.st.bot_zu_spiel(p2.winkel), p2.staerke, (l2.ich.x, l2.ich.y), bis=frist - 1.0)
-        if wie == "neu eingestellt" and "bestätigt" not in str(r2) and frist - time.time() > 2.5:
+        if wie == "neu eingestellt" and "bestätigt" not in str(r2) and frist - time.time() > 2.5 and \
+                math.hypot(l2.ich.x - ich.x, l2.ich.y - ich.y) <= 25.0:
             self.st.einstellen(self.st.bot_zu_spiel(winkel), staerke, (ich.x, ich.y), bis=frist - 0.5)
             r3 = self.st.pruefen(self.st.bot_zu_spiel(winkel), staerke, (ich.x, ich.y), bis=frist - 0.3)
             teile.append(f"neu gerechnet ({dt:.1f} s): {', '.join(geaendert[:3])} -> {p2.winkel:.0f}°/{p2.staerke:.0f} "
@@ -2673,7 +2845,9 @@ class Runner:
         ("multiball", 1): ((-5.0, 1.0), (-2.5, 1.0), (2.5, 1.0), (5.0, 1.0)),
         ("multiball", 2): ((-8.0, 1.0), (-4.0, 1.0), (4.0, 1.0), (8.0, 1.0)),
         ("multiball", 3): ((-10.0, 1.0), (-5.0, 1.0), (5.0, 1.0), (10.0, 1.0)),
-        ("sync", None): ((0.0, 0.94), (0.0, 0.97), (0.0, 1.03), (0.0, 1.06)),
+        ("sync", None): ((0.0, 0.84), (0.0, 0.92), (0.0, 1.08), (0.0, 1.17)),
+        ("through", None): ((-3.0, 1.0), (3.0, 1.0)),
+        ("minion", None): ((0.0, 0.87), (0.0, 0.91), (0.0, 1.11), (0.0, 1.15)),
         ("needle", None): ((0.0, 0.92), (0.0, 0.96), (0.0, 1.04), (0.0, 1.08)),
         ("fleet", None): ((0.0, 0.92), (0.0, 0.96), (0.0, 1.04), (0.0, 1.08)),
         ("star", 0): ((0.0, 0.96), (0.0, 1.04)),

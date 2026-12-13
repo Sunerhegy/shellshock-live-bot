@@ -15,6 +15,8 @@ import urllib.request
 from datetime import datetime, timedelta
 from pathlib import Path
 
+from . import konto
+
 HIER = Path(__file__).resolve().parents[1]
 DATEN = HIER / "daten"
 STAND = DATEN / "bericht_stand.json"
@@ -67,6 +69,10 @@ def _eintraege(port: int, von: datetime, bis: datetime) -> list[tuple[datetime, 
     return erg
 
 
+def _tsd(n: int) -> str:
+    return f"{int(n):,}".replace(",", ".")
+
+
 def _zahl(x: float) -> str:
     return f"{x:.1f}".replace(".", ",")
 
@@ -114,19 +120,32 @@ def auswerten(port: int, von: datetime, bis: datetime, eigener_name: str = "") -
         "bester": max(schuesse.values(), key=lambda v: v[1]) if schuesse else None,
         "runden": runden, "tode": tode, "zahnrad": zahnrad, "kisten": kisten, "fahrten": fahrten,
         "fehler": fehler, "eintraege": len(L),
+        "konto": konto.zeitraum(von.timestamp(), bis.timestamp()),
+        "heute": konto.zeitraum(von.replace(hour=0, minute=0, second=0, microsecond=0).timestamp(), bis.timestamp())["plus"],
     }
 
 
 def text_bauen(s: dict, vor: dict | None, notizen: str = "") -> str:
     z = []
+    k = s["konto"]
+    if k["stand"] is None:
+        z.append("⭐ Konto-XP: noch kein Stand gelesen")
+    elif k["plus"]:
+        z.append(f"⭐ Konto-XP: +{_tsd(k['plus'])}" + (f"  (Vorstunde +{_tsd(vor['konto']['plus'])})" if vor else ""))
+        if len(k["gutschriften"]) > 1 or any(g.get("platz") for g in k["gutschriften"]):
+            z.append("   je Runde: " + ", ".join(f"+{_tsd(g['plus'])}" + (f" ({g['platz']})" if g.get("platz") else "")
+                                                   for g in k["gutschriften"]))
+    else:
+        z.append("⭐ Konto-XP: +0 (keine Runde in dieser Stunde beendet – Gutschrift kommt erst am Rundenende)")
+    if k["stand"] is not None:
+        z.append(f"💰 Kontostand: {_tsd(k['stand'])} XP · heute +{_tsd(s['heute'])}")
     if s["n"] == 0:
         z.append("Keine Schüsse in dieser Stunde" + (" (Bot lief nicht)" if s["eintraege"] == 0 else "") + ".")
     else:
         q = 100 * s["treffer"] // max(1, s["n"])
-        z.append(f"⭐ XP: {s['xp']:+d}" + (f"  (Vorstunde {vor['xp']:+d})" if vor and vor["n"] else ""))
-        z.append(f"🎯 Treffer: {s['treffer']}/{s['n']} ({q} %) · {_zahl(s['xp'] / s['n'])} XP/Schuss")
-        if s["bester"]:
-            z.append(f"🏆 Bester Schuss: {s['bester'][0]} {s['bester'][1]:+d}")
+        z.append(f"🎯 Treffer: {s['treffer']}/{s['n']} ({q} %)")
+        if s["bester"] and s["bester"][1] > 0:
+            z.append(f"🏆 Bester Schuss: {s['bester'][0]}")
         if s["selbst"]:
             z.append("💥 Selbsttreffer: " + ", ".join(f"{w} {v:+d}" for w, v in s["selbst"]))
         if s["daneben"]:

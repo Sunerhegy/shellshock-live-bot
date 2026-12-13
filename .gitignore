@@ -37,3 +37,5 @@ daten/lobby_namen.json
 daten/beitritt_sperre.json
 daten/bericht_stand.json
 daten/bericht_notizen.txt
+daten/konto_xp.jsonl
+daten/multiplikator.json

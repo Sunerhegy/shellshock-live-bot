@@ -5,6 +5,24 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-13
+
+### Added
+- Account XP: the bot reads the account total in the lobby and reports what a round really credited, including multiplier and victory bonus. The hourly report uses this number.
+- Gentle input mode (setting `spiel.sanft`): the bot brings the game to the front only for its own clicks, then gives your window and mouse position back. It waits for short typing pauses and never sends input while another window is in front.
+- Result screens are saved and logged after every round.
+- Free daily victory bonus in the main menu is collected.
+
+### Changed
+- If no safe plan exists, the near-miss shot is chosen from several candidates by how well it survives small aiming errors.
+- Planned shots that could bounce back onto the own tank are penalised more strongly.
+- If the tank slides after planning, the bot uses the plan for its new position.
+
+### Fixed
+- Launch point of the shot was 12.5 px too high. Flight constants were measured again on 121 recorded shots: the median sideways error went from 7.4 to 2.8 px.
+- Flight paths of several weapons (BFG, minions, musket family, synchros and hovering shots) now match the recorded trails.
+- Crates are no longer mistaken for enemy tanks.
+
 ## [1.1.0] - 2026-12-12
 
 ### Added
