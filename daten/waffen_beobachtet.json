@@ -33,13 +33,13 @@
   "Kobra 164414: nach Strich+Ring flog die Schlange flach geradeaus zurück, ~50 px über dem Ziel hinweg bis zu mir (Explosion an mir) – Rückwärtsschüsse gefährlich"
  ],
  "oddball": [
-  "Oddbomb 164612: Plan 4/4 auf SVN, echt hüpfte sie nach dem Ring über SVN hinweg nach rechts, Explosion erst in Ruhe weit weg – Zufall, 5/8 Treffer insgesamt"
+  "Oddbomb 164612: Plan 4/4 auf Spieler X, echt hüpfte sie nach dem Ring über Spieler X hinweg nach rechts, Explosion erst in Ruhe weit weg – Zufall, 5/8 Treffer insgesamt"
  ],
  "crazyball": [
-  "Alberne Bälle 162831: Plan streifte Kerubins Oberkante (24 px), echt 40–50 px rechts vorbei in die Grube"
+  "Alberne Bälle 162831: Plan streifte Spieler X Oberkante (24 px), echt 40–50 px rechts vorbei in die Grube"
  ],
  "multiball": [
-  "V-Ball 162612: 0 XP, weil der Plan am eigenen Zielkegel 'abprallte' (p209 behoben), echter Flug landete ohne Bande genau auf Kerubin"
+  "V-Ball 162612: 0 XP, weil der Plan am eigenen Zielkegel 'abprallte' (p209 behoben), echter Flug landete ohne Bande genau auf Spieler X"
  ],
  "shrap": [
   "Splittergranate 163737: Plan 4/4 landete genau wie geplant ~70 px neben 2 Gegnern, die Splitter flogen mit Wind 78 nach rechts oben weg – 0 XP"
@@ -72,16 +72,16 @@
   "nur ~0,5 der Wiki-XP – Blitze/Asteroiden streuen breit"
  ],
  "bumper": [
-  "184939 (0 XP, Härte 2/4): die Bomben flogen als breiter Fächer aus vielen Bögen (Landepunkte über ~500 px verteilt), keiner bei Lanbiz – jetzt als Fächer ±10 % geplant"
+  "184939 (0 XP, Härte 2/4): die Bomben flogen als breiter Fächer aus vielen Bögen (Landepunkte über ~500 px verteilt), keiner bei Spieler X – jetzt als Fächer ±10 % geplant"
  ],
  "jam": [
-  "185455 Rock 'n' Roll (0 XP, Härte 1/4): Noten fliegen als breites Band; am Ring prallte nur ein Teil Richtung Lanbiz ab, der Rest flog weiter nach links – jetzt als Fächer ±7 % geplant"
+  "185455 Rock 'n' Roll (0 XP, Härte 1/4): Noten fliegen als breites Band; am Ring prallte nur ein Teil Richtung Spieler X ab, der Rest flog weiter nach links – jetzt als Fächer ±7 % geplant"
  ],
  "air1": [
   "185817 (0 XP): Markierung rutschte hangabwärts, Bombenband ~190 px breit schlug rechts davon über MIR ein – Sicherabstand 230 px"
  ],
  "cropduster": [
-  "185852 ToxicDuster (−1 XP): Giftwolke an NimbleRaccoon erreichte mich 150 px daneben – Sicherabstand 220 px"
+  "185852 ToxicDuster (−1 XP): Giftwolke an Spieler X erreichte mich 150 px daneben – Sicherabstand 220 px"
  ],
  "gravits": [
   "192906 (0 XP, Plan 4/4): Gräber = senkrechte Reihe aus 6 Kugeln, die wie ein Stärke-Fächer fliegen (Bogenhöhen ≈ 0,85/0,90/1,0/1,04/1,13/1,26 der Planstärke) – Planbahn traf, die Kugeln landeten 70–300 px auseinander"
@@ -99,15 +99,15 @@
   "201724 (7 XP, Plan 2/4, Ring-Abpraller klappte +5): Mega-Bagger gräbt nach dem Einschlag ~100 px senkrecht in den Boden und explodiert dort – Gegner direkt daneben bekam nur 18 Schaden (+2)"
  ],
  "split3": [
-  "202120 (0 XP, Plan Härte 3/4, Ziel loulower): Ziel stand INNERHALB eines Rings (r~55) – Teilstücke prallten außen ab/landeten daneben, kein Schaden. Verdacht: Gegner im Ring nur von innen treffbar (Splash geht nicht durch den Ring) – erst bei weiteren Fällen Regel"
+  "202120 (0 XP, Plan Härte 3/4, Ziel Spieler X): Ziel stand INNERHALB eines Rings (r~55) – Teilstücke prallten außen ab/landeten daneben, kein Schaden. Verdacht: Gegner im Ring nur von innen treffbar (Splash geht nicht durch den Ring) – erst bei weiteren Fällen Regel"
  ],
  "fighter1": [
-  "202503 (0 XP, Plan 4/4): Jet prallte am Ring ab, flog nach links aus dem Bild, Raketen kamen vom Scheitel geradlinig (~10 px Durchhang) genau auf loulower zu, schlugen aber 115 px davor in eine schmale Hügelspitze -> p305"
+  "202503 (0 XP, Plan 4/4): Jet prallte am Ring ab, flog nach links aus dem Bild, Raketen kamen vom Scheitel geradlinig (~10 px Durchhang) genau auf Spieler X zu, schlugen aber 115 px davor in eine schmale Hügelspitze -> p305"
  ],
  "relocator0": [
-  "003729 (+0): Plan Abpraller auf Pine (Wert 144, Härte 2/4); Ergebnis 0 XP, mein Panzer wurde von x≈655 nach x≈1147 (Talsohle neben Armed_Midget) teleportiert – Relocator ist kein Angriff, gesperrt"
+  "003729 (+0): Plan Abpraller auf Spieler X (Wert 144, Härte 2/4); Ergebnis 0 XP, mein Panzer wurde von x≈655 nach x≈1147 (Talsohle neben Spieler X) teleportiert – Relocator ist kein Angriff, gesperrt"
  ],
  "portal1": [
-  "011921 (+0): Plan 22°/95 über Strich auf Ben Streubel (Härte 3/4); im Bild stehen die beiden Portale samt Würfel-Säule direkt ÜBER MIR (oranges Portal am eigenen Panzer) – Kugel blieb offenbar gleich neben mir hängen; flache Schüsse vom Gipfel mit ASHPD meiden (gelernt 2/8)"
+  "011921 (+0): Plan 22°/95 über Strich auf Spieler X (Härte 3/4); im Bild stehen die beiden Portale samt Würfel-Säule direkt ÜBER MIR (oranges Portal am eigenen Panzer) – Kugel blieb offenbar gleich neben mir hängen; flache Schüsse vom Gipfel mit ASHPD meiden (gelernt 2/8)"
  ]
 }

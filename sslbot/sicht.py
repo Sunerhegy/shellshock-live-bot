@@ -1183,7 +1183,7 @@ def feuern_aktiv(rgb: np.ndarray) -> bool:
     if a.size == 0:
         return False
     sat = a.max(axis=2) - a.min(axis=2)
-    return float(np.mean(sat)) > 45
+    return float(np.mean(sat)) > 110
 
 
 def auswerten(rgb: np.ndarray, eigener_name: str = "", mit_feld: bool = True) -> Lage:
@@ -1216,6 +1216,10 @@ def auswerten(rgb: np.ndarray, eigener_name: str = "", mit_feld: bool = True) ->
         lage.loecher = schwarze_loecher(rgb, hud_y)
         lage.boden = boden(rgb, hud_y, frei=[(q[0], q[1], q[2]) for q in lage.portale] +
                            [(q[0], q[1], 34.0) for q in lage.loecher])
+        if any(_auf_lochscheibe(lage.boden, q) for q in lage.loecher):
+            lage.boden = boden(rgb, hud_y, frei=[(q[0], q[1], q[2]) for q in lage.portale] +
+                               [(q[0], q[1], max(34.0, q[2] - 18.0) if _auf_lochscheibe(lage.boden, q) else 34.0)
+                                for q in lage.loecher])
         lage.kreise, lage.striche = banden(rgb, hud_y, lage.boden)
         try:
             lage.boden = boden_ohne_striche(lage.boden, lage.striche, getattr(boden, "letzte_fz", None))
@@ -1492,6 +1496,20 @@ def mal_blasen(rgb: np.ndarray, hud_y: int) -> list[tuple[float, float, float]]:
             continue
         out.append((float(x + w / 2.0), float(y + h / 2.0), float((w + h) / 4.0)))
     return out[:3]
+
+
+def _auf_lochscheibe(bl: np.ndarray, loch) -> bool:
+    """(13.12. 014400): auf dunklen Karten galt die schwach leuchtende Scheibe um das Schwarze Loch als Berg –
+    Bodenlinie auf dem oberen Kreisrand, der Strich daneben fehlte, Notschuss, 0 XP. True, wenn die Linie dem oberen
+    Rand des Einflusskreises auf >= 40 % der Breite folgt (1 von 53 Lochbildern, die übrigen 0)."""
+    if bl is None or len(loch) < 3:
+        return False
+    x, y, r = loch[:3]
+    xs = np.arange(int(max(0, x - r + 12)), int(min(len(bl) - 1, x + r - 12)))
+    if len(xs) < 40:
+        return False
+    rand = y - np.sqrt(np.maximum(r * r - (xs - x) ** 2, 0.0))
+    return bool(np.mean(np.abs(bl[xs] - rand) < 14) >= 0.4)
 
 
 def schwarze_loecher(rgb: np.ndarray, hud_y: int) -> list[tuple[float, float]]:

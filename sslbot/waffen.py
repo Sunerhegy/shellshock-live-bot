@@ -76,6 +76,7 @@ FAMILIEN: dict[str, tuple[str, float, float, float, float, str]] = {
     "sawblade": ("roller", 0.6, 45, 1, 1, "Sägeblatt rollt über den Boden und schneidet"),
     "train": ("roller", 0.55, 60, 1, 1, "Zug fährt am Boden entlang"),
     "batterram": ("ballistik", 0.6, 45, 1, 1, "Wiki: KEIN Roller – ab dem Scheitelpunkt ~4,9-fache Schwerkraft (landet bei ~3/4 der Weite); Doppel = springt noch einmal"),
+    "bumper": ("ballistik", 0.5, 50, 0.90, 1.2, "Bumper Bombs/Array/Assault – p403: Bogen an 054549/141044/013826 gemessen, ~10 % höher als ein normaler Schuss"),
     "dig": ("graber", 0.45, 40, 1, 1, "Gräbt ein Loch in den Boden"),
     "drill": ("graber", 0.55, 60, 1, 1, "Bohrt sich in den Boden, Explosion unten"),
     "tunnel": ("graber", 0.5, 55, 1, 1, "Tunnelt durch den Boden weiter"),

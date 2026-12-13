@@ -6,6 +6,7 @@ Fest im Code: nichts kaufen, keine Zahnräder/Gems ausgeben, nie Ranked.
 from __future__ import annotations
 
 import io
+import json
 import math
 import os
 import re
@@ -223,6 +224,35 @@ class Runner:
             self.log("debug", "konto", f"{ex}")
             return False
 
+    def _bonus_mitlesen(self, dauer: float = 8.0) -> None:
+        """die Bonus-Kacheln der Ergebnistafel („Rundenbonus 294“, „Siegesbonus 294“ …) wechseln alle ~1,5 s – kurz
+        mitlesen und in daten/boni.jsonl ablegen (wovon hängt die Gutschrift ab?). Nur Bilder, keine Eingaben."""
+        t0, boni, stand = time.time(), {}, []
+        while time.time() - t0 < dauer:
+            t = time.time()
+            img = self.f.bild()
+            if img is None:
+                break
+            h, w = img.shape[:2]
+            zl = ocr.lesen(img, (int(.14 * w), int(.20 * h), int(.62 * w), int(.51 * h)))
+            name = next((q.text.strip() for q in zl if re.search(r"bonus|xp$|erfahrung|multipl", q.text, re.I)
+                         and not re.search(r"\d", q.text)), None)
+            zahl = [q for q in zl if re.fullmatch(r"\+?[\d.,]{1,7}x?", q.text.strip()) and q.h > .045 * h]
+            if name and zahl:
+                boni[name] = max(zahl, key=lambda q: q.h).text.strip()
+            elif zahl:
+                boni.setdefault("ohne Namen " + max(zahl, key=lambda q: q.h).text.strip(), "?")
+            xp = next((re.sub(r"\D", "", q.text) for q in zl if re.search(r"\d{3}\D\d{3}\s*xp", q.text, re.I)), None)
+            if xp and (not stand or stand[-1][1] != xp):
+                stand.append((round(time.time() - t0, 1), xp))
+            time.sleep(max(0.0, 0.45 - (time.time() - t)))
+        dm = round((time.time() - (getattr(self, "spiel_seit", None) or time.time())) / 60.0, 1)
+        self.log("info", "ergebnis", f"Boni: {boni} | XP-Zähler {stand} | Runde {dm} min, {self.metr.get('schuesse')} Schüsse")
+        with open(DATEN / "boni.jsonl", "a", encoding="utf-8") as fh:
+            fh.write(json.dumps({"t": round(time.time()), "boni": boni, "zaehler": stand, "minuten": dm,
+                                 "schuesse": self.metr.get("schuesse"), "roh": getattr(self, "_runden_xp", None),
+                                 "platz": getattr(self, "_erg_platz", None)}, ensure_ascii=False) + "\n")
+
     def _ergebnis_sichern(self, z: str, img, zeilen) -> None:
         """Ergebnisbild einer Runde speichern + Text loggen (woraus sich die Gutschrift zusammensetzt)."""
         try:
@@ -232,7 +262,7 @@ class Runner:
             gr = " | ".join(txt).upper()
             if not any(m in gr for m in ("NIEDERLAGE", "SIEG", "MVP", "GEWONNEN", "VERLOREN", "BONUS")):
                 return
-            if "SPIEL VERLASSEN" in gr or time.time() - getattr(self, "_erg_t", 0) < 1.5 or getattr(self, "_erg_n", 0) >= 12:
+            if "SPIEL VERLASSEN" in gr or "MEHRSPIELER" in gr or time.time() - getattr(self, "_erg_t", 0) < 1.5 or getattr(self, "_erg_n", 0) >= 12:
                 return
             self._erg_t, self._erg_n = time.time(), getattr(self, "_erg_n", 0) + 1
             if "NIEDERLAGE" in gr or "VERLOREN" in gr:
@@ -241,6 +271,8 @@ class Runner:
                 self._erg_platz = "Sieg"
             Image.fromarray(img).save(DATEN / "debug" / f"{time.strftime('%H%M%S')}_ergebnis{self._erg_n}.jpg", quality=80)
             self.log("info", "ergebnis", f"Ergebnisbild {self._erg_n}: {' | '.join(txt)[:600]}")
+            if self._erg_n == 1:
+                self._bonus_mitlesen()
         except Exception as ex:
             self.log("debug", "ergebnis", f"{ex}")
 
@@ -1692,7 +1724,8 @@ class Runner:
         try:
             _t86 = time.time()
             nv = physik.naher_versuch(feld, k, float(lage.wind or 0), schwerkraft=(w.schwerkraft if w else 1.0),
-                                      wind_faktor=(w.wind if w else 1.0))
+                                      wind_faktor=(w.wind if w else 1.0),
+                                      rollen=(self.ROLLER.get(w.familie, 2 if waffen.ist_flare(w) else None) if w else None))
             if nv is None or nv[2] > 260:
                 self.log("info", "zielen", f"Fast-Treffer: keine Bahn ≤ 260 px an einem Gegner "
                                            f"({'keine' if nv is None else format(nv[2], '.0f') + ' px'}, {time.time() - _t86:.1f} s)")
@@ -2859,7 +2892,7 @@ class Runner:
         ("bounsplode", 2): ((-2.0, 1.0), (2.0, 1.0)),
         ("tunnel", 1): ((0.0, 0.91), (0.0, 0.955), (0.0, 1.045), (0.0, 1.09)),
         ("fish", None): ((-3.0, 0.95), (3.0, 1.05), (0.0, 0.9), (0.0, 1.1)),
-        ("bumper", None): ((0.0, 0.9), (0.0, 0.95), (0.0, 1.05), (0.0, 1.1)),
+        ("bumper", None): ((0.0, 0.97), (0.0, 0.985), (0.0, 1.015), (0.0, 1.03)),
         ("jam", None): ((0.0, 0.93), (0.0, 0.97), (0.0, 1.03), (0.0, 1.07)),
         ("gravits", None): ((0.0, 0.85), (0.0, 0.9), (0.0, 1.04), (0.0, 1.13)),
     }
@@ -2989,7 +3022,7 @@ class Runner:
                              feuerwerk=(260.0 if w and w.familie == "fireworks" and w.stufe <= 1 else 0.0),
                              pin_drift=(0.00096 * float(lage.wind or 0) if w and w.familie == "pinpoint" else 0.0),
                              jet=bool(w and w.familie == "fighter"),
-                             scheitel_pflicht=bool(w and w.familie == "drone"),
+                             scheitel_pflicht=bool(w and w.familie in ("drone", "homing")),
                              t_tanz=(2.2 * (2.0 * 77.0 * k.k_v / k.g) / 4.0 if w and w.familie == "moons" else 0.0),
                              buendel45=(120.0 if w and (w.familie == "count" or (w.familie == "dig" and w.stufe >= 2))
                                         else 0.0),
@@ -2998,6 +3031,7 @@ class Runner:
                              zeit_max=(min(3.0, float(self.e("spiel.rechenzeit_s", 10))) if getattr(self, "_eile", False)
                                        else float(self.e("spiel.rechenzeit_s", 10))),
                              schwerkraft=(w.schwerkraft if w else 1.0), wind_faktor=(w.wind if w else 1.0),
+                             treff_r=((14.0 if w.splash < 32 else 18.0 if w.splash < 62 else 0.0) if w and w.splash > 0 else 0.0),
                              rollen=rollen, gruendlich=not schnell and bool(self.e("spiel.gruendlich", True)),
                              streu=bool(w and (w.klasse in ("teilt", "luft") or w.familie in ("geo", "fury", "throwstar"))),
                              schweben_s=((1.85 if w.stufe >= 1 else 1.48) if w and w.familie == "hover" else 0.0),
@@ -3519,6 +3553,8 @@ class Runner:
                     "bewertung": float(getattr(plan, "bewertung", 0) or 0) if plan is not None else None,
                     "robust": int(getattr(plan, "robust", 0) or 0) if plan is not None else None,
                     "banden_v": list(getattr(self, "_banden_v", ()) or ()),
+                    "loecher": [[float(v) for v in q] for q in (lage.loecher or [])],
+                    "lp": self.eigene_lp(img), "zug": lage.zug_nr,
                 }
                 (ordner / f"{marke}_soll.json").write_text(_json.dumps(_sd), encoding="utf-8")
             except Exception as _ex53:

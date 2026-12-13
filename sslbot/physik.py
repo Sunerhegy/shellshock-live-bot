@@ -66,6 +66,7 @@ PFLICHT_BANDE = True
 LOCH_R = 150.0
 HOP_E = 0.7
 LOCH_KERN = 22.0
+LOCH_A, LOCH_N = 860.0, 1.3
 LOCH_G = 75000.0
 
 
@@ -158,7 +159,7 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
                durch_boden: bool = False, geld_px: float = 0.0,
                boden_hops: int = 0, hop_splash: float = 40.0, hop_e: float = HOP_E,
                hop_knall: bool = True, hop_rand: bool = False, apex_merken: bool = False,
-               panzer_aus: bool = False, tunnel: bool = False) -> Ergebnis:
+               panzer_aus: bool = False, tunnel: bool = False, treff_r: float = 0.0) -> Ergebnis:
     """Alle Kandidaten gleichzeitig fliegen lassen. schwerkraft/wind_faktor für Waffen, die anders fliegen
     (z. B. Sniper: 0/0)."""
     n = len(winkel)
@@ -283,7 +284,7 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
             if drin.any():
                 gi = i[drin]
                 rr = np.maximum(r[drin], 25.0)
-                a_ = LOCH_G * (loch_f_arr[gi] if loch_f_arr is not None else loch_f) * (lr / 150.0) / rr
+                a_ = LOCH_A * (loch_f_arr[gi] if loch_f_arr is not None else loch_f) * (75.0 / rr) ** LOCH_N
                 vx[gi] += a_ * ddx[drin] / rr * dt
                 vy[gi] += a_ * ddy[drin] / rr * dt
                 loch[gi] = True
@@ -433,7 +434,7 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
         if len(ziele) and not panzer_aus:
             d = np.hypot(x1[:, None] - ziele[None, :, 0], y1[:, None] - ziele[None, :, 1])
             r_l = lock_r if lock_r > 0 else panzer_r
-            nah = d.min(axis=1) < np.where(abpr[i] > 0, r_l, r_l + 14.0)
+            nah = d.min(axis=1) < np.where(abpr[i] > 0, treff_r if treff_r > 0 and lock_r <= 0 else r_l, r_l + (45.0 if lock_r > 0 else 14.0))
             if nah.any():
                 h = np.nonzero(nah)[0]
                 gi = i[h]
@@ -979,7 +980,7 @@ def zielen(feld: Feld, k: Konstanten, wind: float, splash: float = 70.0, zeit_ma
            t_max: float = 0.0, nutzlast: bool = False, ab_nah_r: float = 0.0,
            feuerwerk: float = 0.0, pin_drift: float = 0.0, jet: bool = False,
            buendel45: float = 0.0, scheitel_pflicht: bool = False, t_tanz: float = 0.0,
-           oben_frei: bool = False) -> Plan | None:
+           oben_frei: bool = False, treff_r: float = 0.0) -> Plan | None:
     """Grob-Raster (2° x 2) -> beste Bereiche fein nachrechnen. Wählt den robustesten Treffer.
     faecher: Kugeln einer Mehrfach-Waffe als (Winkel-Versatz °, Stärke-Faktor); erste = Mitte."""
     t0 = time.time()
@@ -988,7 +989,7 @@ def zielen(feld: Feld, k: Konstanten, wind: float, splash: float = 70.0, zeit_ma
                                    durch_boden=durch_boden, geld_px=geld_px,
                                    boden_hops=boden_hops, hop_splash=hop_splash, hop_e=hop_e,
                                    hop_knall=hop_knall, hop_rand=hop_rand,
-                                   panzer_aus=(rollen == 2), tunnel=bool(tunnel),
+                                   panzer_aus=(rollen == 2), tunnel=bool(tunnel), treff_r=float(treff_r),
                                    apex_merken=bool(nutzlast or feuerwerk > 0 or jet or scheitel_pflicht))
     _bewerten = functools.partial(globals()["_bewerten"], t_max=float(t_max), nutzlast=bool(nutzlast),
                                   ab_nah_r=float(ab_nah_r), feuerwerk=float(feuerwerk),
@@ -1132,7 +1133,7 @@ def zielen(feld: Feld, k: Konstanten, wind: float, splash: float = 70.0, zeit_ma
         else:
             tests += [(1.0, 0.0, 0, 0, 0.0, 1.0, 0.0, -12.0)]
         if feld.loecher:
-            tests += [(1.0, 0.0, 0, 0, 0.0, 0.5, 0.0, 0.0), (1.0, 0.0, 0, 0, 0.0, 1.6, 0.0, 0.0)]
+            tests += [(1.0, 0.0, 0, 0, 0.0, 0.8, 0.0, 0.0), (1.0, 0.0, 0, 0, 0.0, 1.25, 0.0, 0.0)]
         if feld.kreise or feld.striche:
             tests += [(1.0, 0.0, 0, 0, 0.0, 1.0, -6.0, 0.0), (1.0, 0.0, 0, 0, 0.0, 1.0, 6.0, 0.0)]
         tests = [t + (0.0,) for t in tests]
@@ -1244,7 +1245,7 @@ def sicherer_schuss(feld: Feld, k: Konstanten, wind: float, schwerkraft: float =
 
 
 def naher_versuch(feld: Feld, k: Konstanten, wind: float, schwerkraft: float = 1.0,
-                  wind_faktor: float = 1.0) -> tuple[float, float, float, int] | None:
+                  wind_faktor: float = 1.0, rollen=None) -> tuple[float, float, float, int] | None:
     """(36 Pflichtschüsse nach p383 mit sicherem Notschuss „weit weg von mir“ brachten Ø 0,9 XP): kein
     Treffer-Plan -> Bahn (mit Bande, wenn Pflicht), deren Ende einem Gegner am nächsten kommt; die Nachbarbahnen zählen
     mit (Streuung). Nie < 150 px bei mir. Liefert (Winkel, Stärke, Abstand px, Ziel-Index) oder None."""
@@ -1253,7 +1254,9 @@ def naher_versuch(feld: Feld, k: Konstanten, wind: float, schwerkraft: float = 1
     zl = np.array(feld.ziele, np.float64).reshape(-1, 2)
 
     def _abst(Wf, Sf, **kw):
-        e = simulieren(feld, k, Wf, Sf, wind, schwerkraft=schwerkraft, wind_faktor=wind_faktor, **kw)
+        e = simulieren(feld, k, Wf, Sf, wind, schwerkraft=schwerkraft, wind_faktor=wind_faktor, panzer_aus=(rollen == 2), **kw)
+        if rollen is not None:
+            _rollen(e, feld, rollen)
         ok = (e.panzer != 99) & ~np.isnan(e.ende_x) & (e.ende_art != 3)
         if PFLICHT_BANDE:
             ok &= e.abpraller > 0

@@ -5,6 +5,24 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-13
+
+### Added
+- Bonus tiles of the result board (round bonus, victory bonus) are read and logged locally, so the account credit can be broken down.
+
+### Changed
+- Weapons with a small blast radius now need a path close to the centre of the enemy tank. The tank is about 36 px wide, the planner assumed 48 px; grazing plans of these weapons missed in 61 % of recorded shots, central ones in 23 %.
+- The near-miss fallback uses the resting point of flares and rollers instead of the first impact.
+
+### Fixed
+- Pull of black holes measured again on three recorded trails, shots through them now follow the planned path more closely.
+- Botherer, Tormentor and Punisher no longer get plans that trigger on a neighbour before the required bounce.
+- Homing weapons: plans whose apex lies before the required bounce are dropped.
+- Bumper weapons: gravity, wind and spread corrected.
+- On dark maps the glowing disc of a black hole is no longer read as ground.
+- The coloured result board is no longer mistaken for the own turn.
+- Lobby setup closes a dropdown that was left open before reading the settings. Before, the bot could get stuck there.
+
 ## [1.2.0] - 2026-12-13
 
 ### Added

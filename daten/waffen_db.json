@@ -4886,7 +4886,7 @@
    "xp_je_schuss": 3.5
   },
   "beobachtet": [
-   "Alberne Bälle 162831: Plan streifte Kerubins Oberkante (24 px), echt 40–50 px rechts vorbei in die Grube"
+   "Alberne Bälle 162831: Plan streifte Spieler X Oberkante (24 px), echt 40–50 px rechts vorbei in die Grube"
   ],
   "radius_quelle": "Wiki",
   "messung": {
@@ -4957,7 +4957,7 @@
    "xp_je_schuss": 6.4
   },
   "beobachtet": [
-   "Alberne Bälle 162831: Plan streifte Kerubins Oberkante (24 px), echt 40–50 px rechts vorbei in die Grube"
+   "Alberne Bälle 162831: Plan streifte Spieler X Oberkante (24 px), echt 40–50 px rechts vorbei in die Grube"
   ],
   "radius_quelle": "Wiki",
   "messung": {
@@ -9428,7 +9428,7 @@
    "xp_je_schuss": 5.6
   },
   "beobachtet": [
-   "185455 Rock 'n' Roll (0 XP, Härte 1/4): Noten fliegen als breites Band; am Ring prallte nur ein Teil Richtung Lanbiz ab, der Rest flog weiter nach links – jetzt als Fächer ±7 % geplant"
+   "185455 Rock 'n' Roll (0 XP, Härte 1/4): Noten fliegen als breites Band; am Ring prallte nur ein Teil Richtung Spieler X ab, der Rest flog weiter nach links – jetzt als Fächer ±7 % geplant"
   ],
   "radius_quelle": "Wiki",
   "messung": {
@@ -9513,7 +9513,7 @@
    "xp_je_schuss": 5.5
   },
   "beobachtet": [
-   "185455 Rock 'n' Roll (0 XP, Härte 1/4): Noten fliegen als breites Band; am Ring prallte nur ein Teil Richtung Lanbiz ab, der Rest flog weiter nach links – jetzt als Fächer ±7 % geplant"
+   "185455 Rock 'n' Roll (0 XP, Härte 1/4): Noten fliegen als breites Band; am Ring prallte nur ein Teil Richtung Spieler X ab, der Rest flog weiter nach links – jetzt als Fächer ±7 % geplant"
   ],
   "radius_quelle": "Wiki",
   "messung": {
@@ -9598,7 +9598,7 @@
    "xp_je_schuss": 2.8
   },
   "beobachtet": [
-   "185455 Rock 'n' Roll (0 XP, Härte 1/4): Noten fliegen als breites Band; am Ring prallte nur ein Teil Richtung Lanbiz ab, der Rest flog weiter nach links – jetzt als Fächer ±7 % geplant"
+   "185455 Rock 'n' Roll (0 XP, Härte 1/4): Noten fliegen als breites Band; am Ring prallte nur ein Teil Richtung Spieler X ab, der Rest flog weiter nach links – jetzt als Fächer ±7 % geplant"
   ],
   "radius_quelle": "Bot-Annahme (Wiki ohne Radius)",
   "messung": {
@@ -10992,7 +10992,7 @@
    "xp_je_schuss": 9.0
   },
   "beobachtet": [
-   "V-Ball 162612: 0 XP, weil der Plan am eigenen Zielkegel 'abprallte' (p209 behoben), echter Flug landete ohne Bande genau auf Kerubin"
+   "V-Ball 162612: 0 XP, weil der Plan am eigenen Zielkegel 'abprallte' (p209 behoben), echter Flug landete ohne Bande genau auf Spieler X"
   ],
   "radius_quelle": "Wiki",
   "messung": {
@@ -11162,7 +11162,7 @@
    "xp_je_schuss": 4.4
   },
   "beobachtet": [
-   "V-Ball 162612: 0 XP, weil der Plan am eigenen Zielkegel 'abprallte' (p209 behoben), echter Flug landete ohne Bande genau auf Kerubin"
+   "V-Ball 162612: 0 XP, weil der Plan am eigenen Zielkegel 'abprallte' (p209 behoben), echter Flug landete ohne Bande genau auf Spieler X"
   ],
   "radius_quelle": "Wiki",
   "messung": {
@@ -11247,7 +11247,7 @@
    "xp_je_schuss": 3.3
   },
   "beobachtet": [
-   "V-Ball 162612: 0 XP, weil der Plan am eigenen Zielkegel 'abprallte' (p209 behoben), echter Flug landete ohne Bande genau auf Kerubin"
+   "V-Ball 162612: 0 XP, weil der Plan am eigenen Zielkegel 'abprallte' (p209 behoben), echter Flug landete ohne Bande genau auf Spieler X"
   ],
   "radius_quelle": "Bot-Annahme (Wiki ohne Radius)",
   "messung": {
@@ -22719,7 +22719,7 @@
    "xp_je_schuss": 9.0
   },
   "beobachtet": [
-   "184939 (0 XP, Härte 2/4): die Bomben flogen als breiter Fächer aus vielen Bögen (Landepunkte über ~500 px verteilt), keiner bei Lanbiz – jetzt als Fächer ±10 % geplant"
+   "184939 (0 XP, Härte 2/4): die Bomben flogen als breiter Fächer aus vielen Bögen (Landepunkte über ~500 px verteilt), keiner bei Spieler X – jetzt als Fächer ±10 % geplant"
   ],
   "korrigiert": [
    "schaden_wann",
@@ -23494,7 +23494,7 @@
    "xp_je_schuss": 4.5
   },
   "beobachtet": [
-   "184939 (0 XP, Härte 2/4): die Bomben flogen als breiter Fächer aus vielen Bögen (Landepunkte über ~500 px verteilt), keiner bei Lanbiz – jetzt als Fächer ±10 % geplant"
+   "184939 (0 XP, Härte 2/4): die Bomben flogen als breiter Fächer aus vielen Bögen (Landepunkte über ~500 px verteilt), keiner bei Spieler X – jetzt als Fächer ±10 % geplant"
   ],
   "korrigiert": [
    "schaden_wann",
@@ -23576,7 +23576,7 @@
    "versteckte_bahn": false
   },
   "beobachtet": [
-   "184939 (0 XP, Härte 2/4): die Bomben flogen als breiter Fächer aus vielen Bögen (Landepunkte über ~500 px verteilt), keiner bei Lanbiz – jetzt als Fächer ±10 % geplant"
+   "184939 (0 XP, Härte 2/4): die Bomben flogen als breiter Fächer aus vielen Bögen (Landepunkte über ~500 px verteilt), keiner bei Spieler X – jetzt als Fächer ±10 % geplant"
   ],
   "korrigiert": [
    "schaden_wann",
@@ -23892,7 +23892,7 @@
    "versteckte_bahn": false
   },
   "beobachtet": [
-   "185852 ToxicDuster (−1 XP): Giftwolke an NimbleRaccoon erreichte mich 150 px daneben – Sicherabstand 220 px"
+   "185852 ToxicDuster (−1 XP): Giftwolke an Spieler X erreichte mich 150 px daneben – Sicherabstand 220 px"
   ],
   "radius_quelle": "Bot-Annahme (Wiki ohne Radius)"
  },
@@ -23940,7 +23940,7 @@
    "versteckte_bahn": false
   },
   "beobachtet": [
-   "185852 ToxicDuster (−1 XP): Giftwolke an NimbleRaccoon erreichte mich 150 px daneben – Sicherabstand 220 px"
+   "185852 ToxicDuster (−1 XP): Giftwolke an Spieler X erreichte mich 150 px daneben – Sicherabstand 220 px"
   ],
   "radius_quelle": "Bot-Annahme (Wiki ohne Radius)"
  },
@@ -23995,7 +23995,7 @@
    "xp_je_schuss": 0.0
   },
   "beobachtet": [
-   "185852 ToxicDuster (−1 XP): Giftwolke an NimbleRaccoon erreichte mich 150 px daneben – Sicherabstand 220 px"
+   "185852 ToxicDuster (−1 XP): Giftwolke an Spieler X erreichte mich 150 px daneben – Sicherabstand 220 px"
   ],
   "radius_quelle": "Bot-Annahme (Wiki ohne Radius)"
  },
@@ -27105,7 +27105,7 @@
    "xp_je_schuss": 5.4
   },
   "beobachtet": [
-   "Oddbomb 164612: Plan 4/4 auf SVN, echt hüpfte sie nach dem Ring über SVN hinweg nach rechts, Explosion erst in Ruhe weit weg – Zufall, 5/8 Treffer insgesamt"
+   "Oddbomb 164612: Plan 4/4 auf Spieler X, echt hüpfte sie nach dem Ring über Spieler X hinweg nach rechts, Explosion erst in Ruhe weit weg – Zufall, 5/8 Treffer insgesamt"
   ],
   "korrigiert": [
    "schaden_wann",
@@ -27177,7 +27177,7 @@
    "xp_je_schuss": 2.9
   },
   "beobachtet": [
-   "Oddbomb 164612: Plan 4/4 auf SVN, echt hüpfte sie nach dem Ring über SVN hinweg nach rechts, Explosion erst in Ruhe weit weg – Zufall, 5/8 Treffer insgesamt"
+   "Oddbomb 164612: Plan 4/4 auf Spieler X, echt hüpfte sie nach dem Ring über Spieler X hinweg nach rechts, Explosion erst in Ruhe weit weg – Zufall, 5/8 Treffer insgesamt"
   ],
   "korrigiert": [
    "schaden_wann",

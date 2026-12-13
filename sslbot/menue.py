@@ -216,6 +216,23 @@ class Menue:
         xs = np.nonzero(np.diff(np.r_[0, m.astype(np.int8), 0]))[0]
         return [(int(a_) + 1200, int(b_) + 1200) for a_, b_ in zip(xs[::2], xs[1::2]) if b_ - a_ >= 25]
 
+    def _auswahl_offen(self, y: int) -> bool:
+        """liegt auf Höhe y eine aufgeklappte Auswahlreihe? Ihre Knöpfe stoßen lückenlos aneinander (Abstand ~4 px)
+        und enden am rechten Rand (~1751); Streifen in normalen Zeilen tun das nicht."""
+        kn = self._knoepfe(y)
+        return len(kn) >= 2 and kn[-1][1] >= 1744 and kn[-1][0] - kn[-2][1] <= 9
+
+    def auswahl_zu(self) -> None:
+        """(Neustart mitten im Einrichten, „Ranked Ja/Nein“ blieb offen – alle Zeilen darunter um eins
+        verschoben gelesen, jeder Versuch klappte nur zu und wieder auf, Lobby hing fest): offene Auswahl erst schließen."""
+        for i in range(15):
+            if self._auswahl_offen(int(self.ZEILE_Y0 + (i + 1) * self.ZEILE_DY)):
+                self.log(f"Lobby: Auswahl unter Zeile {i + 1} stand noch offen – schließe sie")
+                self.f.klick(1480, int(self.ZEILE_Y0 + i * self.ZEILE_DY))
+                time.sleep(1.0)
+                self._maus_weg()
+                return
+
     def setze(self, idx: int, label: str, wert: str) -> bool:
         y = int(self.ZEILE_Y0 + idx * self.ZEILE_DY)
         for _ in range(2):
@@ -320,6 +337,8 @@ class Menue:
         if not ocr.finde(zk, "GENERIERTE"):
             self.karte_generiert()
         for durchgang in range(4):
+            self._maus_weg()
+            self.auswahl_zu()
             ist = self.werte(len(einstellungen))
             falsch = [(i, l, soll, ist[i]) for i, (l, _nr, soll) in enumerate(einstellungen)
                       if ist[i] is None or ocr.normal(ist[i]) != ocr.normal(soll)]
