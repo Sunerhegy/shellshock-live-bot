@@ -192,6 +192,19 @@ class Menue:
                "Zugdauer": ["20", "30", "40", "50", "60"], "Starting Weapons": ["1", "10", "15", "30"],
                "Max. Levelunterschied": ["10", "20", "40", "Jeder"]}
 
+    KNOEPFE_VAR = {"Spieler": {4: ["2", "4", "6", "8"], 3: ["2", "4", "6"]}}
+
+    def _knopf_liste(self, label: str, wert: str, n: int):
+        std = self.KNOEPFE.get(label)
+        if std and len(std) == n and wert in std:
+            return std
+        var = self.KNOEPFE_VAR.get(label, {}).get(n)
+        if var and wert in var:
+            return var
+        if label == "LP" and wert == "600" and n >= 5:
+            return ["?"] * (n - 1) + ["600"]
+        return None
+
     def _maus_weg(self) -> None:
         self.f._maus(60, 1330)
         time.sleep(0.25)
@@ -199,7 +212,8 @@ class Menue:
     def werte(self, anzahl: int = 16) -> list[str | None]:
         """Werte je Zeilenindex (None = nicht gelesen)."""
         self._maus_weg()
-        z = self.panel()
+        img = self.f.bild()
+        z = ocr.lesen(img, PANEL) if img is not None else []
         out: list[str | None] = [None] * anzahl
         for l in z:
             if l.x < 1450:
@@ -207,6 +221,13 @@ class Menue:
             i = round((l.y + l.h / 2 - self.ZEILE_Y0) / self.ZEILE_DY)
             if 0 <= i < anzahl and abs(l.y + l.h / 2 - (self.ZEILE_Y0 + i * self.ZEILE_DY)) < 11:
                 out[i] = l.text.strip()
+        if img is not None and anzahl > 7 and out[7] is None:
+            ky = int(self.ZEILE_Y0 + 7 * self.ZEILE_DY)
+            a_ = img[ky - 11:ky + 11, 1560:1750].astype(np.int32).sum(axis=2)
+            xs = np.nonzero((a_ > 500).any(axis=0))[0]
+            if len(xs):
+                br = int(xs.max() - xs.min())
+                out[7] = "Ja" if 8 <= br <= 30 else "Nein" if 40 <= br <= 60 else None
         return out
 
     def _knoepfe(self, y: int) -> list[tuple[int, int]]:
@@ -225,7 +246,7 @@ class Menue:
     def auswahl_zu(self) -> None:
         """(Neustart mitten im Einrichten, „Ranked Ja/Nein“ blieb offen – alle Zeilen darunter um eins
         verschoben gelesen, jeder Versuch klappte nur zu und wieder auf, Lobby hing fest): offene Auswahl erst schließen."""
-        for i in range(15):
+        for i in range(16):
             if self._auswahl_offen(int(self.ZEILE_Y0 + (i + 1) * self.ZEILE_DY)):
                 self.log(f"Lobby: Auswahl unter Zeile {i + 1} stand noch offen – schließe sie")
                 self.f.klick(1480, int(self.ZEILE_Y0 + i * self.ZEILE_DY))
@@ -237,14 +258,15 @@ class Menue:
         y = int(self.ZEILE_Y0 + idx * self.ZEILE_DY)
         for _ in range(2):
             liste = self.KNOEPFE.get(label)
-            offen = bool(liste) and len(self._knoepfe(y + 33)) == len(liste)
+            offen = bool(liste) and (len(self._knoepfe(y + 33)) == len(liste) or self._auswahl_offen(y + 33))
             if not offen:
                 self.f.klick(1480, y)
                 time.sleep(1.0)
-            if liste and wert in liste:
+            if liste:
                 kn = self._knoepfe(y + 33)
-                if len(kn) == len(liste):
-                    a_, b_ = kn[liste.index(wert)]
+                lst = self._knopf_liste(label, wert, len(kn))
+                if lst:
+                    a_, b_ = kn[lst.index(wert)]
                     self.f.klick((a_ + b_) // 2, y + 33)
                     time.sleep(1.4)
                     return True
@@ -331,7 +353,9 @@ class Menue:
 
     def einrichten(self, name: str, einstellungen) -> bool:
         _, z = self.lesen((600, 120, 900, 110))
-        if not ocr.finde(z, name):
+        import re as _re
+        _ok = "3,42" in name and any(_re.search(r"3\s*[.,]?\s*42", l.text) for l in z)
+        if not _ok and not ocr.finde(z, name):
             self.name_setzen(name)
         _, zk = self.lesen((1210, 320, 550, 100))
         if not ocr.finde(zk, "GENERIERTE"):
@@ -390,7 +414,18 @@ class Menue:
         return f"Slot {slot + 1}"
 
     def bereit_druecken(self) -> None:
-        self.f.klick(1480, 1257)
+        y = 1257
+        try:
+            img = self.f.bild()
+            z = ocr.lesen(img, (1275, 1195, 480, 165)) if img is not None else []
+            q = next((l for l in z if "BEREIT" in l.text.upper()), None)
+            if q is not None:
+                y = int(q.y + q.h / 2)
+            elif any("TEAM" in l.text.upper() for l in z):
+                y = 1218
+        except Exception:
+            pass
+        self.f.klick(1480, y)
         time.sleep(1.2)
 
     def mein_slot(self, name: str, img=None) -> int | None:

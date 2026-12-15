@@ -26,6 +26,16 @@ LOBBY_STANDARD = [
     ("Mod", 1, "Keine"),
 ]
 
+LOBBY_1G1 = [
+    ("Modus", 1, "Deathmatch"), ("Modus", 2, "Teamschlacht"), ("Spieler", 1, "2"), ("LP", 1, "600"),
+    ("Wind", 1, "Hoch"), ("Schussart", 1, "Einzel"), ("Nur Freunde", 1, "Nein"), ("Ranked", 1, "Ja"),
+    ("Zugdauer", 1, "20"), ("Starting Weapons", 1, "1"), ("Schussbahn", 1, "An"), ("Items", 1, "An"),
+    ("Max. Levelunterschied", 1, "20"), ("Waffenstufe wählen", 1, "Nein"), ("Zahnräder wetten", 1, "Nein"),
+    ("Mod", 1, "Keine"), ("Obstacles", 1, "Hoch"),
+]
+WERTE_1G1 = {"lobby.name": "3,42x XP 1v1", "lobby.zugdauer": "20", "lobby.spieler": "2", "lobby.nur_freunde": False,
+             "lobby.kick_nach_s": 20, "spiel.schnell": True}
+
 
 def _spielername() -> str:
     """Eigener Spielername – fragt der Installer ab (daten/spieler.json). Im Dashboard unter Custom änderbar."""
@@ -102,7 +112,13 @@ def manifest() -> dict:
         "features": {"just_play": True, "custom": True, "live_control": True, "history": True, "debug": True, "flow": True},
         "settings_schema": "settings-schema.yaml",
         "data_sources": {"aufgaben": "data/aufgaben.md", "waffen": "data/waffen.md"},
-        "presets": ["just_play"],
+        "presets": ["just_play", "1g1"],
+        "quick_start": [
+            {"profile": "just_play", "label": "4,08x Farm", "icon": "🎯",
+             "description": "8er-Lobby mit Abpraller-Modus (4,08x XP)"},
+            {"profile": "1g1", "label": "3,42x 1 gegen 1", "icon": "⚡",
+             "description": "Schnelles Duell (3,42x XP): nah heranfahren, Schuss in höchstens 5 Sekunden"},
+        ],
         "force_tasks": [
             {"id": "neue_lobby", "label": "🔁 Neue Lobby", "description": "Aktuelle Lobby/Runde verlassen und neu erstellen"},
             {"id": "jetzt_starten", "label": "▶️ Nicht mehr warten", "description": "Trödler sofort rauswerfen"},
@@ -156,6 +172,10 @@ def schema() -> dict:
             ]},
             {"id": "spiel", "label": "Im Spiel", "icon": "🎯", "fields": [
                 {"key": "spiel.tempo3", "type": "toggle", "label": "Nach dem Kampf 3-fache Geschwindigkeit drücken", "default": True},
+                {"key": "spiel.schnell", "type": "toggle", "label": "Schnelles 1 gegen 1 (Züge höchstens 5 Sekunden)", "default": False,
+                 "description": "Nutzt die 3,42x-Lobby (Deathmatch, 2 Spieler, 600 LP), fährt nah an den Gegner und schießt sofort."},
+                {"key": "spiel.schnell_abstand", "type": "number", "label": "1 gegen 1: Abstand zum Gegner", "default": 180,
+                 "min": 120, "max": 700, "unit": "px", "visible_if": {"field": "spiel.schnell", "in": [True]}},
                 {"key": "spiel.zielen", "type": "toggle", "label": "Automatisch zielen und schießen", "default": True},
                 {"key": "spiel.name", "type": "text", "label": "Eigener Spielername (genau wie im Spiel)", "default": _spielername(),
                  "help": "Damit erkennt der Bot den eigenen Panzer und zählt die Gegner richtig."},
@@ -200,6 +220,20 @@ def preset_just_play(sch: dict) -> dict:
             "values": defaults_from_schema(sch), "mode_loop": mode_loop()}
 
 
+def preset_1g1(sch: dict) -> dict:
+    from dashboard_link import defaults_from_schema
+    werte = defaults_from_schema(sch)
+    for pfad, v in WERTE_1G1.items():
+        o, teile = werte, pfad.split(".")
+        for t in teile[:-1]:
+            o = o.setdefault(t, {})
+        o[teile[-1]] = v
+    return {"schema_version": 1, "game": SPIEL, "name": "1g1", "label": "1 gegen 1 – 3,42x XP (schnell)",
+            "description": "Duell mit 3,42x XP: nah an den Gegner fahren, Schuss in höchstens 5 Sekunden, danach 3x-Tempo.",
+            "highlights": ["lobby.name", "spiel.schnell", "spiel.schnell_abstand", "spiel.tempo3"],
+            "values": werte, "mode_loop": mode_loop()}
+
+
 def veroeffentlichen() -> list[str]:
     from . import waffen
     root = _vault_root()
@@ -214,6 +248,7 @@ def veroeffentlichen() -> list[str]:
     w(d / "manifest.yaml", _yaml(manifest()))
     w(d / "settings-schema.yaml", _yaml(sch))
     w(root / "presets" / f"{SPIEL}_just_play.yaml", _yaml(preset_just_play(sch)))
+    w(root / "presets" / f"{SPIEL}_1g1.yaml", _yaml(preset_1g1(sch)))
     w(d / "data" / "aufgaben.md", _tabelle(["id", "name", "beschreibung"],
                                            [{"id": a, "name": n, "beschreibung": b} for a, n, b in AUFGABEN]))
     w(d / "data" / "waffen.md", _tabelle(
@@ -284,6 +319,15 @@ EN = {
         "Endlessly creates the 4,08x lobby and plays the rounds.",
     "Mein Account": "My account", "Name": "Name", "Englisch": "English", "Familie": "Family", "Stufe": "Level",
     "Klasse": "Class", "Eignung": "Suitability", "Beschreibung": "Description",
+    "4,08x Farm": "4,08x farm", "3,42x 1 gegen 1": "3,42x one on one", "1 gegen 1 – 3,42x XP (schnell)": "One on one – 3,42x XP (fast)",
+    "Schnelles Duell (3,42x XP): nah heranfahren, Schuss in höchstens 5 Sekunden":
+        "Fast duel (3,42x XP): drive close, shoot within 5 seconds",
+    "Duell mit 3,42x XP: nah an den Gegner fahren, Schuss in höchstens 5 Sekunden, danach 3x-Tempo.":
+        "Duel with 3,42x XP: drive close to the enemy, shoot within 5 seconds, then 3x speed.",
+    "Schnelles 1 gegen 1 (Züge höchstens 5 Sekunden)": "Fast one on one (turns of at most 5 seconds)",
+    "Nutzt die 3,42x-Lobby (Deathmatch, 2 Spieler, 600 LP), fährt nah an den Gegner und schießt sofort.":
+        "Uses the 3,42x lobby (Deathmatch, 2 players, 600 HP), drives close to the enemy and shoots at once.",
+    "1 gegen 1: Abstand zum Gegner": "One on one: distance to the enemy",
 }
 
 

@@ -1288,6 +1288,29 @@ def zahnraeder(rgb: np.ndarray, hud_y: int | None = None) -> list[tuple[int, int
     return out[:8]
 
 
+def hindernisse_neu(rgb: np.ndarray, lage: Lage) -> None:
+    """Banden, Portale, Löcher, Blasen und Drohnen aus einem späteren Bild desselben Zugs – in der ersten halben
+    Sekunde eines Zugs stehen noch die alten Hindernisse da (15.12. 122052: Bande ganz woanders)."""
+    hy = lage.hud_y
+    fp, fl, fm = _POOL.submit(portale, rgb, hy), _POOL.submit(schwarze_loecher, rgb, hy), _POOL.submit(mal_blasen, rgb, hy)
+    fb = _POOL.submit(banden, rgb, hy, lage.boden)
+    try:
+        lage.drohnen = [d for d in drohnen(rgb, hy, lage.boden, [])
+                        if not any(abs(d[0] - p.x) < 110 and -40 < p.y - d[1] < 190 for p in lage.panzer)]
+    except Exception:
+        lage.drohnen = []
+    lage.portale, lage.loecher, lage.mal = fp.result(), fl.result(), fm.result()
+    lage.kreise, lage.striche = fb.result()
+    try:
+        lage.striche = striche_ohne_zielkegel(rgb, lage.striche, lage.panzer)
+    except Exception:
+        pass
+
+
+from concurrent.futures import ThreadPoolExecutor as _TPE
+_POOL = _TPE(max_workers=4, thread_name_prefix="sicht")
+
+
 def feuern_aktiv(rgb: np.ndarray) -> bool:
     """FEUERN-Knopf farbig (eigener Zug) statt grau."""
     h, w = rgb.shape[:2]
@@ -1300,9 +1323,13 @@ def feuern_aktiv(rgb: np.ndarray) -> bool:
     return float(np.mean(sat)) > 110
 
 
-def auswerten(rgb: np.ndarray, eigener_name: str = "", mit_feld: bool = True) -> Lage:
+def auswerten(rgb: np.ndarray, eigener_name: str = "", mit_feld: bool = True, eilig: bool = False) -> Lage:
     h, w = rgb.shape[:2]
     hud_y = int(1205 * h / BASIS_H)
+    _p = None
+    if eilig:
+        _p = {"portale": _POOL.submit(portale, rgb, hud_y), "loecher": _POOL.submit(schwarze_loecher, rgb, hud_y),
+              "mal": _POOL.submit(mal_blasen, rgb, hud_y)}
     zeilen = ocr.lesen(rgb)
     lage = Lage(w, h, hud_y, zeilen=zeilen)
     lage.abpraller = ocr.finde(zeilen, "ABPRALLER", "AN EINER BANDE") is not None
@@ -1326,8 +1353,8 @@ def auswerten(rgb: np.ndarray, eigener_name: str = "", mit_feld: bool = True) ->
         if z.y > hud_y and z.x < int(260 * w / BASIS_B) and "xp" in z.text.lower():
             lage.xp_text = z.text.strip()
     if mit_feld:
-        lage.portale = portale(rgb, hud_y)
-        lage.loecher = schwarze_loecher(rgb, hud_y)
+        lage.portale = _p["portale"].result() if _p else portale(rgb, hud_y)
+        lage.loecher = _p["loecher"].result() if _p else schwarze_loecher(rgb, hud_y)
         lage.boden = boden(rgb, hud_y, frei=[(q[0], q[1], q[2]) for q in lage.portale] +
                            [(q[0], q[1], 34.0) for q in lage.loecher])
         if any(_auf_lochscheibe(lage.boden, q) for q in lage.loecher):
@@ -1362,15 +1389,18 @@ def auswerten(rgb: np.ndarray, eigener_name: str = "", mit_feld: bool = True) ->
                                                ringe=lage.kreise)
         except Exception:
             pass
+        if eilig:
+            _p["mal"].cancel()
+            return lage
         lage.kisten = kisten(rgb, hud_y, lage.boden)
-        lage.mal = mal_blasen(rgb, hud_y)
+        lage.mal = _p["mal"].result() if _p else mal_blasen(rgb, hud_y)
         lage.panzer = [p for p in lage.panzer if p.eigen or p.name.strip() != "?" or _steht_echt(p, lage)]
         lage.kisten = [k for k in lage.kisten if not any(abs(k[0] - q[0]) < q[2] + 30 and abs(k[1] - q[1]) < q[2] + 30
                                                        for q in list(lage.portale) + list(lage.mal))]
         lage.drohnen = [d for d in drohnen(rgb, hud_y, lage.boden, zeilen)
                         if not any(abs(d[0] - p.x) < 110 and -40 < p.y - d[1] < 190 for p in lage.panzer)]
         try:
-            lage.boden_kisten = boden_kisten(rgb, hud_y, lage.panzer)
+            lage.boden_kisten = [] if eilig else boden_kisten(rgb, hud_y, lage.panzer)
         except Exception:
             lage.boden_kisten = []
         try:

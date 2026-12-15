@@ -1,7 +1,8 @@
 """Bot-Schleife ShellShock Live: Lobby „4,08x XP farm“ erstellen → einstellen → bereit → Trödler raus →
 spielen (Abpraller-Schüsse mit Wind) → nach dem Kampf 3x-Tempo → von vorn.
 
-Fest im Code: nichts kaufen, keine Zahnräder/Gems ausgeben, nie Ranked.
+Fest im Code: nichts kaufen, keine Zahnräder/Gems ausgeben, nie „Zahnräder wetten“. Ranked nur im 1g1-Modus
+(Profil „1g1“, 3,42x XP – Nutzerauftrag, p442), sonst nie.
 """
 from __future__ import annotations
 
@@ -18,7 +19,7 @@ from PIL import Image
 from . import ocr, overlay_daten, physik, sicht, tempo, waffen
 from . import konto
 from . import waffen_db
-from .beschreibung import LOBBY_STANDARD
+from .beschreibung import LOBBY_1G1, LOBBY_STANDARD
 from .fenster import Fenster
 from .menue import Menue
 from .steuerung import Steuerung
@@ -92,7 +93,11 @@ class Runner:
     def einstellungen(self) -> list:
         ers = {"Spieler": str(self.e("lobby.spieler", "8")), "Zugdauer": str(self.e("lobby.zugdauer", "30")),
                "Nur Freunde": "Ja" if self.e("lobby.nur_freunde", False) else "Nein"}
-        return [(l, nr, ers.get(l, w)) for l, nr, w in LOBBY_STANDARD]
+        return [(l, nr, ers.get(l, w)) for l, nr, w in (LOBBY_1G1 if self.schnell_an() else LOBBY_STANDARD)]
+
+    def schnell_an(self) -> bool:
+        """1g1-Modus (3,42x XP, Züge unter 3 s)."""
+        return bool(self.e("spiel.schnell", False))
 
     def live(self, img) -> None:
         if img is None or not self.e("live_bild", True):
@@ -426,6 +431,7 @@ class Runner:
             self.m.slot = 0
             if self.m.zur_lobby(self.e("lobby.name", "4,08x XP farm"), self.einstellungen()):
                 self.lobby_ok = True
+                self._eigen_ok_t = time.time()
                 self.unbereit_seit.clear()
                 self.m.bereit_sicher()
                 self.log("info", "lobby", "Lobby „%s“ erstellt und bereit" % self.e("lobby.name", "4,08x XP farm"))
@@ -464,7 +470,7 @@ class Runner:
     def lobby(self, img) -> None:
         name = self.e("lobby.name", "4,08x XP farm")
         if not self.lobby_ok:
-            time.sleep(1.5)
+            time.sleep(0.4 if self.schnell_an() else 1.5)
             if self.m.jetzt()[0] != "lobby":
                 return
             ich = self.e("spiel.name", "")
@@ -491,6 +497,16 @@ class Runner:
                     if self._zur_mitte():
                         self.log("info", "lobby", f"Lobby „{self.fremd_titel}“: alle in die Mitte – fahre jeden Zug dorthin")
                 fw = self.m.fremd_werte(self.einstellungen())
+                if self.schnell_an():
+                    fw = {**fw, "Ranked": "im 1g1 erlaubt"}
+                    _sp2 = self.m.werte(17)[2]
+                    if _sp2 and _sp2.isdigit() and _sp2 != "2":
+                        self.log("info", "lobby", f"Lobby mit {_sp2} Spielern passt nicht zum 1 gegen 1 – verlasse sie")
+                        if self.m.ich_bereit():
+                            self.m.bereit_druecken()
+                        self.lobby_verlassen()
+                        self.fremd, self.fremd_titel, self.m.slot = False, None, 0
+                        return
                 ja = [k for k, v in fw.items() if v is not None and ocr.normal(v).startswith("ja")]
                 if ja:
                     self.log("warn", "lobby", f"Fremde Lobby mit {', '.join(ja)} = Ja – darf ich nicht spielen, verlasse sie")
@@ -536,6 +552,10 @@ class Runner:
                 self.lobby_ok = True
                 self.unbereit_seit.clear()
                 img = self.f.bild()
+        if not self.lobby_ok and self.schnell_an() and not self.fremd and \
+                time.time() - getattr(self, "_eigen_ok_t", 0) < 1800:
+            self.lobby_ok = True
+            self.unbereit_seit.clear()
         if not self.lobby_ok:
             self.link.update(activity="Lobby einstellen")
             if not self.m.einrichten(name, self.einstellungen()):
@@ -545,6 +565,7 @@ class Runner:
                 self.link.sleep(2)
                 return
             self.lobby_ok = True
+            self._eigen_ok_t = time.time()
             self.unbereit_seit.clear()
             img = self.f.bild()
         if getattr(self, "fremd", False):
@@ -595,8 +616,11 @@ class Runner:
         if not getattr(self, "fremd", False) and self.e("lobby.beitreten", True):
             if len(belegt) <= 1:
                 self._leer_seit = getattr(self, "_leer_seit", None) or jetzt
-                if jetzt - self._leer_seit > float(self.e("lobby.leer_s", 60)) and \
-                        jetzt - getattr(self, "_beitr_t", 0) > 180:
+                if not getattr(self, "_leer_zufall", None):
+                    self._leer_zufall = 35.0 + 50.0 * float(np.random.rand())
+                if jetzt - self._leer_seit > (self._leer_zufall if self.schnell_an() else float(self.e("lobby.leer_s", 60))) \
+                        and jetzt - getattr(self, "_beitr_t", 0) > (45 if self.schnell_an() else 180):
+                    self._leer_zufall = None
                     self.log("info", "lobby", f"Eigene Lobby seit {int(jetzt - self._leer_seit)} s leer – "
                                               f"schaue nach offenen Spielen")
                     self._leer_seit = None
@@ -607,7 +631,7 @@ class Runner:
             else:
                 self._leer_seit = None
         if getattr(self, "fremd", False) and self.e("lobby.beitreten", True):
-            if len(belegt) <= 2:
+            if len(belegt) <= (1 if self.schnell_an() else 2):
                 self._fleer_seit = getattr(self, "_fleer_seit", None) or jetzt
                 if jetzt - self._fleer_seit > float(self.e("lobby.leer_fremd_s", 180)):
                     titel = ""
@@ -805,7 +829,11 @@ class Runner:
             ok = []
             for l in eintr:
                 n = ocr.normal(l.text)
-                if n == eigen or time.time() - sperre.get(n, 0) < 600:
+                if (n == eigen and not self.schnell_an()) or time.time() - sperre.get(n, 0) < (60 if self.schnell_an() else 600):
+                    continue
+                if self.schnell_an():
+                    if re.search(r"3\s*[.,]?\s*42", str(l.text)):
+                        ok.append((1, l))
                     continue
                 if any(w in n for w in ("ranked", "1v1", "2v2", "3v3", "4v4", "team", "tourn", "turnier")):
                     continue
@@ -843,6 +871,7 @@ class Runner:
         return False
 
     def lobby_verlassen(self) -> None:
+        self._eigen_ok_t = 0
         z, _, _ = self.m.jetzt()
         if z == "lobby":
             self.m.klick_text("SPIEL VERLASSEN", warten=3)
@@ -875,6 +904,8 @@ class Runner:
             return False
 
     def runde_vorbei(self) -> None:
+        if getattr(self, "_schnell", None) is not None and self.schnell_an():
+            self._schnell.ende()
         self.metr["runden"] += 1
         self.kisten_runde = 0
         dauer = int(time.time() - (self.spiel_seit or time.time()))
@@ -885,6 +916,12 @@ class Runner:
         self._fb_gedrueckt = False
 
     def spiel(self, img, zeilen) -> None:
+        if self.schnell_an():
+            if getattr(self, "_schnell", None) is None:
+                from .schnell import Schnell
+                self._schnell = Schnell(self)
+            self._schnell.runde(img, zeilen)
+            return
         if any("?" in q.text and "spielverlassen" in ocr.normal(q.text).replace(" ", "") for q in zeilen or []):
             if self._dialog_knopf(zeilen, ja=time.time() - getattr(self, "_verlassen_t", 0.0) < 60):
                 return

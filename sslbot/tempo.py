@@ -47,6 +47,12 @@ def knoepfe(rgb: np.ndarray) -> list[dict]:
 def dreifach(rgb: np.ndarray) -> tuple[int, int, bool] | None:
     """(x, y, schon_aktiv) des ▶▶▶-Knopfs oder None. Verlangt ▶ und ▶▶ links daneben in derselben Reihe."""
     alle = knoepfe(rgb)
+    if not any(g["n"] == 3 for g in alle):
+        for tausch in ((1, 0, 2), (2, 1, 0)):
+            alle = knoepfe(rgb[..., tausch])
+            alle = [g for g in alle if g["y"] > rgb.shape[0] * 0.9]
+            if any(g["n"] == 3 for g in alle):
+                break
     for g in sorted((g for g in alle if g["n"] == 3), key=lambda g: -g["x"]):
         reihe = [o for o in alle if o is not g and abs(o["y"] - g["y"]) < g["h"] * 0.5
                  and 0 < g["x"] - o["x"] < g["h"] * 8]

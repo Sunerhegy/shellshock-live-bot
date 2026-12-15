@@ -404,6 +404,31 @@ def xp_je_treffer(w: Waffe, pot: float) -> float:
     return (5.0 * modell + tr * gelernt) / (5.0 + tr)
 
 
+_gem: dict | None = None
+
+
+def gemessen(wid: str, abstand_px: float) -> float | None:
+    """im Schießstand mit Wind gemessener Schaden je Schuss (Treffer x Schaden) in der nächsten Entfernung
+    (nah ~350, mittel ~620, weit ~970 px). None = nicht gemessen."""
+    global _gem
+    if _gem is None:
+        _gem = {}
+        try:
+            for z in (DATEN / "waffen_schaden.tsv").read_text(encoding="utf-8").splitlines():
+                t = z.split("\t")
+                if z.startswith("#") or len(t) < 11:
+                    continue
+                _gem[t[0]] = [(float(t[i + 1] or 0) / float(t[i]) * float(t[i + 2] or 0)) if float(t[i] or 0) > 0 else None
+                              for i in (2, 5, 8)]
+        except Exception:
+            pass
+    v = _gem.get(wid)
+    if not v:
+        return None
+    i = 0 if abstand_px < 480 else 1 if abstand_px < 800 else 2
+    return next((v[j] for j in sorted(range(3), key=lambda j: abs(j - i)) if v[j] is not None), None)
+
+
 def wert(w: Waffe, abstand_px: float | None = None, n_gegner: int = 1) -> float:
     """Erwarteter Schaden = Trefferchance x lagebezogenes Potenzial."""
     return p_treffer(w) * potenzial(w, abstand_px, n_gegner)

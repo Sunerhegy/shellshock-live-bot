@@ -433,6 +433,7 @@ class Steuerung:
         ist FEUERN noch farbig, den Knopf zusätzlich anklicken. Rückgabe: Schuss ist raus."""
         from . import sicht
         self.f.taste(self.c["feuern"], halten=0.07)
+        self.feuer_t = time.time()
         for versuch in range(2):
             time.sleep(0.45)
             b = self.f.bild()

@@ -76,7 +76,7 @@ class Fenster:
         if not self.sanft or self._schub is not None:
             self._ein_t = time.time()
             return
-        bis = time.time() + 0.8
+        bis = time.time() + getattr(self, "schub_warte_s", 0.8)
         while time.time() < bis and self.nutzer_pause() < 0.5:
             time.sleep(0.05)
         with self._sperre:

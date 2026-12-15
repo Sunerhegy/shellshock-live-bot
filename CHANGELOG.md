@@ -5,6 +5,18 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 
+### Added
+- Second mode "3,42x one on one" (profile `1g1`) with its own start button (needs Bot Control Center with `quick_start`). Two-player Deathmatch lobby with 600 HP; the bot drives close, moves every turn and shoots within about 5 seconds.
+- Duel mode reads the damage the game shows after each shot and stores it per weapon in `daten/schaden_1g1.tsv`.
+- Duel mode uses the unlimited Overcharge item when no hit is possible. Limited items are never used.
+- `daten/waffen_schaden.tsv`: damage per weapon and distance measured on the practice range with wind.
+
+### Changed
+- Duel mode evaluates the picture after driving, because terrain, wind, bounce objects and portals still change during the first half second of a turn.
+
+### Fixed
+- The 3x speed button was only found on the red (defeat) result screen. It is now also pressed after a win.
+
 ## [1.3.0] - 2026-12-15
 
 Most of these changes come from shots recorded one weapon at a time on the practice range.

@@ -62,6 +62,7 @@ def speichern(k: Konstanten) -> None:
     tmp.replace(KALIB_DATEI)
 
 
+BANDEN_BONUS = 0.0
 PFLICHT_BANDE = True
 LOCH_R = 150.0
 HOP_E = 0.7
@@ -1439,6 +1440,8 @@ def zielen(feld: Feld, k: Konstanten, wind: float, splash: float = 70.0, zeit_ma
         nb = gut & (np.abs(fw - fw[a]) <= 1.0) & (np.abs(fs - fs[a]) <= 1.0) & (z2 == z2[a])
         rob[a] = min(99, int(nb.sum()))
     wert2 = p2 + 6 * rob
+    if BANDEN_BONUS > 0 and not PFLICHT_BANDE:
+        wert2 = wert2 + BANDEN_BONUS * ((erg2.abpraller > 0) & (p2 >= 10))
     wert2 = wert2 + 40.0 * (rob >= 15)
     _ganz = np.abs(fw - np.round(fw)) < 1e-6
     if (_ganz & (p2 >= 10)).any():
@@ -1524,6 +1527,8 @@ def zielen(feld: Feld, k: Konstanten, wind: float, splash: float = 70.0, zeit_ma
             mt = erg2.mal[top] & (p2[top] >= 10)
             wert2[top] += mt * np.where(halt >= 2, 160, np.where(halt == 1, 70, 0))
         _ext = np.zeros(len(top), np.int32)
+        if BANDEN_BONUS > 0 and not PFLICHT_BANDE:
+            wert2[top] -= BANDEN_BONUS * ((erg2.abpraller[top] > 0) & (p2[top] >= 10) & (halt < 3))
         if erg2.bonus_n is not None:
             _ext += erg2.bonus_n[top].astype(np.int32)
         if erg2.portal is not None:
