@@ -5,7 +5,7 @@
 <p align="center"><samp>Windows 10/11 · Python 3.11+ · Steam · MIT · 100% vibe coded</samp></p>
 <p align="center"><samp><a href="README.md">English</a> · <b>Deutsch</b></samp></p>
 
-Ein XP-Farm-Bot für ShellShock Live auf Steam. Er tritt XP-Farm-Lobbys bei oder eröffnet sie, zielt selbst, auch mit Bandenschüssen, sammelt Kisten ein und wählt die Waffen nach erwarteten XP. Er läuft im [Bot Control Center](https://github.com/Sunerhegy/bot-control-center). Fehlt das Dashboard, richtet der Installer es zuerst ein.
+Ein XP-Farm-Bot für ShellShock Live auf Steam. Er tritt XP-Farm-Lobbys bei oder eröffnet sie, spielt schnelle Duelle 1 gegen 1, zielt selbst, auch mit Bandenschüssen, sammelt Kisten ein und wählt die Waffen nach erwarteten XP. Er läuft im [Bot Control Center](https://github.com/Sunerhegy/bot-control-center). Fehlt das Dashboard, richtet der Installer es zuerst ein.
 
 <p align="center">
   <picture>
@@ -21,12 +21,13 @@ Ein XP-Farm-Bot für ShellShock Live auf Steam. Er tritt XP-Farm-Lobbys bei oder
 
 - **Lobbys.** Tritt der XP-Farm-Lobby bei oder erstellt sie, wirft nicht bereite Spieler nach einer einstellbaren Zeit raus und drückt nach dem Kampf 3-fach-Tempo.
 - **Zielen.** Simuliert alle Paare aus Winkel und Stärke auf einmal (Schwerkraft, Wind, Banden) und nimmt den Schuss mit den meisten erwarteten Treffern. Nach jedem Schuss gleicht er das Modell an der gesehenen Flugbahn neu ab.
+- **Zwei Modi.** Die 4,08x-XP-Farm mit bis zu acht Spielern oder ein schnelles 3,42x-Duell. Jeder Modus hat einen eigenen Startknopf.
 - **Waffenwahl.** Eine Datenbank mit 438 Waffenstufen (Schaden, Flugart, Aufteilung, Radius) ordnet die Waffen auf der Hand nach erwarteten XP.
 - **Fahren.** Fährt zu Rundenbeginn Richtung Kartenrand und zu einem besseren Platz, wenn von seinem Standort kein sicherer Bandenschuss geht.
 - **Kisten.** Sammelt Kisten ein, sobald sie erreichbar sind.
 - **Konto-XP.** Liest den Kontostand in der Lobby und meldet, was jede Runde gutgeschrieben hat.
 - **Steuerung im Dashboard.** Start und Stopp, Live-Bild, Ablaufgrafik, Verlauf und alle Einstellungen im Bot Control Center, dazu ein Einrichtungs-Assistent für den ersten Start.
-- **Gibt nie etwas aus.** Keine Käufe, nie Ranked, nie Zahnräder wetten.
+- **Gibt nie etwas aus.** Keine Käufe, nie Zahnräder wetten, begrenzte Items bleiben unberührt. Der Farm-Modus spielt nie Ranked.
 
 ## So funktioniert es
 
@@ -54,6 +55,21 @@ In der XP-Farm-Lobby muss jeder Schuss zuerst eine Bande berühren, sonst bringt
   </picture>
 </p>
 
+### 1 gegen 1, 3,42x XP
+
+Der Duell-Modus plant weniger gründlich und schafft dafür mehr Runden pro Stunde. Erkennung und Physik sind in beiden Modi gleich, der Rest unterscheidet sich:
+
+| | 4,08x-Farm | 3,42x 1 gegen 1 |
+|:--|:--|:--|
+| Lobby | bis zu 8 Spieler, Banden, 300 LP | 2 Spieler, Deathmatch, 600 LP |
+| Ranked | nie | ja, gehört zu den 3,42x-Einstellungen |
+| Zeit je Schuss | rechnet bis zu 10 Sekunden | will in etwa 5 Sekunden schießen |
+| Fahren | Richtung Kartenrand oder zu einem besseren Platz | nah an den Gegner, bewegt sich jeden Zug |
+| Items | aus | nur Overcharge, das unbegrenzt ist, und nur wenn kein Treffer möglich ist |
+| Lernt aus | der beobachteten Flugbahn | der Schadenszahl, die das Spiel anzeigt |
+
+In der eigenen leeren Lobby wartet der Bot etwa 10 Minuten. Danach sucht er eine offene 3,42x-Lobby und tritt ihr bei oder erstellt eine neue.
+
 ### Technik
 
 | Teil | Technik |
@@ -77,9 +93,9 @@ Der Installer prüft das Dashboard (1.0.0 oder neuer) und installiert es bei Bed
 
 ## Benutzung
 
-1. Im Dashboard startet **Just Play** mit den Standardwerten. Unter **Custom** stellst du Lobby, Zugdauer, Rauswurf, 3-fach-Tempo, Zielen und mehr ein.
+1. Im Dashboard starten **4,08x Farm** und **3,42x 1 gegen 1** die beiden Modi. Ein Klick auf den anderen Knopf wechselt den Modus im laufenden Betrieb. Die Knöpfe brauchen Bot Control Center 1.4.0, bei älteren Versionen wählst du das Preset unter **Just Play**. Unter **Custom** stellst du Lobby, Zugdauer, Rauswurf, 3-fach-Tempo, Zielen und mehr ein.
 2. Für jede eigene Eingabe holt der Bot das Spielfenster nach vorne und gibt danach dein Fenster und deine Mausposition zurück. Er wartet bis zu 0,8 Sekunden auf eine Tipp-Pause. Du kannst am PC weiterarbeiten, wirst aber kurz unterbrochen. Zum Beenden im Dashboard **Stopp** drücken.
-3. Nach jedem Rundenstart schreibt der Bot einmal „gl hf Sunerhegy“ in den Spielchat. Das ist das Wasserzeichen des Projekts.
+3. Im Farm-Modus schreibt der Bot zu Beginn jeder Runde einmal „gl hf Sunerhegy“ in den Spielchat. Das ist das Wasserzeichen des Projekts.
 
 ## Einstellungen
 
@@ -92,6 +108,8 @@ Alle Einstellungen findest du im Dashboard unter **Custom**.
 | `lobby.kick_nach_s` | `20` | nicht bereite Spieler nach so vielen Sekunden rauswerfen (volle Lobby) |
 | `spiel.name` | fragt der Installer ab | dein Spielername, daran erkennt der Bot den eigenen Panzer |
 | `spiel.rechenzeit_s` | `10` | längste Rechenzeit je Schuss in Sekunden |
+| `spiel.schnell` | `false` | 1 gegen 1; das 3,42x-Preset schaltet es ein |
+| `spiel.schnell_abstand` | `180` | 1 gegen 1: Abstand zum Gegner in Pixeln |
 | `spiel.tempo3` | `true` | nach dem Kampf 3-fach-Tempo drücken |
 | `spiel.lernen` | `true` | Flugbahn nach jedem Schuss neu abgleichen |
 | `bericht.ntfy_thema` | leer | eigenes [ntfy](https://ntfy.sh)-Thema für einen stündlichen Push-Bericht; leer heißt aus |
