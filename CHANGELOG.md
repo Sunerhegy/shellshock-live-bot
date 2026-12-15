@@ -5,6 +5,31 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-15
+
+Most of these changes come from shots recorded one weapon at a time on the practice range.
+
+### Added
+- Splitters and napalm are planned as what they are: one shell that splits at a fixed time before impact. The plan counts how many of the parts land.
+- Own flight models for hoppers, throwing stars, permarollers, quicksand and weapons that drop along their whole path.
+- `daten/waffen_radius.tsv` with measured crater radii for 132 weapon levels. The planner uses them instead of estimated blast sizes.
+- The three 3D-Bomb weapon levels are recognised.
+- Weapons without gravity can also be aimed below the horizontal.
+
+### Changed
+- Spread patterns of many multi-shot weapons, and how far grenades, rocks and bouncing shells hop on, were measured again.
+- Money shots follow the recorded curve instead of a straight line with a vertical drop.
+- Recruiter: the planner includes how far the wind carries the salvo away from the flare.
+- Weapons that do not fire a flying shell (for example Shank and Shockwave) no longer get a bounce plan.
+
+### Fixed
+- On bright maps the sky close to the ground was read as ground, and the own aiming cone as a wall next to the tank. Both could hide every possible shot.
+- The ground line sat 4 to 14 px too high on glowing maps. It is now placed on the actual edge.
+- Weapon names with misread characters, such as "Ba11" for "Ball", and AC-130 are recognised.
+
+### Updating
+- The installer keeps existing files in `daten/`. To get the 3D-Bomb entries on an existing install, delete `daten/waffen_basis.tsv` in the bot folder before running `Install.bat`.
+
 ## [1.2.1] - 2026-12-13
 
 ### Added

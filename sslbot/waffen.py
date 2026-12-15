@@ -76,7 +76,7 @@ FAMILIEN: dict[str, tuple[str, float, float, float, float, str]] = {
     "sawblade": ("roller", 0.6, 45, 1, 1, "Sägeblatt rollt über den Boden und schneidet"),
     "train": ("roller", 0.55, 60, 1, 1, "Zug fährt am Boden entlang"),
     "batterram": ("ballistik", 0.6, 45, 1, 1, "Wiki: KEIN Roller – ab dem Scheitelpunkt ~4,9-fache Schwerkraft (landet bei ~3/4 der Weite); Doppel = springt noch einmal"),
-    "bumper": ("ballistik", 0.5, 50, 0.90, 1.2, "Bumper Bombs/Array/Assault – p403: Bogen an 054549/141044/013826 gemessen, ~10 % höher als ein normaler Schuss"),
+    "bumper": ("ballistik", 0.5, 50, 0.97, 1.2, "Bumper Bombs/Array/Assault – p403: Bogen an 054549/141044/013826 gemessen, ~10 % höher als ein normaler Schuss"),
     "dig": ("graber", 0.45, 40, 1, 1, "Gräbt ein Loch in den Boden"),
     "drill": ("graber", 0.55, 60, 1, 1, "Bohrt sich in den Boden, Explosion unten"),
     "tunnel": ("graber", 0.5, 55, 1, 1, "Tunnelt durch den Boden weiter"),
@@ -139,6 +139,7 @@ FAMILIEN: dict[str, tuple[str, float, float, float, float, str]] = {
     "geo": ("spezial", 0.5, 55, 1, 1, "Wiki: Airburst – zerplatzt in 4/6/8 Teile (je 30 Schaden, 40/35/27,5 PU), Teile fliegen in alle Richtungen, Selbstschaden"),
     "ringer": ("spezial", 0.5, 55, 1, 1, "Ringförmige Wirkung"),
     "shockwave": ("spezial", 0.5, 70, 1, 1, "Schockwelle breitet sich aus"),
+    "dreidbombe": ("spezial", 0.05, 50, 0.0, 0.0, "1/2/3 Kugeln stehen fest ~140/310/500 px in Rohrrichtung und platzen dort"),
     "quake": ("spezial", 0.45, 90, 1, 1, "Erdbeben in der Nähe"),
     "static": ("spezial", 0.55, 60, 1, 1, "Störung springt auf nahe Panzer über"),
     "strobe": ("spezial", 0.5, 55, 1, 1, "Blitzlicht-Explosionen"),
@@ -170,7 +171,7 @@ FAMILIEN: dict[str, tuple[str, float, float, float, float, str]] = {
     "fish": ("wesen", 0.4, 45, 1, 1, "Fische springen"),
     "spider": ("wesen", 0.4, 45, 1, 1, "Spinnen krabbeln zu Gegnern"),
     "snake": ("wesen", 0.4, 45, 1, 1, "Schlange kriecht über den Boden"),
-    "gull": ("wesen", 0.4, 45, 1, 1, "Möwen fliegen"),
+    "gull": ("wesen", 0.4, 45, 1.02, 2.0, "Möwe fliegt im Bogen mit DOPPELTEM Wind (p438, Schießstand, 8 Schüsse) und wirft unterwegs Eier ab"),
     "madbirds": ("wesen", 0.4, 45, 1, 1, "Wütende Vögel"),
     "hive": ("wesen", 0.45, 45, 1, 1, "Bienen suchen Gegner"),
     "travel": ("wesen", 0.4, 45, 1, 1, "Reisende wandern"),
@@ -184,7 +185,7 @@ FAMILIEN: dict[str, tuple[str, float, float, float, float, str]] = {
     "palm": ("gelaende", 0.25, 40, 1, 1, "Palme wächst und wirft Kokosnüsse"),
     "flower": ("gelaende", 0.2, 30, 1, 1, "Blume wächst"),
     "spike": ("gelaende", 0.4, 40, 1, 1, "Dornen aus dem Boden"),
-    "quicksand": ("gelaende", 0.1, 0, 1, 1, "Treibsand"),
+    "quicksand": ("gelaende", 0.1, 45, 1, 1, "Treibsand – fliegt durch Panzer, wirkt nur am Boden, läuft Hänge hinab"),
     "stream": ("gelaende", 0.3, 50, 1, 1, "Wasserstrom"),
     "shell": ("mehrfach", 0.7, 55, 1, 1, "Schockpanzer-Trio"),
     "botherer": ("spezial", 0.6, 55, 1, 1, "Wiki: bleibt ~43 PU vor dem ersten Gegner auf der Bahn stehen, feuert 30 Kugeln auf ihn"),
@@ -213,6 +214,24 @@ def _norm(t: str) -> str:
     return re.sub(r"[^a-z0-9]", "", t)
 
 
+RADIUS = DATEN / "waffen_radius.tsv"
+
+
+def _radien() -> dict[str, float]:
+    """im Schießstand gemessene Kraterradien je Stufe (px)."""
+    erg: dict[str, float] = {}
+    try:
+        for z in RADIUS.read_text(encoding="utf-8").splitlines():
+            if z and not z.startswith("#"):
+                a, b = z.split("\t")[:2]
+                erg[a] = float(b)
+    except Exception:
+        pass
+    return erg
+
+
+STUFE_WIND = {"asteroid2": 1.0}
+
 _alle: list[Waffe] | None = None
 
 
@@ -227,7 +246,9 @@ def alle() -> list[Waffe]:
             m = re.match(r"([a-z]+?)(\d*)$", p[0])
             fam, stufe = (m.group(1), int(m.group(2) or 0)) if m else (p[0], 0)
             k = FAMILIEN.get(fam, ("ballistik", 0.5, 50, 1, 1, "unbekannt – wird gelernt"))
-            _alle.append(Waffe(p[0], fam, stufe, p[1], p[2], k[0], k[1], k[2] * (1 + 0.08 * stufe), k[3], k[4], k[5]))
+            _rp = _radien().get(p[0])
+            _sp = _rp + 8.0 if _rp else k[2] * (1 + 0.08 * stufe)
+            _alle.append(Waffe(p[0], fam, stufe, p[1], p[2], k[0], k[1], _sp, k[3], STUFE_WIND.get(p[0], k[4]), k[5]))
     return _alle
 
 
@@ -235,6 +256,10 @@ def finden(name: str | None) -> Waffe | None:
     """Waffe aus dem OCR-Text der HUD-Anzeige (deutsch, evtl. mit Stufen-Ziffer/Fehlern)."""
     if not name:
         return None
+    name = re.sub(r"(?i)ba11\b", "Ball", name)
+    name = re.sub(r"(?i)\bxl-?(?=ball)", "XI-", name)
+    if re.search(r"-\s*130$", name.strip()):
+        name = "AC-130"
     voll = _norm(name.strip())
     for w in alle():
         if voll and voll in (_norm(w.de), _norm(w.en)):
@@ -408,11 +433,13 @@ def wiki_typ(w: Waffe | None) -> str:
 
 def ist_flare(w: Waffe | None) -> bool:
     """Leuchtkugel: Markierung springt nach dem Aufschlag weiter, Angriff kommt erst, wo sie liegen bleibt."""
-    if w is not None and w.familie in ("satellite", "carpetbomb"):
+    if w is not None and w.familie in ("satellite", "carpetbomb", "kamikaze"):
         return True
+    if w is not None and (w.id == "snow1" or w.familie == "bounstrike"):
+        return True
+    if w is not None and (w.id in ("nade0", "nade1", "nade2") or w.familie in ("waterballoons", "popcorn", "shrap")):
+        return False
     t = wiki_typ(w).lower()
     if not t or "bounce" in t or "roller" in t:
-        return False
-    if w is not None and w.familie in ("kamikaze",):
         return False
     return t.startswith("flare")

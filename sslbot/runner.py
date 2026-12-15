@@ -235,13 +235,14 @@ class Runner:
                 break
             h, w = img.shape[:2]
             zl = ocr.lesen(img, (int(.14 * w), int(.20 * h), int(.62 * w), int(.51 * h)))
-            name = next((q.text.strip() for q in zl if re.search(r"bonus|xp$|erfahrung|multipl", q.text, re.I)
+            name = next((q.text.strip() for q in zl if re.search(r"bonus|bester spieler|spiel-ep|erfahrung|multipl|mvp|schaden|treffer|überleb", q.text, re.I)
                          and not re.search(r"\d", q.text)), None)
             zahl = [q for q in zl if re.fullmatch(r"\+?[\d.,]{1,7}x?", q.text.strip()) and q.h > .045 * h]
             if name and zahl:
                 boni[name] = max(zahl, key=lambda q: q.h).text.strip()
             elif zahl:
-                boni.setdefault("ohne Namen " + max(zahl, key=lambda q: q.h).text.strip(), "?")
+                boni.setdefault("ohne Namen " + max(zahl, key=lambda q: q.h).text.strip(),
+                                " / ".join(q.text.strip() for q in zl)[:90])
             xp = next((re.sub(r"\D", "", q.text) for q in zl if re.search(r"\d{3}\D\d{3}\s*xp", q.text, re.I)), None)
             if xp and (not stand or stand[-1][1] != xp):
                 stand.append((round(time.time() - t0, 1), xp))
@@ -1725,6 +1726,7 @@ class Runner:
             _t86 = time.time()
             nv = physik.naher_versuch(feld, k, float(lage.wind or 0), schwerkraft=(w.schwerkraft if w else 1.0),
                                       wind_faktor=(w.wind if w else 1.0),
+                                      salve_drift=self.SALVE_DRIFT.get(w.familie if w else "", 0.0) * float(lage.wind or 0),
                                       rollen=(self.ROLLER.get(w.familie, 2 if waffen.ist_flare(w) else None) if w else None))
             if nv is None or nv[2] > 260:
                 self.log("info", "zielen", f"Fast-Treffer: keine Bahn ≤ 260 px an einem Gegner "
@@ -2871,31 +2873,84 @@ class Runner:
         n = getattr(self, "kisten_runde", 0)
         return (80.0, 70.0, 55.0)[n] if n < 3 else 30.0
 
-    ROLLER = {"roll": 1, "sawblade": 1, "train": 1, "backroll": -1, "dualroller": 0, "permaroller": 1}
+    SALVE_DRIFT = {"recruiter": 3.0}
+    ZUFALL = {"chicken", "sync", "waterballoons", "popcorn", "fish", "asteroid0", "asteroid1", "cat1"}
+    ROLLER = {"roll": 1, "sawblade": 1, "train": 1, "backroll": -1, "dualroller": 0, "permaroller": 4,
+              "quicksand": 6}
 
     FAECHER = {
-        ("multiball", 0): ((-2.5, 1.0), (2.5, 1.0)),
-        ("multiball", 1): ((-5.0, 1.0), (-2.5, 1.0), (2.5, 1.0), (5.0, 1.0)),
-        ("multiball", 2): ((-8.0, 1.0), (-4.0, 1.0), (4.0, 1.0), (8.0, 1.0)),
-        ("multiball", 3): ((-10.0, 1.0), (-5.0, 1.0), (5.0, 1.0), (10.0, 1.0)),
-        ("sync", None): ((0.0, 0.84), (0.0, 0.92), (0.0, 1.08), (0.0, 1.17)),
+        ("multiball", 0): ((-5.8, 1.0), (5.8, 1.0)),
+        ("multiball", 1): ((-11.5, 1.0), (-5.8, 1.0), (5.8, 1.0), (11.5, 1.0)),
+        ("multiball", 2): ((-14.0, 1.0), (-8.4, 1.0), (-2.8, 1.0), (2.8, 1.0), (8.4, 1.0), (14.0, 1.0)),
+        ("multiball", 3): ((-20.0, 1.0), (-13.3, 1.0), (-6.7, 1.0), (6.7, 1.0), (13.3, 1.0), (20.0, 1.0)),
+        ("taser", None): ((-6.0, 1.0), (6.0, 1.0)),
+        ("x", 0): ((-8.0, 1.0), (-5.0, 1.0), (5.0, 1.0), (8.0, 1.0), (0.0, 0.9), (0.0, 1.1)),
+        ("x", 1): ((-7.0, 1.0), (7.0, 1.0), (0.0, 0.88), (0.0, 1.12), (-5.0, 0.92), (5.0, 1.08)),
+        ("pinata", 1): ((-11.0, 1.0), (11.0, 1.0)),
+        ("snipe", 2): ((-6.0, 1.0), (-3.0, 1.0), (3.0, 1.0), (6.0, 1.0)),
+        ("stickybomb", 1): ((-5.8, 1.0), (5.8, 1.0)),
+        ("ghost", 1): ((-9.0, 1.0), (-4.5, 1.0), (4.5, 1.0), (9.0, 1.0)),
+        ("fire", 2): ((-14.0, 1.0), (-9.5, 1.0), (-4.7, 1.0), (4.7, 1.0), (9.5, 1.0), (14.0, 1.0)),
+        ("dig", 2): ((-14.0, 1.0), (-9.5, 1.0), (-4.7, 1.0), (4.7, 1.0), (9.5, 1.0), (14.0, 1.0)),
+        ("build", 2): ((-14.0, 1.0), (-9.5, 1.0), (-4.7, 1.0), (4.7, 1.0), (9.5, 1.0), (14.0, 1.0)),
+        ("frog", None): ((-1.0, 0.94), (1.0, 0.97), (-1.0, 1.03), (-2.0, 1.06)),
+        ("crazyball", 0): ((-3.0, 0.94), (0.0, 0.94), (3.0, 0.94), (-3.0, 1.0), (3.0, 1.0), (-3.0, 1.06), (0.0, 1.06), (3.0, 1.06)),
+        ("crazyball", 1): ((-3.0, 0.9), (0.0, 0.9), (3.0, 0.9), (-3.0, 1.0), (3.0, 1.0), (-3.0, 1.08), (0.0, 1.08), (3.0, 1.08)),
+        ("crazyball", None): ((-4.0, 0.9), (0.0, 0.9), (6.0, 0.9), (-4.0, 1.0), (6.0, 1.0), (-4.0, 1.1), (0.0, 1.1), (6.0, 1.1)),
+        ("rapid", 3): ((1.0, 0.9), (1.0, 0.95), (0.0, 1.06), (0.0, 1.12)),
+        ("rapid", 0): ((0.0, 0.95), (2.0, 1.04), (5.0, 0.99)),
+        ("rapid", 1): ((0.0, 0.9), (0.0, 0.95), (-2.0, 1.05)),
+        ("rapid", 2): ((4.0, 1.0), (-3.0, 1.0), (0.0, 0.93), (-4.0, 1.05)),
+        ("stream", 1): ((-7.0, 1.0), (-3.5, 1.0), (4.0, 1.0), (9.0, 1.0)),
+        ("stream", 2): ((-14.0, 1.0), (-7.0, 1.0), (7.0, 1.0), (14.0, 1.0)),
+        ("fire", 0): ((-3.0, 1.0), (3.0, 1.0)),
+        ("fire", 1): ((-7.5, 1.0), (-3.5, 1.0), (4.0, 1.0), (9.0, 1.0)),
+        ("stream", 3): ((0.0, 0.85), (0.0, 0.93), (0.0, 1.07), (0.0, 1.15)),
+        ("cluster", 2): ((2.4, 0.97), (-2.3, 1.02), (-2.3, 0.95)),
+        ("cluster", None): ((1.3, 0.97), (1.0, 1.03), (-1.0, 0.97), (-3.3, 0.86)),
+        ("turret", 1): ((1.0, 0.84), (3.0, 0.9), (7.0, 0.9)),
+        ("homing", 1): ((1.5, 0.87), (0.0, 1.09)),
+        ("bound", 2): ((-1.0, 1.06), (1.0, 1.04), (-2.0, 1.02)),
+        ("sync", None): ((0.0, 0.85), (0.0, 0.9), (0.0, 0.95), (0.0, 1.05)),
         ("through", None): ((-3.0, 1.0), (3.0, 1.0)),
-        ("minion", None): ((0.0, 0.87), (0.0, 0.91), (0.0, 1.11), (0.0, 1.15)),
+        ("minion", 0): ((0.0, 0.84), (0.0, 0.88), (0.0, 1.12), (0.0, 1.16)),
+        ("minion", None): ((0.0, 0.84), (0.0, 0.88), (0.0, 0.92), (0.0, 1.08), (0.0, 1.12), (0.0, 1.16)),
         ("needle", None): ((0.0, 0.92), (0.0, 0.96), (0.0, 1.04), (0.0, 1.08)),
-        ("fleet", None): ((0.0, 0.92), (0.0, 0.96), (0.0, 1.04), (0.0, 1.08)),
-        ("star", 0): ((0.0, 0.96), (0.0, 1.04)),
-        ("throwstar", 1): ((-3.0, 1.0), (3.0, 1.0)),
+        ("fleet", None): ((-1.0, 1.0), (1.0, 1.0), (0.0, 0.97), (0.0, 1.03)),
+        ("star", 0): ((0.0, 0.94), (-3.0, 1.0), (1.0, 1.04)),
+        ("rainbow", 0): tuple((0.0, 1.0, d_) for d_ in (-65.0, -39.0, -13.0, 13.0, 39.0, 65.0)),
+        ("rainbow", 1): tuple((0.0, 1.0, d_) for d_ in (-100.0, -60.0, -20.0, 20.0, 60.0, 100.0)),
         ("rocketfire", None): ((-3.0, 1.0), (3.0, 1.0)),
-        ("count", None): ((-4.0, 1.0), (4.0, 1.0)),
-        ("chicken", None): ((0.0, 0.9), (0.0, 0.95), (0.0, 1.05), (0.0, 1.1)),
-        ("bounsplode", 1): ((2.0, 1.0),),
-        ("bounsplode", 2): ((-2.0, 1.0), (2.0, 1.0)),
-        ("tunnel", 1): ((0.0, 0.91), (0.0, 0.955), (0.0, 1.045), (0.0, 1.09)),
-        ("fish", None): ((-3.0, 0.95), (3.0, 1.05), (0.0, 0.9), (0.0, 1.1)),
+        ("count", 0): ((-6.0, 1.0), (-3.0, 1.0), (3.0, 1.0), (6.0, 1.0)),
+        ("count", None): ((-9.0, 1.0), (-6.0, 1.0), (-3.0, 1.0), (3.0, 1.0), (6.0, 1.0), (9.0, 1.0)),
+        ("chicken", None): ((0.0, 0.85), (5.0, 0.93), (-3.0, 1.06), (2.0, 1.14)),
+        ("bounsplode", 1): ((-5.8, 1.0), (5.8, 1.0)),
+        ("bounsplode", 2): ((-8.5, 1.0), (8.5, 1.0)),
+        ("tunnel", 1): ((-11.0, 1.0), (-5.5, 1.0), (5.5, 1.0), (11.0, 1.0)),
+        ("cat", 1): ((0.0, 0.86), (-4.0, 0.92), (5.0, 0.95), (-2.0, 1.07), (1.0, 1.14)),
+        ("asteroid", 0): ((5.0, 0.88), (-5.0, 0.93), (3.0, 1.1), (-2.0, 1.14)),
+        ("asteroid", 1): ((5.0, 0.88), (-5.0, 0.93), (3.0, 1.1), (-2.0, 1.14)),
+        ("waterballoons", None): ((4.0, 0.89), (-5.0, 0.94), (3.0, 1.05), (-3.0, 1.1)),
+        ("popcorn", None): ((4.0, 0.91), (-3.0, 0.98), (1.0, 1.06), (-4.0, 1.1)),
+        ("fish", None): ((6.0, 0.92), (-2.0, 1.06), (0.0, 0.86), (0.0, 1.13)),
         ("bumper", None): ((0.0, 0.97), (0.0, 0.985), (0.0, 1.015), (0.0, 1.03)),
         ("jam", None): ((0.0, 0.93), (0.0, 0.97), (0.0, 1.03), (0.0, 1.07)),
-        ("gravits", None): ((0.0, 0.85), (0.0, 0.9), (0.0, 1.04), (0.0, 1.13)),
+        ("gravits", 0): ((0.0, 0.88), (0.0, 0.96), (0.0, 1.06)),
+        ("gravits", None): ((0.0, 0.84), (0.0, 0.9), (0.0, 0.96), (0.0, 1.04), (0.0, 1.14)),
     }
+
+    TEIL = {
+        ("split", 0): ((1.4, (-11.0, 11.0)),),
+        ("split", 1): ((1.4, (-17.0, -5.7, 5.7, 17.0)),),
+        ("split", 2): ((1.4, (-27.0, -19.3, -11.6, -3.9, 3.9, 11.6, 19.3, 27.0)),),
+        ("split", 3): ((3.0, (-11.0, 11.0)), (2.0, (-11.0, 11.0)), (1.0, (-11.0, 11.0))),
+        ("napalm", 0): ((1.25, (-13.5, -8.1, -2.7, 2.7, 8.1, 13.5)),),
+        ("napalm", 1): ((1.3, (-14.0, -8.4, -2.8, 2.8, 8.4, 14.0)),),
+    }
+
+    OHNE_MITTE = {("taser", 0), ("bounsplode", 1), ("minion", 0), ("minion", 1), ("gravits", 0), ("gravits", 1),
+                  ("x", 1), ("turret", 1), ("homing", 1), ("rainbow", 0), ("rainbow", 1)}
+    KEIN_FLUG = {"shank": 90.0, "earlybird": 190.0, "shockwave": 280.0, "healthaura": 0.0, "dreidbombe": 500.0}
 
     def faecher_fuer(self, w) -> tuple:
         if not w:
@@ -2909,6 +2964,10 @@ class Runner:
         pl = self._plan_fuer_roh(feld, k, lage, w, schnell)
         if pl is not None and w is not None and w.familie == "wander" and physik.PFLICHT_BANDE and pl.bewertung >= 10:
             self.log("debug", "zielen", f"{w.de}: kringelt nach der Pflicht-Bande ziellos - Plan zählt nicht "
+                                        f"(Wert {pl.bewertung:.0f} -> 5)")
+            pl.bewertung = 5.0
+        if pl is not None and w is not None and (w.familie in self.KEIN_FLUG or w.id == "magnet1") and pl.bewertung >= 10:
+            self.log("debug", "zielen", f"{w.de}: kein fliegendes Geschoss (Schießstand) – Plan zählt nicht "
                                         f"(Wert {pl.bewertung:.0f} -> 5)")
             pl.bewertung = 5.0
         if pl is not None and w is not None and w.familie == "rainbow" and physik.PFLICHT_BANDE and pl.bewertung >= 10 and pl.robust // 100 < 4:
@@ -2932,14 +2991,16 @@ class Runner:
         except Exception as ex:
             self.log("debug", "ziel", f"Zielzuschlag: {ex}")
         rollen = self.ROLLER.get(w.familie) if w else None
+        if rollen == 4 and w.stufe >= 1:
+            rollen = 5
         if rollen is None and waffen.ist_flare(w):
             rollen = 2
-        hupf = (1, 3, 5, 7)[min(w.stufe, 3)] if w and w.familie == "bounce" else 0
+        hupf = (2, 4, 6, 8)[min(w.stufe, 3)] if w and w.familie == "bounce" else 0
         if w and w.familie == "bounsplode":
             hupf = (9, 7, 6)[min(w.stufe, 2)]
-        _hop_e = 0.8 if w and w.familie == "bounsplode" else physik.HOP_E
+        _hop_e = 0.82 if w and w.familie == "bounsplode" else physik.HOP_E
         if w and w.familie == "bounce":
-            _hop_e = (0.35, 0.45, 0.5, 0.55)[min(w.stufe, 3)]
+            _hop_e = (0.61, 0.665, 0.715, 0.77)[min(w.stufe, 3)]
         _hop_knall = bool(w and w.familie == "bounsplode")
         _ab_teilt = False
         try:
@@ -2950,33 +3011,43 @@ class Runner:
             _ab_teilt = False
         if w and w.familie == "superball":
             hupf = (5, 7)[min(w.stufe, 1)]
-            _hop_e = (1.25, 1.05)[min(w.stufe, 1)]
+            _hop_e = 1.10
         _splash_hupf = None
         if w and not waffen.ist_flare(w):
             if w.familie == "nade" and w.stufe <= 2:
-                hupf, _hop_e, _hop_knall, _splash_hupf = 5, 0.25, False, w.splash
+                hupf, _hop_e, _hop_knall, _splash_hupf = 5, 0.51, False, w.splash
             elif w.familie == "rock":
-                hupf, _hop_e, _hop_knall, _splash_hupf = (4, 6, 6)[min(w.stufe, 2)], 0.6, True, w.splash
+                hupf, _hop_knall, _splash_hupf = (4, 6, 6)[min(w.stufe, 2)], True, w.splash
+                _hop_e = (0.71, 0.77, 0.81)[min(w.stufe, 2)]
             elif w.familie == "stickybomb" and w.stufe == 2:
                 hupf, _hop_e, _hop_knall, _splash_hupf = 6, 0.7, True, w.splash
             elif w.familie == "crazyball":
-                hupf, _hop_e, _hop_knall, _splash_hupf = 4, 0.4, False, w.splash
+                hupf, _hop_e, _hop_knall, _splash_hupf = 4, 0.66, False, w.splash
+            elif w.familie == "shrap":
+                hupf, _hop_e, _hop_knall, _splash_hupf = 4, 0.51, False, w.splash
+            elif w.familie == "jack":
+                hupf, _hop_e, _hop_knall, _splash_hupf = 4, 0.48, False, w.splash
             elif w.familie == "oddball":
                 hupf, _hop_e, _hop_knall, _splash_hupf = 4, 0.5, False, w.splash
             elif w.familie == "frog":
                 hupf, _hop_e, _hop_knall, _splash_hupf = 3, 0.4, False, w.splash
             elif w.familie == "snow":
-                hupf, _hop_e, _hop_knall, _splash_hupf = 4, 0.5, False, w.splash
+                hupf, _hop_e, _hop_knall, _splash_hupf = 4, 0.81, False, w.splash
         _t_max = 0.0
         if w and w.familie == "jackpot":
             _sim_je_s = (2.0 * 77.0 * k.k_v / k.g) / 4.0
             _t_max = ((100.0, 110.0, 120.0, 130.0)[min(w.stufe, 3)] / 25.0 - 0.2) * _sim_je_s
-        _nutzlast = bool(w and w.familie == "dropper")
+        _nutzlast = bool(w and w.familie == "dropper" and w.stufe == 0)
+        _regen = bool(w and ((w.familie == "dropper" and w.stufe >= 1) or w.familie == "gull"))
+        _fl_hops, _fl_e = (4, (0.53 if w.familie == "beacon" else 0.29)) if rollen == 2 else (0, 0.0)
+        if rollen == 2:
+            rollen = 3
         spring = (2, 3)[min(w.stufe, 1)] if w and w.familie == "jump" else 0
         _m = []
         if rollen is not None:
             _m.append({1: "Roller vorwärts", -1: "Roller rückwärts", 0: "Roller beide Richtungen",
-                       2: "Leuchtkugel – springt weiter, Angriff wo sie liegen bleibt"}.get(rollen, f"rollen {rollen}"))
+                       2: "Leuchtkugel – springt weiter, Angriff wo sie liegen bleibt",
+                       3: "Leuchtkugel – springt mit Faktor 0,29 weiter, Angriff wo sie liegen bleibt"}.get(rollen, f"rollen {rollen}"))
         if hupf > 1:
             _m.append(f"Hüpfer: {hupf} Aufschläge, Sprünge am Boden gerechnet, "
                       + ("jeder explodiert" if w and w.familie == "bounsplode" else
@@ -2988,7 +3059,7 @@ class Runner:
         if w and (w.schwerkraft != 1 or w.wind != 1):
             _m.append(f"Schwerkraft x{w.schwerkraft:g}, Wind x{w.wind:g}")
         if w and w.familie == "money":
-            _m.append("Scheine gerade ~6,6 px je Stärke, dann senkrecht runter (Wind treibt)")
+            _m.append("Scheine gerade ~9,6 px je Stärke, dann senkrecht runter (Wind treibt)")
         if w and w.familie in self.DURCH_BODEN:
             _m.append("fliegt DURCH Gelände, trifft nur Panzer (Wiki: Enemy Impact)")
         if w and w.familie == "hover":
@@ -2997,8 +3068,16 @@ class Runner:
             _m.append("ab Scheitel 4,9-fache Schwerkraft")
         if _t_max:
             _m.append(f"Jackpot: Schaden wächst mit der Flugzeit, Grenze {_t_max:.1f} Sim-s (danach 1 Schaden)")
+        if w and (w.familie, w.stufe) in self.TEIL:
+            _tl_ = self.TEIL[(w.familie, w.stufe)]
+            _m.append("teilt sich " + "/".join(f"{q[0] / 2:.1f}" for q in _tl_) + " s vor dem Aufschlag in Kugeln bis "
+                      + f"±{max(abs(v) for v in _tl_[0][1]):.0f}°")
+        if w and w.familie == "bound":
+            _m.append("springt nach dem Aufschlag 380 px hoch genau auf den nächsten Gegner")
         if _nutzlast:
             _m.append("Bombenladung fällt am Scheitel senkrecht (nach Bande neuer Bogen)")
+        if _regen:
+            _m.append("wirft entlang der ganzen Bahn senkrecht ab – jeder überflogene Gegner zählt")
         if w and w.familie == "spike":
             _m.append("Dornen-Sicherheitsabstand 420 px")
         if w and w.familie in self.VERSTECKTE_BAHN and feld.striche:
@@ -3007,8 +3086,8 @@ class Runner:
             _m.append("versteckte Bahn: flache Banden wirken nicht, nur runde (Wiki)")
         _fc = self.faecher_fuer(w)
         if _fc:
-            _wv = max(abs(a_) for a_, _ in _fc)
-            _sv = max(abs(b_ - 1.0) for _, b_ in _fc)
+            _wv = max(abs(f_[0]) for f_ in _fc)
+            _sv = max(abs(f_[1] - 1.0) for f_ in _fc)
             _m.append(f"Fächer {len(_fc) + 1} Bahnen" + (f" Winkel ±{_wv:g}°" if _wv else "")
                       + (f" Stärke ±{_sv:.0%}" if _sv else "") + " – mind. 1 Kugel Bande->Gegner")
         self._modell = ", ".join(_m) or "normale Kugel (Einschlag beim Aufprall)"
@@ -3016,10 +3095,17 @@ class Runner:
                              splash=(_splash_hupf if _splash_hupf else 40.0 if hupf else w.splash if w else 70.0),
                              huepfer=(spring if hupf > 1 else (hupf or spring)),
                              t_max=_t_max, nutzlast=_nutzlast,
-                             boden_hops=max(0, hupf - 1), hop_splash=40.0, hop_e=_hop_e,
+                             boden_hops=(_fl_hops or max(0, hupf - 1)), hop_splash=40.0, hop_e=(_fl_e or _hop_e),
+                             mitte=not (w and (w.familie, w.stufe) in self.OHNE_MITTE), regen=_regen,
+                             teil=(self.TEIL.get((w.familie, w.stufe)) or ()) if w else (),
+                             hopser=bool(w and w.familie == "bound"),
                              hop_knall=_hop_knall,
                              ab_nah_r=(260.0 if _hop_knall else (200.0 if _ab_teilt else 0.0)),
-                             feuerwerk=(260.0 if w and w.familie == "fireworks" and w.stufe <= 1 else 0.0),
+                             feuerwerk=0.0,
+                             salve_drift=self.SALVE_DRIFT.get(w.familie if w else "", 0.0) * float(lage.wind or 0),
+                             feger=bool(w and w.id == "horizon1"),
+                             sterne=((4, 5, 6)[min(w.stufe, 2)] if w and w.familie == "throwstar" else 0),
+                             zufall=bool(w and (w.familie in self.ZUFALL or w.id in self.ZUFALL)),
                              pin_drift=(0.00096 * float(lage.wind or 0) if w and w.familie == "pinpoint" else 0.0),
                              jet=bool(w and w.familie == "fighter"),
                              scheitel_pflicht=bool(w and w.familie in ("drone", "homing")),
@@ -3027,20 +3113,21 @@ class Runner:
                              buendel45=(120.0 if w and (w.familie == "count" or (w.familie == "dig" and w.stufe >= 2))
                                         else 0.0),
                              hop_rand=bool(w and w.familie == "superball"),
-                             oben_frei=bool(rollen == 2 and w and w.familie in self.VON_OBEN),
+                             oben_frei=bool(rollen in (2, 3) and w and w.familie in self.VON_OBEN),
                              zeit_max=(min(3.0, float(self.e("spiel.rechenzeit_s", 10))) if getattr(self, "_eile", False)
                                        else float(self.e("spiel.rechenzeit_s", 10))),
                              schwerkraft=(w.schwerkraft if w else 1.0), wind_faktor=(w.wind if w else 1.0),
                              treff_r=((14.0 if w.splash < 32 else 18.0 if w.splash < 62 else 0.0) if w and w.splash > 0 else 0.0),
                              rollen=rollen, gruendlich=not schnell and bool(self.e("spiel.gruendlich", True)),
-                             streu=bool(w and (w.klasse in ("teilt", "luft") or w.familie in ("geo", "fury", "throwstar"))),
-                             schweben_s=((1.85 if w.stufe >= 1 else 1.48) if w and w.familie == "hover" else 0.0),
-                             apex_g=(4.9 if w and w.familie == "batterram" else 1.0),
-                             lock_r=(95.0 if w and w.familie in ("botherer", "tormentor", "punisher") else 0.0),
+                             streu=bool(w and (w.klasse in ("teilt", "luft") or w.familie in ("geo", "fury"))),
+                             schweben_s=((2.0 if w.stufe >= 1 else 1.6) if w and w.familie == "hover" else 0.0),
+                             apex_g=((5.5 if w.stufe >= 2 else 5.0) if w and w.familie == "batterram" else 1.0),
+                             lock_r=(95.0 if w and w.familie in ("botherer", "tormentor", "punisher") else
+                                     (95.0, 130.0)[min(w.stufe, 1)] if w and w.familie == "radar" else 0.0),
                              bumerang=bool(w and w.familie == "boomerang"),
                              durch_boden=bool(w and w.familie in self.DURCH_BODEN),
                              tunnel=bool(w and w.familie == "tunnel"),
-                             geld_px=(6.6 * lage.breite / 1875.0 if w and w.familie == "money" else 0.0),
+                             geld_px=(9.47 * lage.breite / 1875.0 if w and w.familie == "money" else 0.0),
                              lock_x=(12.0 if w and w.familie == "dead" and w.stufe == 0 else 0.0),
                              ring_r=({0: 95.0, 1: 185.0, 2: 150.0}.get(w.stufe, 0.0) if w and w.familie == "ringer" else 0.0),
                              sicher_r=(420.0 if w and w.familie == "spike" else 220.0 if w and w.familie == "geo"

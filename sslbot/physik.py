@@ -148,6 +148,11 @@ class Ergebnis:
     t_ende: np.ndarray | None = None
     apex_vor: np.ndarray | None = None
     apex_nach: np.ndarray | None = None
+    regen_z: np.ndarray | None = None
+    regen_n: np.ndarray | None = None
+    regen_ich: np.ndarray | None = None
+    ende_vy: np.ndarray | None = None
+    t_ab: np.ndarray | None = None
 
 
 def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarray, wind: float,
@@ -159,7 +164,7 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
                durch_boden: bool = False, geld_px: float = 0.0,
                boden_hops: int = 0, hop_splash: float = 40.0, hop_e: float = HOP_E,
                hop_knall: bool = True, hop_rand: bool = False, apex_merken: bool = False,
-               panzer_aus: bool = False, tunnel: bool = False, treff_r: float = 0.0) -> Ergebnis:
+               panzer_aus: bool = False, tunnel: bool = False, treff_r: float = 0.0, regen: bool = False) -> Ergebnis:
     """Alle Kandidaten gleichzeitig fliegen lassen. schwerkraft/wind_faktor für Waffen, die anders fliegen
     (z. B. Sniper: 0/0)."""
     n = len(winkel)
@@ -179,13 +184,17 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
     ax = (np.asarray(wind_arr, np.float64) if wind_arr is not None else wind) * k.k_w * wind_faktor
     ax_feld = isinstance(ax, np.ndarray)
     ay = k.g * schwerkraft
-    ab = (-570.0 * k.k_w * vx / (100.0 * k.k_v * 0.70711)) if bumerang else None
+    ab = (-515.0 * k.k_w * vx / (100.0 * k.k_v * 0.70711)) if bumerang else None
     if geld_px > 0:
         geld_rest = geld_px * np.asarray(staerke, np.float64).copy()
         geld_fall = np.zeros(n, bool)
+        geld_w = (np.asarray(wind_arr, np.float64) if wind_arr is not None else np.full(n, float(wind)))
         geld_wind = (np.asarray(wind_arr, np.float64) if wind_arr is not None else np.full(n, float(wind))) * k.k_w
         geld_vx = (np.asarray(wind_arr, np.float64) if wind_arr is not None else np.full(n, float(wind)))             * GELD_WX * (k.g / 92.0)
         geld_vt = GELD_VT * (k.g / 92.0)
+        geld_ix, geld_iy = vx * (geld_px * GELD_C / k.k_v), vy * (geld_px * GELD_C / k.k_v)
+        geld_dx, geld_dy = np.zeros(n), np.zeros(n)
+        geld_ab = np.zeros(n, np.int64)
 
     aktiv = np.ones(n, bool)
     abpr = np.zeros(n, np.int16)
@@ -193,6 +202,7 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
     ende_y = np.full(n, np.nan)
     art = np.zeros(n, np.int8)
     ende_vx = np.zeros(n)
+    t_ab = np.zeros(n)
     ende_vy = np.zeros(n)
     getroffen = np.full(n, -1, np.int16)
     abpr_vor = np.zeros(n, bool)
@@ -228,6 +238,10 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
     bahnen = np.full((n, schritte, 2), np.nan, np.float32) if bahn_merken else None
     eigen_frei = 0.25
     hops = np.full(n, int(boden_hops), np.int16)
+    _bglatt = None
+    regen_z = np.full(n, -1, np.int16)
+    regen_bits = np.zeros(n, np.int64)
+    regen_ich = np.zeros(n, bool)
     t_ende = np.full(n, np.nan)
     if apex_merken:
         apex_vor = np.full((n, 2), np.nan)
@@ -289,18 +303,18 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
                 vy[gi] += a_ * ddy[drin] / rr * dt
                 loch[gi] = True
         if geld_px > 0:
-            fl = ~geld_fall[i]
-            if fl.any():
-                gi = i[fl]
-                geld_rest[gi] -= np.hypot(vx[gi], vy[gi]) * dt
-                um = gi[geld_rest[gi] <= 0]
-                geld_fall[um] = True
-                vx[um] = 0.0
-                vy[um] = 0.0
-            gf = i[geld_fall[i]]
-            if len(gf):
-                vy[gf] = np.minimum(vy[gf] + k.g * dt, geld_vt)
-                vx[gf] += (geld_vx[gf] - vx[gf]) * min(1.0, dt / 0.3)
+            _gb = i[abpr[i] != geld_ab[i]]
+            if len(_gb):
+                geld_ab[_gb] = abpr[_gb]
+                geld_ix[_gb], geld_iy[_gb] = vx[_gb], vy[_gb]
+                geld_dx[_gb] = geld_dy[_gb] = 0.0
+            geld_ix[i] *= np.exp(-GELD_C * dt)
+            geld_iy[i] *= np.exp(-GELD_C * dt)
+            geld_dx[i] += GELD_KW * (k.k_w / 0.1132) * geld_w[i] * dt
+            if s * dt >= GELD_TD:
+                geld_dy[i] += GELD_G * (k.g / 92.0) * dt
+            vx[i] = geld_ix[i] + geld_dx[i]
+            vy[i] = geld_iy[i] + geld_dy[i]
         x1 = x0 + vx[i] * dt
         y1 = y0 + vy[i] * dt
 
@@ -327,6 +341,7 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
                 y1[h] = py + vy[gi] * dt * (1 - t)
                 ab1_x[gi[abpr[gi] == 0]] = px[abpr[gi] == 0]
                 abpr[gi] += 1
+                t_ab[gi] = s * dt
                 nach_apex[gi] = vy[gi] >= 0
                 sperre[gi, j] = 3
         for j, (sx1, sy1, sx2, sy2) in enumerate(striche):
@@ -374,6 +389,7 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
                     y1[h] = py + vy[gi] * dt * (1 - t)
                     ab1_x[gi[abpr[gi] == 0]] = px[abpr[gi] == 0]
                     abpr[gi] += 1
+                    t_ab[gi] = s * dt
                     nach_apex[gi] = vy[gi] >= 0
                     sperre[gi, jj] = 3
         sperre[i] = np.maximum(sperre[i] - 1, 0)
@@ -441,9 +457,25 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
                 getroffen[gi] = np.argmin(d[h], axis=1)
                 art[gi] = 2
                 ende_x[gi], ende_y[gi] = x1[h], y1[h]
+                ende_vy[gi] = vy[gi]
                 ende_vx[gi] = vx[gi]
                 abpr_vor[gi] = abpr[gi] > 0
                 aktiv[gi] = False
+        if regen and len(ziele):
+            _gilt = aktiv[i] & ((abpr[i] > 0) if PFLICHT_BANDE else (s * dt > 1.2))
+            if _gilt.any():
+                jj = np.nonzero(_gilt)[0]
+                _ub = (np.abs(x1[jj, None] - ziele[None, :, 0]) < 9.0) & (y1[jj, None] < ziele[None, :, 1] - 25)
+                _hz = _ub.any(axis=1)
+                if _hz.any():
+                    gi = i[jj[_hz]]
+                    _neu = regen_z[gi] < 0
+                    regen_z[gi[_neu]] = np.argmax(_ub[_hz], axis=1)[_neu]
+                    _nz = min(len(ziele), 62)
+                    regen_bits[gi] |= (_ub[_hz][:, :_nz].astype(np.int64) << np.arange(_nz, dtype=np.int64)[None, :]).sum(axis=1)
+                _ix = sx_[i[jj]] if ich_x is not None else sx_
+                _iy = sy_[i[jj]] if ich_y is not None else sy_
+                regen_ich[i[jj]] |= (np.abs(x1[jj] - _ix) < 45.0) & (y1[jj] < _iy)
         if lock_x > 0 and len(ziele):
             ii = np.nonzero(aktiv[i])[0]
             if len(ii):
@@ -473,7 +505,7 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
             rm = ((x1 < 0) | (x1 > W - 1)) & aktiv[i]
             if rm.any():
                 gr = i[rm]
-                vx[gr] = -vx[gr] * hop_e
+                vx[gr] = -vx[gr]
                 x1[rm] = np.clip(x1[rm], 0, W - 1)
                 x[gr] = x1[rm]
         xi = np.clip(x1.astype(np.int32), 0, W - 1)
@@ -521,8 +553,12 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
                 weiter = aktiv[gi]
                 if weiter.any():
                     g4 = gi[weiter]
-                    xs = np.clip(px[weiter].astype(np.int32), 6, W - 7)
-                    sl = (boden[xs + 6] - boden[xs - 6]) / 12.0
+                    if _bglatt is None:
+                        _bv = np.nan_to_num(np.asarray(boden, np.float64), nan=float(feld.hoehe))
+                        _bp = np.lib.stride_tricks.sliding_window_view(np.pad(_bv, 20, mode="edge"), 41)
+                        _bglatt = np.median(_bp, axis=1)
+                    xs = np.clip(px[weiter].astype(np.int32), 12, W - 13)
+                    sl = (_bglatt[xs + 12] - _bglatt[xs - 12]) / 24.0
                     sl = np.nan_to_num(sl, nan=0.0)
                     nn = np.sqrt(1.0 + sl * sl)
                     nx_, ny_ = sl / nn, -1.0 / nn
@@ -582,8 +618,10 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
         _bn += (_bb & 1).astype(np.int16)
         _bb >>= 1
     return Ergebnis(winkel, staerke, abpr, ende_x, ende_y, art, getroffen, abpr_vor, bahnen, bonus, ende_vx, p_zahl, mal, loch, kante, ab1_x,
-                    ich_x, ich_y, bonus_n=_bn, t_ende=t_ende,
-                    apex_vor=apex_vor if apex_merken else None, apex_nach=apex_nach if apex_merken else None)
+                    ich_x, ich_y, bonus_n=_bn, t_ende=t_ende, ende_vy=ende_vy, t_ab=t_ab,
+                    apex_vor=apex_vor if apex_merken else None, apex_nach=apex_nach if apex_merken else None,
+                    regen_z=regen_z if regen else None, regen_ich=regen_ich if regen else None,
+                    regen_n=(np.array([bin(int(b_)).count("1") for b_ in regen_bits], np.int16) if regen else None))
 
 
 @dataclass
@@ -601,10 +639,15 @@ class Plan:
     ende: tuple | None = None
 
 
+PERMA_WEG = 390.0
 ROLL_WEG = 450
 ROLL_STUFE = 28
 FLARE_WEG = 110
 FLARE_STUFE = 12
+GELD_C = 0.555
+GELD_KW = 0.104
+GELD_G = 22.4
+GELD_TD = 4.05
 GELD_WX = 3.5
 GELD_VT = 80.0
 FLARE_UNTER = 50
@@ -614,7 +657,38 @@ def _rollen(erg: Ergebnis, feld: Feld, modus: int) -> None:
     """Roller-Waffen: nach dem Aufschlag am Boden weiterrollen lassen (modus 1 = in Flugrichtung, -1 = zurück,
     0 = beide Richtungen, 2 = Leuchtkugel: in Flugrichtung, kurzer Weg). Der Endpunkt wandert in die nächste
     Mulde bzw. bis zum ersten Panzer auf dem Weg."""
-    flare = modus == 2
+    if modus == 6:
+        _bo = np.nan_to_num(np.asarray(feld.boden, np.float64), nan=1e5)
+        _gl = np.convolve(np.pad(_bo, 6, mode="edge"), np.ones(13) / 13.0, "valid")
+        for a in np.nonzero(erg.ende_art == 1)[0]:
+            x = int(np.clip(erg.ende_x[a], 12, len(_gl) - 13))
+            for _ in range(60):
+                li, re_ = _gl[x - 10], _gl[x + 10]
+                if max(li, re_) - _gl[x] < 3.5:
+                    break
+                x = int(np.clip(x + (10 if re_ > li else -10), 12, len(_gl) - 13))
+            erg.ende_x[a], erg.ende_y[a] = float(x), float(_bo[x])
+        return
+    if modus in (4, 5):
+        _bo = np.asarray(feld.boden, np.float64)
+        _ok = ~np.isnan(_bo)
+        if not _ok.any():
+            return
+        _bo = np.interp(np.arange(len(_bo)), np.nonzero(_ok)[0], _bo[_ok])
+        _gl = np.convolve(np.pad(_bo, 5, mode="edge"), np.ones(11) / 11.0, "valid")
+        _bogen = np.concatenate(([0.0], np.cumsum(np.hypot(1.0, np.diff(_gl)))))
+        _weg = PERMA_WEG * (1.5 if modus == 5 else 1.0)
+        for a in np.nonzero(erg.ende_art == 1)[0]:
+            x0 = int(np.clip(erg.ende_x[a], 0, len(_gl) - 1))
+            if erg.ende_vx[a] >= 0:
+                xe = int(np.searchsorted(_bogen, _bogen[x0] + _weg))
+            else:
+                xe = int(np.searchsorted(_bogen, _bogen[x0] - _weg))
+            xe = int(np.clip(xe, 2, len(_gl) - 3))
+            erg.ende_x[a], erg.ende_y[a] = float(xe), float(_bo[xe])
+        return
+    modus_ein = modus
+    flare = modus in (2, 3)
     weg_max = FLARE_WEG if flare else ROLL_WEG
     stufe = FLARE_STUFE if flare else ROLL_STUFE
     if flare:
@@ -660,6 +734,9 @@ def _rollen(erg: Ergebnis, feld: Feld, modus: int) -> None:
     for a in np.nonzero(erg.ende_art == 1)[0]:
         x0 = int(np.clip(erg.ende_x[a], 0, W - 1))
         r = 1 if erg.ende_vx[a] >= 0 else -1
+        if flare and modus_ein == 3:
+            if abs(boden[min(W - 1, x0 + 6)] - boden[max(0, x0 - 6)]) <= 5.0:
+                continue
         if flare:
             _l, _r = boden[max(0, x0 - 6)], boden[min(W - 1, x0 + 6)]
             if abs(_r - _l) > 18.0:
@@ -687,16 +764,187 @@ def _rollen(erg: Ergebnis, feld: Feld, modus: int) -> None:
                     break
 
 
+def _fliegen(feld: Feld, x, y, vx, vy, ax: float, ay: float, ziele, t_max: float = 4.5, dt: float = 0.05,
+             frei_bis: float = 0.1):
+    """freier Flug vieler Teilkugeln bis Panzer/Boden. -> (t, x, y, art) art 1 Boden, 2 Panzer, 0 Bande/weg"""
+    t = np.arange(dt, t_max, dt)[None, :]
+    X = x[:, None] + vx[:, None] * t + 0.5 * ax * t * t
+    Y = y[:, None] + vy[:, None] * t + 0.5 * ay * t * t
+    bod = np.nan_to_num(np.asarray(feld.boden, np.float64), nan=1e5)
+    W = len(bod)
+    aus = (X < 0) | (X >= W)
+    unten = ~aus & (Y >= bod[np.clip(X, 0, W - 1).astype(np.int32)])
+    pz = np.zeros(X.shape, bool)
+    for zx, zy in ziele:
+        pz |= (np.abs(X - zx) < 22.0) & (np.abs(Y - zy) < 22.0)
+    bande = np.zeros(X.shape, bool)
+    for (kx, ky, kr) in feld.kreise:
+        inn = (X - kx) ** 2 + (Y - ky) ** 2 < kr * kr
+        bande |= inn != inn[:, :1]
+    for (x1, y1, x2, y2) in feld.striche:
+        L = max(np.hypot(x2 - x1, y2 - y1), 1e-6)
+        nx, ny = -(y2 - y1) / L, (x2 - x1) / L
+        s = (X - x1) * nx + (Y - y1) * ny
+        u = ((X - x1) * (x2 - x1) + (Y - y1) * (y2 - y1)) / (L * L)
+        quer = np.zeros(X.shape, bool)
+        quer[:, 1:] = (np.sign(s[:, 1:]) != np.sign(s[:, :-1])) & (u[:, 1:] > -0.03) & (u[:, 1:] < 1.03)
+        bande |= quer
+    bande &= t > frei_bis
+    ende = aus | unten | pz | bande
+    i = np.where(ende.any(axis=1), ende.argmax(axis=1), ende.shape[1] - 1)
+    r = np.arange(len(x))
+    art = np.where(pz[r, i], 2, np.where(bande[r, i] | aus[r, i], 0, np.where(unten[r, i], 1, 0)))
+    return t[0, i], X[r, i], Y[r, i], art
+
+
+def _teilung(erg: Ergebnis, feld: Feld, splash: float, stufen, ax: float, ay: float, ok, punkte, ziel, direkt) -> None:
+    """(Schießstand, 6 Einstellungen je Waffe): Spalter/Napalm teilen sich eine FESTE Zeit vor dem Aufschlag
+    (Spalter 0,7 s, Kette 1,5/1,0/0,5 s, Napalm ~0,6 s) in gleich schnelle Kugeln, um feste Winkel gedreht. Vom Aufschlag
+    der Mutterkugel zurückrechnen, Kinder fliegen lassen und nach dem Anteil treffender Kinder werten."""
+    ziele = np.array(feld.ziele, np.float64).reshape(-1, 2)
+    if not len(ziele) or erg.ende_vy is None or erg.t_ab is None:
+        return
+    n = len(erg.winkel)
+    sel = ok & ((erg.ende_art == 1) | (erg.ende_art == 2))
+    if sel.any():
+        dd = np.abs(erg.ende_x[sel, None] - ziele[None, :, 0]).min(axis=1)
+        ix = np.nonzero(sel)[0]
+        weit = ix[dd > 520.0]
+        punkte[weit] = np.minimum(punkte[weit], 5.0)
+        ix = ix[dd <= 520.0]
+    else:
+        return
+    if not len(ix):
+        return
+    tb = np.maximum(0.0, erg.t_ende[ix] - erg.t_ab[ix])
+    r = np.minimum(float(stufen[0][0]), tb)
+    ex, ey, vxe, vye = erg.ende_x[ix], erg.ende_y[ix], erg.ende_vx[ix], erg.ende_vy[ix]
+    x = ex - vxe * r + 0.5 * ax * r * r
+    y = ey - vye * r + 0.5 * ay * r * r
+    vx, vy = vxe - ax * r, vye - ay * r
+    mutter = ix
+    for nr, (rest, winkel) in enumerate(stufen):
+        if nr:
+            tl, _, _, _ = _fliegen(feld, x, y, vx, vy, ax, ay, ziele)
+            ts = np.maximum(0.0, tl - float(rest))
+            x, y = x + vx * ts + 0.5 * ax * ts * ts, y + vy * ts + 0.5 * ay * ts * ts
+            vx, vy = vx + ax * ts, vy + ay * ts
+        c, s = np.cos(np.radians(winkel)), np.sin(np.radians(winkel))
+        vx, vy = (vx[:, None] * c - vy[:, None] * s).ravel(), (vx[:, None] * s + vy[:, None] * c).ravel()
+        m = len(winkel)
+        x, y, mutter = np.repeat(x, m), np.repeat(y, m), np.repeat(mutter, m)
+    _, lx, ly, art = _fliegen(feld, x, y, vx, vy, ax, ay, ziele)
+    d = np.hypot(lx[:, None] - ziele[None, :, 0], ly[:, None] - ziele[None, :, 1])
+    dm, dz = d.min(axis=1), d.argmin(axis=1)
+    pk = np.where(art == 2, 100.0, np.where((art == 1) & (dm < splash), 60.0 * (1 - dm / max(splash, 1.0)) + 10, 0.0))
+    sx = np.broadcast_to(np.asarray(erg.ich_x if erg.ich_x is not None else feld.ich[0], np.float64), (n,))[mutter]
+    sy = np.broadcast_to(np.asarray(erg.ich_y if erg.ich_y is not None else feld.ich[1], np.float64), (n,))[mutter]
+    ich = (art > 0) & (np.hypot(lx - sx, ly - sy) < max(40.0, splash * 0.8))
+    F = len(mutter) // len(ix)
+    pk, dz, ich = pk.reshape(-1, F), dz.reshape(-1, F), ich.reshape(-1, F)
+    tr = pk >= 10
+    b = pk.argmax(axis=1)
+    q = np.arange(len(ix))
+    best = pk[q, b]
+    wert = best * (0.5 + 0.5 * tr.mean(axis=1)) + 12.0 * np.clip(tr.sum(axis=1) - 1, 0, 4)
+    neu = np.where(ich.any(axis=1), -50.0, np.where(best >= 10, np.maximum(wert, 10.0), np.minimum(punkte[ix], 5.0)))
+    punkte[ix] = neu
+    ziel[ix] = dz[q, b]
+    direkt[ix] = best >= 100.0
+
+
+SPRUNG_H = 380.0
+
+
+def _hopser(erg: Ergebnis, feld: Feld, ay: float, ok, punkte, ziel, direkt) -> None:
+    """(Schießstand): Hopser springen nach dem Bodenaufschlag in hohem Bogen genau auf den NÄCHSTEN Gegner
+    (35 Schaden aus 95–230 px Entfernung). Jede Landung zählt, wenn der Sprungbogen frei ist."""
+    ziele = np.array(feld.ziele, np.float64).reshape(-1, 2)
+    ix = np.nonzero(ok & (erg.ende_art == 1))[0]
+    if not len(ix) or not len(ziele):
+        return
+    ex, ey = erg.ende_x[ix].astype(np.float64), erg.ende_y[ix].astype(np.float64)
+    d = np.hypot(ex[:, None] - ziele[None, :, 0], ey[:, None] - ziele[None, :, 1])
+    z = d.argmin(axis=1)
+    zx, zy = ziele[z, 0], ziele[z, 1]
+    v0 = np.sqrt(2 * ay * SPRUNG_H)
+    fall = np.maximum(0.0, SPRUNG_H + (zy - ey))
+    T = v0 / ay + np.sqrt(2 * fall / ay)
+    hoch = (ey - zy) < SPRUNG_H - 15.0
+    u = np.linspace(0.04, 0.93, 60)[None, :]
+    t = T[:, None] * u
+    X = ex[:, None] + (zx - ex)[:, None] * u
+    Y = ey[:, None] - v0 * t + 0.5 * ay * t * t
+    bod = np.nan_to_num(np.asarray(feld.boden, np.float64), nan=1e5)
+    frei = hoch & ~(Y > bod[np.clip(X, 0, len(bod) - 1).astype(np.int32)] + 3.0).any(axis=1)
+    for (kx, ky, kr) in feld.kreise:
+        rr = np.hypot(X - kx, Y - ky)
+        frei &= ~((np.abs(rr - kr) < 8.0).any(axis=1) | ((rr < kr).any(axis=1) & (rr >= kr).any(axis=1)))
+    for (x1, y1, x2, y2) in feld.striche:
+        vx_, vy_ = x2 - x1, y2 - y1
+        ll = max(vx_ * vx_ + vy_ * vy_, 1e-6)
+        w = np.clip(((X - x1) * vx_ + (Y - y1) * vy_) / ll, 0.0, 1.0)
+        frei &= ~(np.hypot(X - (x1 + w * vx_), Y - (y1 + w * vy_)) < 12.0).any(axis=1)
+    punkte[ix] = np.where(frei, 85.0 + 10.0 * np.clip(1 - d[np.arange(len(ix)), z] / 600.0, 0, 1), np.minimum(punkte[ix], 8.0))
+    ziel[ix] = z
+    direkt[ix] = False
+
+
+def _salve_versetzen(erg, feld, drift: float) -> None:
+    """(Recruiter, Schießstand, 17 von 17 Aufnahmen): die Leuchtkugel bleibt richtig liegen, aber die Salve
+    vom Bildrand wird vom Wind verweht (~3,0 px je Windpunkt). drift = Versatz in px; Wirkort = Boden dort."""
+    if not drift:
+        return
+    bo = np.nan_to_num(np.asarray(feld.boden, np.float64), nan=1205.0)
+    i = np.nonzero((erg.ende_art == 1) & ~np.isnan(erg.ende_x))[0]
+    if not len(i):
+        return
+    nx = np.clip(erg.ende_x[i] + drift, 4.0, len(bo) - 5.0)
+    erg.ende_x[i] = nx
+    erg.ende_y[i] = bo[nx.astype(np.int64)]
+
+
+def sterne_treffer(ex, ey, ziele, boden, je_seite: int, ax: float = 0.0):
+    """(Wurfstern/Multistern/Ninja, Schießstand): der Stern springt ~50 px hoch und wirft seine Teile waagerecht
+    nach links und rechts weg (125 px je Sim-Sekunde, Steiggeschwindigkeit gleichmäßig von +108 bis -77 gestaffelt).
+    Liefert die Zahl der Sterne, die jeden Panzer treffen: Feld (Einschläge, Panzer). Am Einschlag selbst passiert nichts."""
+    ex = np.asarray(ex, np.float32); ey = np.asarray(ey, np.float32)
+    bd = np.nan_to_num(np.asarray(boden, np.float32), nan=1e5)
+    zz = np.asarray(ziele, np.float32).reshape(-1, 2)
+    erg_ = np.zeros((len(ex), len(zz)), np.int16)
+    dt = 0.1
+    for ri in (-1.0, 1.0):
+        for vy in np.linspace(108.0, -77.0, je_seite):
+            lebt = np.ones(len(ex), bool)
+            for i in range(1, 46):
+                t = i * dt
+                x = ex + ri * 125.0 * t + 0.5 * ax * t * t
+                y = ey - 50.0 - vy * t + 46.0 * t * t
+                d = np.hypot(x[:, None] - zz[None, :, 0], y[:, None] - zz[None, :, 1] + 4.0)
+                auf = y >= bd[np.clip(x.astype(np.int32), 0, len(bd) - 1)]
+                raus = (x < 0) | (x >= len(bd))
+                tr = lebt[:, None] & ~raus[:, None] & ((d < 17.0) | (auf[:, None] & (d < 33.0)))
+                erg_ += tr
+                lebt &= ~(auf | raus | tr.any(axis=1))
+                if not lebt.any():
+                    break
+    return erg_
+
+
 def _bewerten(erg: Ergebnis, feld: Feld, splash: float, rollen: int | None = None,
               streu: bool = False, huepfer: int = 0, ring_r: float = 0.0,
               sicher_r: float = 0.0, t_max: float = 0.0,
               nutzlast: bool = False, ab_nah_r: float = 0.0,
               feuerwerk: float = 0.0, pin_drift: float = 0.0, jet: bool = False,
               scheitel_pflicht: bool = False, t_tanz: float = 0.0,
-              oben_frei: bool = False) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+              oben_frei: bool = False, regen: bool = False, teil: tuple = (), hopser: bool = False,
+              ax_teil: float = 0.0, ay_teil: float = 92.0, salve_drift: float = 0.0, feger: bool = False, sterne: int = 0) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Punkte je Kandidat: direkter Treffer nach Abprall > Splash nach Abprall; ohne Abprall = 0 (0 XP)."""
     if rollen is not None and erg.ende_vx is not None:
         _rollen(erg, feld, rollen)
+        if rollen == 3:
+            rollen = 2
+            _salve_versetzen(erg, feld, salve_drift)
     n = len(erg.winkel)
     punkte = np.zeros(n)
     ziel = np.full(n, -1)
@@ -754,6 +1002,63 @@ def _bewerten(erg: Ergebnis, feld: Feld, splash: float, rollen: int | None = Non
             punkte[idx[nah]] = 60.0 * (1 - dm[nah] / band) + 30
             ziel[idx] = np.argmin(dr, axis=1)
             punkte[idx[~nah]] = np.maximum(0.5, 8.0 * (1 - dm[~nah] / 900.0))
+    if feger and len(ziele):
+        lan = np.nonzero(ok & ((erg.ende_art == 1) | (erg.ende_art == 2)))[0]
+        direkt[:] = False
+        if len(lan):
+            _ixf = np.broadcast_to(np.asarray(erg.ich_x if erg.ich_x is not None else feld.ich[0], np.float64), (n,))[lan]
+            _iyf = np.broadcast_to(np.asarray(erg.ich_y if erg.ich_y is not None else feld.ich[1], np.float64), (n,))[lan]
+            px = np.concatenate([np.broadcast_to(ziele[None, :, 0], (len(lan), len(ziele))), _ixf[:, None]], axis=1)
+            py = np.concatenate([np.broadcast_to(ziele[None, :, 1], (len(lan), len(ziele))), _iyf[:, None]], axis=1)
+            ddx = px - erg.ende_x[lan, None]
+            hoehe = np.abs(py - erg.ende_y[lan, None]) <= 22.0
+            zb = np.asarray(feld.ziel_bonus, np.float64) if len(feld.ziel_bonus or []) == len(ziele) else np.zeros(len(ziele))
+            pk = np.zeros(len(lan))
+            zi = np.full(len(lan), -1)
+            zw = np.full(len(lan), -1.0)
+            ich_ = np.zeros(len(lan), bool)
+            for ri_ in (-1.0, 1.0):
+                weit_ = np.where(hoehe & (ddx * ri_ > 16.0), np.abs(ddx), np.inf)
+                k1 = np.argmin(weit_, axis=1)
+                hat_ = np.isfinite(weit_[np.arange(len(lan)), k1])
+                feind = hat_ & (k1 < len(ziele))
+                ich_ |= hat_ & (k1 == len(ziele))
+                pk[feind] += 50.0
+                wz = np.where(feind, zb[np.minimum(k1, len(ziele) - 1)], -1.0)
+                bes = wz > zw
+                zi[bes] = k1[bes]
+                zw[bes] = wz[bes]
+            dmf = np.hypot(ddx[:, :-1], py[:, :-1] - erg.ende_y[lan, None]).min(axis=1)
+            pk = np.where(pk > 0, pk, np.maximum(0.5, 8.0 * (1 - dmf / 900.0)))
+            punkte[lan] = np.where(ich_, -50.0, pk)
+            ziel[lan] = np.where(zi >= 0, zi, np.argmin(np.abs(ddx[:, :-1]), axis=1))
+    if sterne and len(ziele):
+        lan = np.nonzero(ok & ((erg.ende_art == 1) | (erg.ende_art == 2)))[0]
+        direkt[:] = False
+        if len(lan):
+            _ixs = np.broadcast_to(np.asarray(erg.ich_x if erg.ich_x is not None else feld.ich[0], np.float64), (n,))[lan]
+            _iys = np.broadcast_to(np.asarray(erg.ich_y if erg.ich_y is not None else feld.ich[1], np.float64), (n,))[lan]
+            _exs, _eys = erg.ende_x[lan].astype(np.float64), erg.ende_y[lan].astype(np.float64)
+            _das = np.hypot(_exs[:, None] - ziele[None, :, 0], _eys[:, None] - ziele[None, :, 1])
+            pks = np.maximum(0.5, 8.0 * (1 - _das.min(axis=1) / 900.0))
+            zis = np.argmin(_das, axis=1)
+            zbs = np.asarray(feld.ziel_bonus, np.float64) if len(feld.ziel_bonus or []) == len(ziele) else np.zeros(len(ziele))
+            nahs = np.nonzero(_das.min(axis=1) < 480.0)[0]
+            if len(nahs):
+                _q = np.round(np.stack([_exs[nahs], _eys[nahs]], 1) / 6.0).astype(np.int64)
+                _u, _inv = np.unique(_q, axis=0, return_inverse=True)
+                _inv = np.asarray(_inv).reshape(-1)
+                _mx, _my = float(np.median(_ixs)), float(np.median(_iys))
+                _tz = sterne_treffer(_u[:, 0] * 6.0, _u[:, 1] * 6.0, np.vstack([ziele, [[_mx, _my]]]), feld.boden, int(sterne), ax_teil)[_inv]
+                _tg = _tz[:, :-1]
+                _wert = np.where(_tg > 0, 25.0 + 20.0 * np.minimum(_tg, 4), 0.0)
+                _ges = _wert.max(axis=1) + 0.25 * (_wert.sum(axis=1) - _wert.max(axis=1))
+                _trf = _ges > 0
+                pks[nahs[_trf]] = _ges[_trf]
+                zis[nahs[_trf]] = np.argmax(_wert[_trf] + np.where(_tg[_trf] > 0, zbs[None, :], 0.0), axis=1)
+                pks[nahs[_tz[:, -1] > 0]] = -50.0
+            punkte[lan] = pks
+            ziel[lan] = zis
     if nutzlast and erg.apex_nach is not None and len(ziele):
         _ix = erg.ich_x if erg.ich_x is not None else feld.ich[0]
         _iy = erg.ich_y if erg.ich_y is not None else feld.ich[1]
@@ -784,6 +1089,17 @@ def _bewerten(erg: Ergebnis, feld: Feld, splash: float, rollen: int | None = Non
         ziel = np.where(nimm, bz, ziel)
         direkt = np.where(nimm, best >= 100.0, False)
         punkte[selbst] = np.minimum(punkte[selbst], -50.0)
+    if teil:
+        _teilung(erg, feld, splash, teil, ax_teil, ay_teil, ok, punkte, ziel, direkt)
+    if hopser:
+        _hopser(erg, feld, ay_teil, ok, punkte, ziel, direkt)
+    if regen and erg.regen_z is not None and len(ziele):
+        _pr = np.where(erg.regen_z >= 0, 72.0 + 9.0 * np.clip(erg.regen_n - 1, 0, 3), 0.0)
+        _nimm = _pr > punkte
+        punkte = np.where(_nimm, _pr, punkte)
+        ziel = np.where(_nimm, erg.regen_z, ziel)
+        direkt = np.where(_nimm, False, direkt)
+        punkte = np.where(erg.regen_ich, np.minimum(punkte, -50.0), punkte)
     if pin_drift != 0.0 and len(ziele):
         fl = ok & ((erg.ende_art == 1) | (erg.ende_art == 2))
         if fl.any():
@@ -939,7 +1255,7 @@ def _bewerten(erg: Ergebnis, feld: Feld, splash: float, rollen: int | None = Non
     ix = erg.ich_x if erg.ich_x is not None else feld.ich[0]
     iy = erg.ich_y if erg.ich_y is not None else feld.ich[1]
     de = np.hypot(erg.ende_x - ix, erg.ende_y - iy)
-    punkte[(de < max(splash * 1.5, 110.0)) | (erg.panzer == 99)] = -50
+    punkte[(de < max(splash * 1.15 + 25.0, 110.0)) | (erg.panzer == 99)] = -50
     if streu:
         punkte[de < 260.0] = -50
     if ring_r > 0:
@@ -980,7 +1296,8 @@ def zielen(feld: Feld, k: Konstanten, wind: float, splash: float = 70.0, zeit_ma
            t_max: float = 0.0, nutzlast: bool = False, ab_nah_r: float = 0.0,
            feuerwerk: float = 0.0, pin_drift: float = 0.0, jet: bool = False,
            buendel45: float = 0.0, scheitel_pflicht: bool = False, t_tanz: float = 0.0,
-           oben_frei: bool = False, treff_r: float = 0.0) -> Plan | None:
+           oben_frei: bool = False, treff_r: float = 0.0, mitte: bool = True,
+           regen: bool = False, teil: tuple = (), hopser: bool = False, salve_drift: float = 0.0, feger: bool = False, zufall: bool = False, sterne: int = 0) -> Plan | None:
     """Grob-Raster (2° x 2) -> beste Bereiche fein nachrechnen. Wählt den robustesten Treffer.
     faecher: Kugeln einer Mehrfach-Waffe als (Winkel-Versatz °, Stärke-Faktor); erste = Mitte."""
     t0 = time.time()
@@ -989,24 +1306,34 @@ def zielen(feld: Feld, k: Konstanten, wind: float, splash: float = 70.0, zeit_ma
                                    durch_boden=durch_boden, geld_px=geld_px,
                                    boden_hops=boden_hops, hop_splash=hop_splash, hop_e=hop_e,
                                    hop_knall=hop_knall, hop_rand=hop_rand,
-                                   panzer_aus=(rollen == 2), tunnel=bool(tunnel), treff_r=float(treff_r),
+                                   panzer_aus=(rollen in (2, 3, 4, 5, 6)), tunnel=bool(tunnel), treff_r=float(treff_r), regen=bool(regen),
                                    apex_merken=bool(nutzlast or feuerwerk > 0 or jet or scheitel_pflicht))
     _bewerten = functools.partial(globals()["_bewerten"], t_max=float(t_max), nutzlast=bool(nutzlast),
                                   ab_nah_r=float(ab_nah_r), feuerwerk=float(feuerwerk),
                                   pin_drift=float(pin_drift), jet=bool(jet),
                                   scheitel_pflicht=bool(scheitel_pflicht), t_tanz=float(t_tanz),
-                                  oben_frei=bool(oben_frei))
+                                  oben_frei=bool(oben_frei), regen=bool(regen), teil=tuple(teil or ()), hopser=bool(hopser),
+                                  salve_drift=float(salve_drift), feger=bool(feger), sterne=int(sterne),
+                                  ax_teil=float(wind) * k.k_w * wind_faktor, ay_teil=float(k.g * schwerkraft))
     faecher = tuple(faecher or ())
-    if faecher and tuple(faecher[0]) != (0.0, 1.0):
-        faecher = ((0.0, 1.0),) + tuple(fc for fc in faecher if tuple(fc) != (0.0, 1.0))
+    faecher = tuple((float(fc[0]), float(fc[1]), float(fc[2]) if len(fc) > 2 else 0.0) for fc in faecher)
+    if faecher and faecher[0] != (0.0, 1.0, 0.0):
+        faecher = ((0.0, 1.0, 0.0),) + tuple(fc for fc in faecher if fc != (0.0, 1.0, 0.0))
     _sim1 = simulieren
 
     def _kombi(P, Z, D):
         """Fächer-Wertung je Kandidat aus (F, n)-Werten der einzelnen Kugeln."""
+        if not mitte and P.shape[0] > 1:
+            P, Z, D = P[1:], Z[1:], D[1:]
         tr = P >= 10
         b_ = np.argmax(P, axis=0)
         cols = np.arange(P.shape[1])
         _ant = tr.sum(axis=0) / max(1, P.shape[0])
+        if zufall and P.shape[0] >= 4:
+            _fs = np.array([fc[1] for fc in (faecher if mitte else faecher[1:])])
+            _gw = np.where((_fs >= _fs.max() - 1e-9) | (_fs <= _fs.min() + 1e-9), 0.4, 1.0)
+            b_ = np.argmax(P * _gw[:, None], axis=0)
+            P = np.where(P > 0, P * _gw[:, None], P)
         p_ = P[b_, cols] * (0.5 + 0.5 * _ant) + 15.0 * np.clip(tr.sum(axis=0) - 1, 0, 4)
         p_ = np.where((P < 0).any(axis=0), -50.0, p_)
         return p_, Z[b_, cols], D[b_, cols]
@@ -1018,8 +1345,8 @@ def zielen(feld: Feld, k: Konstanten, wind: float, splash: float = 70.0, zeit_ma
             return (e_,) + tuple(_bewerten(e_, feld, splash, rollen, streu, huepfer, ring_r, sicher_r))
         n_ = len(w_)
         F_ = len(faecher)
-        w2 = np.concatenate([w_ + dw for dw, _ in faecher])
-        s2 = np.clip(np.concatenate([s_ * fs for _, fs in faecher]), 1.0, 100.0)
+        w2 = np.concatenate([w_ + dw for dw, _, _ in faecher])
+        s2 = np.clip(np.concatenate([s_ * fs for _, fs, _ in faecher]), 1.0, 100.0)
         kw2 = {}
         for key, val in kw.items():
             if isinstance(val, np.ndarray) and len(val) == n_:
@@ -1028,6 +1355,11 @@ def zielen(feld: Feld, k: Konstanten, wind: float, splash: float = 70.0, zeit_ma
                 kw2[key] = (np.tile(val[0], F_), np.tile(val[1], F_))
             else:
                 kw2[key] = val
+        if any(dy_ for _, _, dy_ in faecher):
+            _dy = np.repeat([dy_ for _, _, dy_ in faecher], n_)
+            _sxy = kw2.get("start_xy")
+            kw2["start_xy"] = ((_sxy[0], _sxy[1] + _dy) if _sxy is not None else
+                               (np.full(F_ * n_, float(feld.ich[0])), float(feld.ich[1]) + _dy))
         e_ = _sim1(feld, k, w2, s2, wind, **kw2)
         P, Z, D = _bewerten(e_, feld, splash, rollen, streu, huepfer, ring_r, sicher_r)
         p_, z_, d_ = _kombi(P.reshape(F_, n_), Z.reshape(F_, n_), D.reshape(F_, n_))
@@ -1038,15 +1370,19 @@ def zielen(feld: Feld, k: Konstanten, wind: float, splash: float = 70.0, zeit_ma
             mitte[fl.name] = v[:n_] if isinstance(v, np.ndarray) and len(v) == F_ * n_ else v
         return Ergebnis(**mitte), p_, z_, d_
     schritt = 1.0 if gruendlich else 2.0
-    W, S = np.meshgrid(np.arange(9, 172, schritt), np.arange(10, 101, schritt), indexing="ij")
+    _w0, _w1 = (-60, 241) if schwerkraft == 0 and not geld_px else (9, 172)
+    W, S = np.meshgrid(np.arange(_w0, _w1, schritt), np.arange(10, 101, schritt), indexing="ij")
     erg = simulieren(feld, k, W.ravel(), S.ravel(), wind, schwerkraft=schwerkraft, wind_faktor=wind_faktor,
                      schweben_s=schweben_s)
     p, z, d = _bewerten(erg, feld, splash, rollen, streu, huepfer, ring_r, sicher_r)
-    if faecher:
+    if any(dy_ for _, _, dy_ in faecher):
+        _, p, z, d = _sim_bew(W.ravel(), S.ravel(), schwerkraft=schwerkraft, wind_faktor=wind_faktor,
+                              schweben_s=schweben_s)
+    elif faecher:
         P0, Z0, D0 = p.reshape(W.shape), z.reshape(W.shape), d.reshape(W.shape)
         iw, is_ = np.meshgrid(np.arange(W.shape[0]), np.arange(W.shape[1]), indexing="ij")
         Pl, Zl, Dl = [], [], []
-        for dw, fs in faecher:
+        for dw, fs, _ in faecher:
             jw = iw + int(round(dw / schritt))
             js = np.rint((S * fs - 10.0) / schritt).astype(int)
             gueltig = (jw >= 0) & (jw < W.shape[0]) & (js >= 0) & (js < W.shape[1])
@@ -1245,7 +1581,7 @@ def sicherer_schuss(feld: Feld, k: Konstanten, wind: float, schwerkraft: float =
 
 
 def naher_versuch(feld: Feld, k: Konstanten, wind: float, schwerkraft: float = 1.0,
-                  wind_faktor: float = 1.0, rollen=None) -> tuple[float, float, float, int] | None:
+                  wind_faktor: float = 1.0, rollen=None, salve_drift: float = 0.0) -> tuple[float, float, float, int] | None:
     """(36 Pflichtschüsse nach p383 mit sicherem Notschuss „weit weg von mir“ brachten Ø 0,9 XP): kein
     Treffer-Plan -> Bahn (mit Bande, wenn Pflicht), deren Ende einem Gegner am nächsten kommt; die Nachbarbahnen zählen
     mit (Streuung). Nie < 150 px bei mir. Liefert (Winkel, Stärke, Abstand px, Ziel-Index) oder None."""
@@ -1254,9 +1590,13 @@ def naher_versuch(feld: Feld, k: Konstanten, wind: float, schwerkraft: float = 1
     zl = np.array(feld.ziele, np.float64).reshape(-1, 2)
 
     def _abst(Wf, Sf, **kw):
-        e = simulieren(feld, k, Wf, Sf, wind, schwerkraft=schwerkraft, wind_faktor=wind_faktor, panzer_aus=(rollen == 2), **kw)
+        if rollen == 2:
+            kw.update(boden_hops=4, hop_e=0.29, hop_knall=False)
+        e = simulieren(feld, k, Wf, Sf, wind, schwerkraft=schwerkraft, wind_faktor=wind_faktor, panzer_aus=(rollen in (2, 4, 5, 6)), **kw)
         if rollen is not None:
-            _rollen(e, feld, rollen)
+            _rollen(e, feld, 3 if rollen == 2 else rollen)
+            if rollen == 2:
+                _salve_versetzen(e, feld, salve_drift)
         ok = (e.panzer != 99) & ~np.isnan(e.ende_x) & (e.ende_art != 3)
         if PFLICHT_BANDE:
             ok &= e.abpraller > 0

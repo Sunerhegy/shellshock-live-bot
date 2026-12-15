@@ -421,7 +421,7 @@ potion0	Small Potion	Small Potion	0x0
 potion1	Medium Potion	Medium Potion	0x0
 potion2	Large Potion	Large Potion	0x0
 potion3	Huge Potion	Huge Potion	0x0
-sunflower0	Sunflower	Sunflower	0x0
+sunflower0	Sunflower	Sonnenblume	0x0
 sunflower1	Helianthus	Helianthus	0x0
 taser0	Taser	Taser	0x0
 taser1	Heavy Taser	Heavy Taser	0x0
@@ -436,3 +436,6 @@ oddball0	Oddball	Oddball	0x0
 oddball1	Oddbomb	Oddbomb	0x0
 drone0	Drone	Drohne	-
 drone1	Heavy Drone	Heavy Drone	-
+dreidbombe0	3D-Bomb	3D-Bombe	0x0
+dreidbombe1	2x3D	2 x 3D-Bombe	0x0
+dreidbombe2	3x3D	3 x 3D-Bombe	0x0

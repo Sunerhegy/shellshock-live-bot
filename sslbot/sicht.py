@@ -377,12 +377,26 @@ def _lauf_dunkel_ueber_hell(lumv: np.ndarray, x: int, st_, en_, i: int) -> bool:
     return False
 
 
-def boden(rgb: np.ndarray, hud_y: int, frei=None) -> np.ndarray:
-    """y der Bodenoberfläche je Spalte (nan = kein Boden)."""
+HELLKARTE, HELL_FAKTOR = 170.0, 0.48
+
+
+def boden(rgb: np.ndarray, hud_y: int, frei=None, mind: float = 0.0) -> np.ndarray:
+    """y der Bodenoberfläche je Spalte (nan = kein Boden).
+    p418 (Eiskarte 065713): mind = Mindest-Schwelle für helle Karten. Dort galt der Himmel dicht über dem Boden und im
+    Zielkreis als Boden (Linie 20-40 px zu hoch, Zielkegel als Wand neben mir) -> zweiter Durchgang mit 0,48 x Helligkeit.
+    p418b: die Kartenart gilt 3 min weiter, dann reicht ein Durchgang (spart ~0,7 s je Bild)."""
+    merk = getattr(boden, "merk", None)
+    if mind <= 0 and merk and time.time() - merk[0] < 180.0:
+        eins = boden(rgb, hud_y, frei, mind=merk[1])
+        if boden.ober > HELLKARTE - 8.0:
+            boden.merk = (time.time(), HELL_FAKTOR * boden.ober)
+            boden.hellkarte = True
+            return eins
+        boden.merk = None
     h, w = rgb.shape[:2]
     lum = (0.3 * rgb[..., 0] + 0.59 * rgb[..., 1] + 0.11 * rgb[..., 2])[:hud_y]
     unten = lum[int(hud_y * 0.45):]
-    schwelle = max(SCHWELLE_MIN, float(np.percentile(unten, 35)) * 0.65)
+    schwelle = max(SCHWELLE_MIN, float(np.percentile(unten, 35)) * 0.65, mind)
     hell = lum > schwelle
     a = rgb[:hud_y].astype(np.float32)
     t = np.median(a[hud_y - 140:hud_y - 15:2, ::8].reshape(-1, 3), axis=0)
@@ -396,6 +410,8 @@ def boden(rgb: np.ndarray, hud_y: int, frei=None) -> np.ndarray:
             cos_c = (c @ tc) / (cn * np.linalg.norm(tc) + 1e-6)
             mag = (a[..., 0] - a[..., 1] > 30) & (a[..., 2] - a[..., 1] > 30)
             hell &= ~((cn > 30) & (cos_c < 0.3) & mag)
+    if mind > 0:
+        hell |= (lum > 1.45 * mind) & (np.abs(a[..., 0] - a[..., 2]) < 60) & (a[..., 1] > 0.68 * a.max(axis=2))
     for (fx, fy, fr) in (frei or []):
         y0, y1 = int(max(0, fy - fr - 25)), int(min(hud_y, fy + fr + 25))
         x0, x1 = int(max(0, fx - fr - 25)), int(min(w, fx + fr + 25))
@@ -473,6 +489,17 @@ def boden(rgb: np.ndarray, hud_y: int, frei=None) -> np.ndarray:
     mn = np.lib.stride_tricks.sliding_window_view(np.pad(mx, 4, mode="edge"), 9).min(axis=1)
     sel = ~np.isnan(out) & (mn - out > 15)
     out[sel] = mn[sel]
+    v_ = [float(lum[int(out[x]) + 15:int(out[x]) + 45, x].mean()) for x in range(0, w, 8)
+          if not np.isnan(out[x]) and out[x] < hud_y - 55]
+    ober = float(np.median(v_)) if len(v_) > 20 else 0.0
+    boden.ober = ober
+    if mind <= 0:
+        boden.hellkarte = False
+        if ober > HELLKARTE:
+            zwei = boden(rgb, hud_y, frei, mind=HELL_FAKTOR * ober)
+            boden.merk = (time.time(), HELL_FAKTOR * ober)
+            boden.hellkarte = True
+            return zwei
     return out
 
 
@@ -522,6 +549,93 @@ def striche_ohne_zielkegel(rgb: np.ndarray, striche, panzer_liste):
                 continue
         out.append(s)
     return out
+
+
+def boden_schaerfen(bl: np.ndarray, rgb: np.ndarray, hud_y: int) -> np.ndarray:
+    """(13.12. Waffentraining): Die Linie lag auf leuchtenden Karten 4–14 px ÜBER der Oberfläche (der Lichtsaum liegt
+    schon über der Schwelle). Flache Schüsse endeten im Modell am eigenen Rohr bzw. ~30 px zu früh. Jetzt je Spalte auf den
+    stärksten Helligkeitssprung bis 24 px darunter setzen; nie nach oben, nur bei deutlichem Sprung."""
+    if bl is None:
+        return bl
+    ok = ~np.isnan(bl) & (bl > 30) & (bl < hud_y - 60)
+    xs = np.nonzero(ok)[0]
+    if not len(xs):
+        return bl
+    a = rgb[:hud_y].astype(np.float32)
+    lum = 0.3 * a[..., 0] + 0.59 * a[..., 1] + 0.11 * a[..., 2]
+    y = bl[xs].astype(int)
+    o = np.arange(-6, 42)
+    P = cv2.blur(lum[np.clip(y[:, None] + o[None, :], 0, hud_y - 1), xs[:, None]], (1, 5))
+    innen, aussen = np.median(P[:, 34:], axis=1), P[:, :3].mean(axis=1)
+    G = P[:, 3:31] - P[:, 0:28]
+    k = G.argmax(axis=1)
+    s = G[np.arange(len(xs)), k]
+    neu = y + o[0] + k + 2
+    gut = (s >= 14) & (s >= 0.22 * np.maximum(innen - aussen, 30)) & (neu > y) & (neu - y <= 24)
+    out = bl.copy()
+    out[xs[gut]] = neu[gut]
+    m = np.nanmedian(np.lib.stride_tricks.sliding_window_view(np.pad(out, 3, mode="edge"), 7), axis=1)
+    return np.where(ok & ~np.isnan(m), np.maximum(m, bl), bl)
+
+
+def boden_ohne_zielkegel(bl: np.ndarray, rgb: np.ndarray, panzer_liste) -> np.ndarray:
+    """(13.12. Feuerbomben 065713): Der eigene Zielkegel galt als 160 px hohe Wand neben mir („Kein Bandenschuss
+    möglich“ trotz Ring und Strich) – im aufgehellten Zielkreis liegt auch der Himmel über der Schwelle, Kegel, Himmel und
+    Boden waren EIN fester Lauf. Kegel = heller Lauf, der von meinem Panzer aus auf einer Geraden liegt, darunter ein
+    dunkler Streifen Himmel und erst dann Boden -> Boden darunter nehmen."""
+    ich = next((p for p in panzer_liste if p.eigen), None)
+    if ich is None or bl is None:
+        return bl
+    H, W = rgb.shape[:2]
+    px, py = float(ich.x), float(ich.y)
+    xa, xb = max(0, int(px - 290)), min(W, int(px + 291))
+    teil = rgb[:, xa:xb].astype(np.float32)
+    lumv = cv2.blur(0.3 * teil[..., 0] + 0.59 * teil[..., 1] + 0.11 * teil[..., 2], (1, 5))
+    fund = []
+    for x in range(xa, xb):
+        y0 = bl[x]
+        if np.isnan(y0) or y0 > py - 25 or y0 < 30 or abs(x - px) <= 12:
+            continue
+        y0 = int(y0)
+        seg = lumv[y0:min(H, int(py) + 160), x - xa]
+        if len(seg) < 60:
+            continue
+        himmel = float(lumv[y0 - 22:y0 - 9, x - xa].mean())
+        hell = float(np.median(seg[5:17]))
+        if hell - himmel < 45:
+            continue
+        dunkel = (seg < himmel + 0.4 * (hell - himmel)).astype(np.int8)
+        d = np.diff(np.r_[0, dunkel, 0])
+        a_, e_ = np.flatnonzero(d == 1), np.flatnonzero(d == -1)
+        g = [(a, e) for a, e in zip(a_, e_) if e - a >= 10 and a >= 8]
+        if not g or g[0][0] > 190:
+            continue
+        a, e = g[0]
+        if y0 + e > py + 25:
+            continue
+        if e >= len(seg) - 20 or seg[e:e + 25].mean() < himmel + 0.5 * (hell - himmel):
+            continue
+        fund.append((x, y0 + int(e), math.degrees(math.atan2(py - (y0 + a / 2.0), x - px))))
+    if len(fund) < 10:
+        return bl
+    wi = np.array([f[2] for f in fund])
+    th = float(np.median(wi))
+    ok = np.abs(wi - th) < 6.0
+    if ok.sum() < 10 or ok.mean() < 0.6:
+        return bl
+    neu = bl.copy()
+    for (x, y, _), gut in zip(fund, ok):
+        if gut:
+            neu[x] = float(y)
+    xs = np.arange(xa, xb)
+    with np.errstate(invalid="ignore"):
+        w_ = np.degrees(np.arctan2(py - neu[xs], xs - px))
+        rest = (np.abs(w_ - th) < 7.0) & (neu[xs] < py - 20) & (np.abs(xs - px) < 70) & (np.abs(xs - px) > 12)
+    gute = ~rest & ~np.isnan(neu[xs])
+    if rest.any() and gute.sum() > 2:
+        lin = np.interp(xs[rest], xs[gute], neu[xs[gute]])
+        neu[xs[rest]] = np.maximum(neu[xs[rest]], lin)
+    return neu
 
 
 def boden_bei_panzern(bl: np.ndarray, panzer_liste, fz: np.ndarray | None) -> np.ndarray:
@@ -1242,6 +1356,8 @@ def auswerten(rgb: np.ndarray, eigener_name: str = "", mit_feld: bool = True) ->
             pass
         try:
             lage.boden = boden_bei_panzern(lage.boden, lage.panzer, getattr(boden, "letzte_fz", None))
+            if getattr(boden, "hellkarte", False):
+                lage.boden = boden_ohne_zielkegel(lage.boden, rgb, lage.panzer)
             lage.boden = boden_spitzen_glatten(lage.boden, panzer_x=[p.x for p in lage.panzer],
                                                ringe=lage.kreise)
         except Exception:
@@ -1257,6 +1373,10 @@ def auswerten(rgb: np.ndarray, eigener_name: str = "", mit_feld: bool = True) ->
             lage.boden_kisten = boden_kisten(rgb, hud_y, lage.panzer)
         except Exception:
             lage.boden_kisten = []
+        try:
+            lage.boden = boden_schaerfen(lage.boden, rgb, hud_y)
+        except Exception:
+            pass
     return lage
 
 

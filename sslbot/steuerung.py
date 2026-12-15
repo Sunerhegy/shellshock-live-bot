@@ -229,7 +229,7 @@ class Steuerung:
         """winkel im Bot-Maß (0° rechts, 90° oben, 180° links)."""
         if not ich:
             return False
-        winkel = float(np.clip(round(winkel), 0, 180))
+        winkel = float(np.clip(round(winkel), -75, 255))
         staerke = float(np.clip(round(staerke), 1, 100))
         spur = self.letzte_spur = []
         erwartet = getattr(self, "letzter_winkel", None)
@@ -388,7 +388,7 @@ class Steuerung:
         from collections import Counter
         if not ich:
             return "kein Panzer"
-        winkel = float(np.clip(round(winkel), 0, 180))
+        winkel = float(np.clip(round(winkel), -75, 255))
         staerke = float(np.clip(round(staerke), 1, 100))
         korr = 0
         les = []
