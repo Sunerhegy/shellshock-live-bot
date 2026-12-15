@@ -321,8 +321,6 @@ class Schnell:
         if self.ich is None or self.geg is None:
             _, ich, geg = self._plaetze(b0)
             self._merken(ich, geg)
-        if self._karten(b0):
-            r.f.klick(805, 1245, warten=0.04)
         vor = self.ich
         fahrt = self._fahren(b0, hoechstens=1.4)
         time.sleep(max(0.15 if fahrt > 0 else 0.0, HINDERNIS_S - (time.time() - t0)))
@@ -409,6 +407,10 @@ class Schnell:
             self._abrechnen()
             r.log("info", "item", f"Overcharge statt {lage.waffe or '?'} ({art}) – nächster Schuss +25 % Schaden")
             return
+        b4 = r.f.bild()
+        if b4 is not None and self._karten(b4):
+            r.f.klick(805, 1245, warten=0.04)
+            time.sleep(0.15)
         t2 = time.time()
         r.st.einstellen(r.st.bot_zu_spiel(wi), st, ich, versuche=1, bis=time.time() + 0.8)
         t_ein = time.time() - t2

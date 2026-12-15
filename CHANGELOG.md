@@ -13,9 +13,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ### Changed
 - Duel mode evaluates the picture after driving, because terrain, wind, bounce objects and portals still change during the first half second of a turn.
+- Duel lobby is set up in about 5 to 13 seconds instead of more than a minute. The bot clicks known button positions and waits for the menu instead of using fixed pauses.
+- Duel mode waits 10 minutes in its own empty lobby before it looks for another matching lobby.
 
 ### Fixed
 - The 3x speed button was only found on the red (defeat) result screen. It is now also pressed after a win.
+- If a round starts while the lobby is still being set up, the bot stops changing settings and plays.
+- An open weapon list no longer swallows the aiming click in duel mode.
+- A wind of exactly 100 was read as 0 in all modes.
 
 ## [1.3.0] - 2026-12-15
 

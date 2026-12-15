@@ -1209,7 +1209,7 @@ def wind_lesen(rgb: np.ndarray, lernen: bool = True) -> int | None:
     if lernen:
         for z, g in neu:
             _vorlage_merken(z, g)
-    wert = int(text)
+    wert = 100 if text == "00" else int(text)
     links = rechts = 0
     for j in range(1, n):
         if j == i or st[j][4] < 40:

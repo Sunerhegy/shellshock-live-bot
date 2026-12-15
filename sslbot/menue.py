@@ -164,11 +164,12 @@ class Menue:
                 self.f.taste("enter")
                 time.sleep(3)
             elif z == "hauptmenue":
-                if not self.klick_text("MEHRSPIELER", warten=2):
+                if not self.klick_text("MEHRSPIELER", warten=0.9):
                     self.f.klick(305, 842)
                     time.sleep(2)
             elif z == "mehrspieler":
-                self.klick_text("SPIEL ERSTELLEN", warten=6)
+                self.klick_text("SPIEL ERSTELLEN", warten=0.8)
+                self._bis(lambda: self.jetzt()[0] not in ("mehrspieler", "unbekannt"), 7.0)
             elif z == "kartenwahl":
                 self.klick_text("GENERIERT", warten=1.5)
             elif z == "lobby":
@@ -257,6 +258,8 @@ class Menue:
     def setze(self, idx: int, label: str, wert: str) -> bool:
         y = int(self.ZEILE_Y0 + idx * self.ZEILE_DY)
         for _ in range(2):
+            if self.im_spiel_hud():
+                return False
             liste = self.KNOEPFE.get(label)
             offen = bool(liste) and (len(self._knoepfe(y + 33)) == len(liste) or self._auswahl_offen(y + 33))
             if not offen:
@@ -351,6 +354,73 @@ class Menue:
                 pass
             return True
 
+    def im_spiel_hud(self) -> bool:
+        """blauer WAFFEN-Knopf unten = Runde läuft (schnell, ohne OCR)."""
+        from .schnell import Schnell
+        img = self.f.bild()
+        return img is not None and Schnell.hud_da(img)
+
+    REIHEN = {"LP": {6: ["100", "200", "300", "400", "500", "600"]}, "Wind": {3: ["Keine", "Niedrig", "Mittel"]},
+              "Obstacles": {3: ["Keine", "Niedrig", "Mittel"]}, "Schussart": {3: ["Einzel", "Team", "Alle"]},
+              "Zugdauer": {5: ["20", "30", "40", "50", "60"]}, "Starting Weapons": {4: ["1", "10", "15", "30"]}}
+
+    def _bis(self, pruefe, hoechstens: float = 0.8):
+        t = time.time()
+        while True:
+            w = pruefe()
+            if w or time.time() - t > hoechstens:
+                return w
+            time.sleep(0.04)
+
+    def setze_schnell(self, idx: int, label: str, wert: str) -> bool:
+        """(„du warst so langsam, dass dich das Spiel automatisch gekickt hat“): ~0,7 s je Zeile statt 5 s.
+        Die Auswahl ist nach 0,15 s offen (gemessen) -> auf die Knöpfe warten statt feste Pausen, Positionen statt OCR."""
+        reihen = self.REIHEN.get(label)
+        if not reihen:
+            return False
+        y = int(self.ZEILE_Y0 + idx * self.ZEILE_DY)
+        self.f.klick(1480, y, warten=0.04)
+        kn = self._bis(lambda: self._knoepfe(y + 33) if len(self._knoepfe(y + 33)) in reihen else None)
+        if not kn:
+            return False
+        lst = reihen[len(kn)]
+        if wert in lst:
+            a_, b_ = kn[lst.index(wert)]
+            self.f.klick((a_ + b_) // 2, y + 33, warten=0.04)
+        elif wert == "Hoch":
+            self.f.klick((kn[-1][0] + kn[-1][1]) // 2, y + 66 if y + 66 < 1170 else 1193, warten=0.06)
+        else:
+            return False
+        self._bis(lambda: len(self._knoepfe(y + 33)) < 2)
+        return True
+
+    @staticmethod
+    def _passt(label: str, ist, soll: str, streng: bool = True) -> bool:
+        if ist is None:
+            return False
+        if label == "Obstacles" and not streng and ocr.normal(ist) == "mittel":
+            return True
+        return ocr.normal(ist) == ocr.normal(soll)
+
+    def einrichten_schnell(self, einstellungen) -> bool:
+        """Alle abweichenden Zeilen in einem Durchgang setzen, dann einmal alles nachlesen."""
+        t0 = time.time()
+        for durchgang in range(3):
+            self.auswahl_zu()
+            ist = self.werte(len(einstellungen))
+            falsch = [(i, l, soll, ist[i]) for i, (l, _nr, soll) in enumerate(einstellungen)
+                      if not self._passt(l, ist[i], soll, streng=durchgang == 0)]
+            if not falsch:
+                self.log(f"Lobby eingestellt in {time.time() - t0:.1f} s (schnell)")
+                return True
+            for i, label, soll, wert in falsch:
+                if self.im_spiel_hud():
+                    return False
+                if wert is not None and not self.setze_schnell(i, label, soll):
+                    self.log(f"Lobby schnell: {label} {wert} -> {soll} ging nicht")
+            time.sleep(0.2)
+        return False
+
     def einrichten(self, name: str, einstellungen) -> bool:
         _, z = self.lesen((600, 120, 900, 110))
         import re as _re
@@ -360,14 +430,19 @@ class Menue:
         _, zk = self.lesen((1210, 320, 550, 100))
         if not ocr.finde(zk, "GENERIERTE"):
             self.karte_generiert()
+        if "3,42" in name and self.einrichten_schnell(einstellungen):
+            return True
         for durchgang in range(4):
+            if self.im_spiel_hud():
+                self.log("Runde läuft schon – Lobby-Einstellungen abgebrochen")
+                return False
             self._maus_weg()
             self.auswahl_zu()
             ist = self.werte(len(einstellungen))
             falsch = [(i, l, soll, ist[i]) for i, (l, _nr, soll) in enumerate(einstellungen)
-                      if ist[i] is None or ocr.normal(ist[i]) != ocr.normal(soll)]
+                      if not self._passt(l, ist[i], soll, streng=False)]
             if not falsch:
-                if self._multiplikator_messen(einstellungen):
+                if "3,42" not in name and self._multiplikator_messen(einstellungen):
                     continue
                 return True
             for i, label, soll, wert in falsch:
@@ -378,10 +453,11 @@ class Menue:
                 break
             else:
                 for i, label, soll, wert in falsch:
-                    self.setze(i, label, soll)
+                    if not self.im_spiel_hud():
+                        self.setze(i, label, soll)
         ist = self.werte(len(einstellungen))
         rest = [(l, ist[i], soll) for i, (l, _nr, soll) in enumerate(einstellungen)
-                if (ist[i] is not None and ocr.normal(ist[i]) != ocr.normal(soll))
+                if (ist[i] is not None and not self._passt(l, ist[i], soll, streng=False))
                 or (ist[i] is None and l in ("Ranked", "Zahnräder wetten"))]
         if rest:
             self.log("Lobby noch nicht richtig eingestellt: " + ", ".join(f"{l} {w} statt {so}" for l, w, so in rest))

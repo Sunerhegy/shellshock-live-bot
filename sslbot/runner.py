@@ -559,6 +559,8 @@ class Runner:
         if not self.lobby_ok:
             self.link.update(activity="Lobby einstellen")
             if not self.m.einrichten(name, self.einstellungen()):
+                if self.m.im_spiel_hud():
+                    return
                 if self.m.ich_bereit():
                     self.m.bereit_druecken()
                     self.log("warn", "lobby", "Einstellungen stimmen noch nicht – Bereit zurückgenommen")
@@ -617,7 +619,7 @@ class Runner:
             if len(belegt) <= 1:
                 self._leer_seit = getattr(self, "_leer_seit", None) or jetzt
                 if not getattr(self, "_leer_zufall", None):
-                    self._leer_zufall = 35.0 + 50.0 * float(np.random.rand())
+                    self._leer_zufall = 600.0 + 60.0 * float(np.random.rand())
                 if jetzt - self._leer_seit > (self._leer_zufall if self.schnell_an() else float(self.e("lobby.leer_s", 60))) \
                         and jetzt - getattr(self, "_beitr_t", 0) > (45 if self.schnell_an() else 180):
                     self._leer_zufall = None
