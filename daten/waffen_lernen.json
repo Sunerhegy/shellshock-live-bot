@@ -1,13 +1,13 @@
 {
  "frog2": {
-  "schuesse": 32,
-  "treffer": 28,
-  "xp": 275
+  "schuesse": 33,
+  "treffer": 29,
+  "xp": 285
  },
  "geo0": {
-  "schuesse": 15,
-  "treffer": 10,
-  "xp": 109
+  "schuesse": 16,
+  "treffer": 11,
+  "xp": 117
  },
  "tangent0": {
   "schuesse": 30,
@@ -45,7 +45,7 @@
   "xp": 97
  },
  "yinyang1": {
-  "schuesse": 39,
+  "schuesse": 40,
   "treffer": 21,
   "xp": 167
  },
@@ -55,9 +55,9 @@
   "xp": 40
  },
  "area1": {
-  "schuesse": 46,
-  "treffer": 34,
-  "xp": 424
+  "schuesse": 47,
+  "treffer": 35,
+  "xp": 432
  },
  "pinpoint1": {
   "schuesse": 13,
@@ -95,9 +95,9 @@
   "xp": 124
  },
  "ghost1": {
-  "schuesse": 50,
-  "treffer": 46,
-  "xp": 409
+  "schuesse": 52,
+  "treffer": 48,
+  "xp": 420
  },
  "fire0": {
   "schuesse": 21,
@@ -115,14 +115,14 @@
   "xp": 228
  },
  "sprout0": {
-  "schuesse": 23,
-  "treffer": 19,
-  "xp": 192
+  "schuesse": 25,
+  "treffer": 21,
+  "xp": 204
  },
  "moons1": {
-  "schuesse": 43,
-  "treffer": 20,
-  "xp": 197
+  "schuesse": 44,
+  "treffer": 21,
+  "xp": 201
  },
  "fleet0": {
   "schuesse": 16,
@@ -130,9 +130,9 @@
   "xp": 83
  },
  "strobe1": {
-  "schuesse": 30,
-  "treffer": 22,
-  "xp": 346
+  "schuesse": 31,
+  "treffer": 23,
+  "xp": 352
  },
  "flower1": {
   "schuesse": 40,
@@ -140,14 +140,14 @@
   "xp": 330
  },
  "boomerang0": {
-  "schuesse": 36,
-  "treffer": 19,
-  "xp": 233
+  "schuesse": 37,
+  "treffer": 20,
+  "xp": 241
  },
  "ringer1": {
-  "schuesse": 21,
-  "treffer": 17,
-  "xp": 186
+  "schuesse": 22,
+  "treffer": 18,
+  "xp": 191
  },
  "static0": {
   "schuesse": 15,
@@ -165,7 +165,7 @@
   "xp": 121
  },
  "dig0": {
-  "schuesse": 14,
+  "schuesse": 15,
   "treffer": 11,
   "xp": 107
  },
@@ -190,12 +190,12 @@
   "xp": 48
  },
  "multiball2": {
-  "schuesse": 28,
-  "treffer": 21,
-  "xp": 162
+  "schuesse": 29,
+  "treffer": 22,
+  "xp": 165
  },
  "minion1": {
-  "schuesse": 35,
+  "schuesse": 36,
   "treffer": 27,
   "xp": 225
  },
@@ -225,9 +225,9 @@
   "xp": 77
  },
  "ringer2": {
-  "schuesse": 36,
-  "treffer": 24,
-  "xp": 347
+  "schuesse": 37,
+  "treffer": 25,
+  "xp": 356
  },
  "frog1": {
   "schuesse": 24,
@@ -240,7 +240,7 @@
   "xp": 95
  },
  "pinpoint2": {
-  "schuesse": 15,
+  "schuesse": 16,
   "treffer": 2,
   "xp": 39
  },
@@ -250,7 +250,7 @@
   "xp": 76
  },
  "sync1": {
-  "schuesse": 40,
+  "schuesse": 41,
   "treffer": 30,
   "xp": 247
  },
@@ -265,9 +265,9 @@
   "xp": 134
  },
  "air1": {
-  "schuesse": 20,
-  "treffer": 10,
-  "xp": 118
+  "schuesse": 21,
+  "treffer": 11,
+  "xp": 122
  },
  "asteroid2": {
   "schuesse": 18,
@@ -285,9 +285,9 @@
   "xp": 50
  },
  "portal0": {
-  "schuesse": 25,
-  "treffer": 15,
-  "xp": 149
+  "schuesse": 27,
+  "treffer": 17,
+  "xp": 159
  },
  "spider0": {
   "schuesse": 16,
@@ -300,9 +300,9 @@
   "xp": 115
  },
  "chicken0": {
-  "schuesse": 12,
-  "treffer": 5,
-  "xp": 46
+  "schuesse": 13,
+  "treffer": 6,
+  "xp": 69
  },
  "hive0": {
   "schuesse": 17,
@@ -310,12 +310,12 @@
   "xp": 169
  },
  "boomerang1": {
-  "schuesse": 46,
-  "treffer": 36,
-  "xp": 416
+  "schuesse": 48,
+  "treffer": 38,
+  "xp": 429
  },
  "twink2": {
-  "schuesse": 29,
+  "schuesse": 30,
   "treffer": 22,
   "xp": 231
  },
@@ -325,9 +325,9 @@
   "xp": 222
  },
  "terra2": {
-  "schuesse": 21,
-  "treffer": 12,
-  "xp": 152
+  "schuesse": 23,
+  "treffer": 14,
+  "xp": 169
  },
  "area0": {
   "schuesse": 12,
@@ -345,7 +345,7 @@
   "xp": 204
  },
  "train1": {
-  "schuesse": 54,
+  "schuesse": 55,
   "treffer": 42,
   "xp": 673
  },
@@ -355,19 +355,19 @@
   "xp": 217
  },
  "satellite0": {
-  "schuesse": 24,
+  "schuesse": 25,
   "treffer": 10,
   "xp": 110
  },
  "chance1": {
-  "schuesse": 40,
-  "treffer": 20,
-  "xp": 252
+  "schuesse": 41,
+  "treffer": 21,
+  "xp": 257
  },
  "blackhole0": {
-  "schuesse": 22,
-  "treffer": 16,
-  "xp": 207
+  "schuesse": 23,
+  "treffer": 17,
+  "xp": 216
  },
  "spike0": {
   "schuesse": 24,
@@ -390,9 +390,9 @@
   "xp": 86
  },
  "waterballoons0": {
-  "schuesse": 16,
-  "treffer": 7,
-  "xp": 57
+  "schuesse": 17,
+  "treffer": 8,
+  "xp": 60
  },
  "sawblade0": {
   "schuesse": 24,
@@ -410,14 +410,14 @@
   "xp": 277
  },
  "fire2": {
-  "schuesse": 24,
-  "treffer": 12,
-  "xp": 87
+  "schuesse": 25,
+  "treffer": 13,
+  "xp": 89
  },
  "sawblade1": {
-  "schuesse": 24,
-  "treffer": 14,
-  "xp": 195
+  "schuesse": 25,
+  "treffer": 15,
+  "xp": 204
  },
  "quicksand1": {
   "schuesse": 31,
@@ -480,9 +480,9 @@
   "xp": 179
  },
  "rock2": {
-  "schuesse": 39,
-  "treffer": 27,
-  "xp": 506
+  "schuesse": 40,
+  "treffer": 28,
+  "xp": 523
  },
  "horizon0": {
   "schuesse": 22,
@@ -490,19 +490,19 @@
   "xp": 165
  },
  "arrow0": {
-  "schuesse": 24,
-  "treffer": 9,
-  "xp": 132
+  "schuesse": 25,
+  "treffer": 10,
+  "xp": 148
  },
  "moons0": {
-  "schuesse": 28,
-  "treffer": 13,
-  "xp": 140
+  "schuesse": 29,
+  "treffer": 14,
+  "xp": 141
  },
  "cactus1": {
-  "schuesse": 36,
-  "treffer": 29,
-  "xp": 335
+  "schuesse": 37,
+  "treffer": 30,
+  "xp": 339
  },
  "spike1": {
   "schuesse": 57,
@@ -520,7 +520,7 @@
   "xp": 228
  },
  "break2": {
-  "schuesse": 28,
+  "schuesse": 30,
   "treffer": 21,
   "xp": 269
  },
@@ -535,9 +535,9 @@
   "xp": 212
  },
  "bound1": {
-  "schuesse": 16,
-  "treffer": 12,
-  "xp": 106
+  "schuesse": 17,
+  "treffer": 13,
+  "xp": 112
  },
  "quicksand0": {
   "schuesse": 42,
@@ -545,9 +545,9 @@
   "xp": 334
  },
  "popcorn1": {
-  "schuesse": 24,
-  "treffer": 12,
-  "xp": 152
+  "schuesse": 26,
+  "treffer": 14,
+  "xp": 166
  },
  "tunnel1": {
   "schuesse": 12,
@@ -560,7 +560,7 @@
   "xp": 344
  },
  "rock0": {
-  "schuesse": 22,
+  "schuesse": 23,
   "treffer": 13,
   "xp": 126
  },
@@ -570,7 +570,7 @@
   "xp": 292
  },
  "cat3": {
-  "schuesse": 10,
+  "schuesse": 11,
   "treffer": 2,
   "xp": 30
  },
@@ -595,7 +595,7 @@
   "xp": 51
  },
  "strobe2": {
-  "schuesse": 36,
+  "schuesse": 37,
   "treffer": 33,
   "xp": 478
  },
@@ -605,19 +605,19 @@
   "xp": 156
  },
  "shot3": {
-  "schuesse": 22,
-  "treffer": 20,
-  "xp": 225
+  "schuesse": 23,
+  "treffer": 21,
+  "xp": 229
  },
  "palm2": {
-  "schuesse": 31,
+  "schuesse": 32,
   "treffer": 23,
   "xp": 231
  },
  "needle0": {
-  "schuesse": 23,
-  "treffer": 14,
-  "xp": 132
+  "schuesse": 25,
+  "treffer": 16,
+  "xp": 145
  },
  "jam2": {
   "schuesse": 23,
@@ -625,7 +625,7 @@
   "xp": 151
  },
  "spotter2": {
-  "schuesse": 41,
+  "schuesse": 42,
   "treffer": 28,
   "xp": 400
  },
@@ -675,14 +675,14 @@
   "xp": 176
  },
  "shadow2": {
-  "schuesse": 33,
+  "schuesse": 34,
   "treffer": 17,
   "xp": 252
  },
  "travel1": {
-  "schuesse": 45,
-  "treffer": 35,
-  "xp": 558
+  "schuesse": 46,
+  "treffer": 36,
+  "xp": 571
  },
  "banana0": {
   "schuesse": 12,
@@ -690,19 +690,19 @@
   "xp": 51
  },
  "drill1": {
-  "schuesse": 43,
+  "schuesse": 44,
   "treffer": 28,
   "xp": 330
  },
  "x1": {
-  "schuesse": 33,
-  "treffer": 26,
-  "xp": 193
+  "schuesse": 36,
+  "treffer": 28,
+  "xp": 198
  },
  "jump0": {
-  "schuesse": 19,
-  "treffer": 9,
-  "xp": 89
+  "schuesse": 20,
+  "treffer": 10,
+  "xp": 98
  },
  "penetrate1": {
   "schuesse": 33,
@@ -770,7 +770,7 @@
   "xp": 52
  },
  "storm1": {
-  "schuesse": 8,
+  "schuesse": 9,
   "treffer": 6,
   "xp": 76
  },
@@ -790,9 +790,9 @@
   "xp": 150
  },
  "multiball1": {
-  "schuesse": 21,
-  "treffer": 14,
-  "xp": 137
+  "schuesse": 22,
+  "treffer": 15,
+  "xp": 145
  },
  "sunburst1": {
   "schuesse": 34,
@@ -800,9 +800,9 @@
   "xp": 283
  },
  "rapid2": {
-  "schuesse": 25,
-  "treffer": 22,
-  "xp": 212
+  "schuesse": 26,
+  "treffer": 23,
+  "xp": 213
  },
  "napalm0": {
   "schuesse": 24,
@@ -810,12 +810,12 @@
   "xp": 197
  },
  "witch2": {
-  "schuesse": 32,
-  "treffer": 20,
-  "xp": 228
+  "schuesse": 33,
+  "treffer": 21,
+  "xp": 231
  },
  "dropper1": {
-  "schuesse": 38,
+  "schuesse": 39,
   "treffer": 28,
   "xp": 277
  },
@@ -825,9 +825,9 @@
   "xp": 302
  },
  "turret0": {
-  "schuesse": 26,
-  "treffer": 20,
-  "xp": 257
+  "schuesse": 28,
+  "treffer": 22,
+  "xp": 275
  },
  "ghost0": {
   "schuesse": 41,
@@ -835,9 +835,9 @@
   "xp": 357
  },
  "bfg0": {
-  "schuesse": 21,
-  "treffer": 5,
-  "xp": 52
+  "schuesse": 23,
+  "treffer": 7,
+  "xp": 60
  },
  "rock1": {
   "schuesse": 20,
@@ -885,9 +885,9 @@
   "xp": 107
  },
  "bulge1": {
-  "schuesse": 42,
-  "treffer": 32,
-  "xp": 312
+  "schuesse": 43,
+  "treffer": 33,
+  "xp": 320
  },
  "terra1": {
   "schuesse": 19,
@@ -935,9 +935,9 @@
   "xp": 160
  },
  "partition1": {
-  "schuesse": 43,
-  "treffer": 32,
-  "xp": 521
+  "schuesse": 44,
+  "treffer": 33,
+  "xp": 528
  },
  "sunburst0": {
   "schuesse": 19,
@@ -945,7 +945,7 @@
   "xp": 79
  },
  "waterballoons1": {
-  "schuesse": 13,
+  "schuesse": 14,
   "treffer": 9,
   "xp": 99
  },
@@ -980,7 +980,7 @@
   "xp": 160
  },
  "spaz2": {
-  "schuesse": 34,
+  "schuesse": 35,
   "treffer": 15,
   "xp": 188
  },
@@ -1025,12 +1025,12 @@
   "xp": 302
  },
  "fish2": {
-  "schuesse": 28,
-  "treffer": 14,
-  "xp": 121
+  "schuesse": 29,
+  "treffer": 15,
+  "xp": 201
  },
  "ping1": {
-  "schuesse": 25,
+  "schuesse": 26,
   "treffer": 13,
   "xp": 113
  },
@@ -1040,9 +1040,9 @@
   "xp": 326
  },
  "static2": {
-  "schuesse": 34,
-  "treffer": 26,
-  "xp": 397
+  "schuesse": 36,
+  "treffer": 27,
+  "xp": 405
  },
  "bulge0": {
   "schuesse": 15,
@@ -1055,14 +1055,14 @@
   "xp": 160
  },
  "wander1": {
-  "schuesse": 13,
+  "schuesse": 14,
   "treffer": 5,
   "xp": 74
  },
  "cluster2": {
-  "schuesse": 22,
-  "treffer": 17,
-  "xp": 186
+  "schuesse": 23,
+  "treffer": 18,
+  "xp": 195
  },
  "rain1": {
   "schuesse": 27,
@@ -1125,9 +1125,9 @@
   "xp": 46
  },
  "madbirds2": {
-  "schuesse": 22,
-  "treffer": 20,
-  "xp": 267
+  "schuesse": 23,
+  "treffer": 21,
+  "xp": 272
  },
  "fountain1": {
   "schuesse": 19,
@@ -1135,9 +1135,9 @@
   "xp": 147
  },
  "snipe2": {
-  "schuesse": 32,
-  "treffer": 16,
-  "xp": 216
+  "schuesse": 34,
+  "treffer": 17,
+  "xp": 229
  },
  "cat0": {
   "schuesse": 11,
@@ -1155,9 +1155,9 @@
   "xp": 61
  },
  "napalm2": {
-  "schuesse": 39,
-  "treffer": 27,
-  "xp": 435
+  "schuesse": 40,
+  "treffer": 28,
+  "xp": 441
  },
  "tunnel0": {
   "schuesse": 9,
@@ -1165,14 +1165,14 @@
   "xp": 57
  },
  "godrays0": {
-  "schuesse": 21,
+  "schuesse": 23,
   "treffer": 15,
   "xp": 206
  },
  "volcano1": {
-  "schuesse": 2,
-  "treffer": 2,
-  "xp": 19
+  "schuesse": 3,
+  "treffer": 3,
+  "xp": 24
  },
  "throwstar1": {
   "schuesse": 19,
@@ -1215,12 +1215,12 @@
   "xp": 119
  },
  "frog0": {
-  "schuesse": 20,
-  "treffer": 18,
-  "xp": 159
+  "schuesse": 21,
+  "treffer": 19,
+  "xp": 162
  },
  "dead0": {
-  "schuesse": 26,
+  "schuesse": 27,
   "treffer": 16,
   "xp": 137
  },
@@ -1230,7 +1230,7 @@
   "xp": 128
  },
  "wander0": {
-  "schuesse": 12,
+  "schuesse": 13,
   "treffer": 3,
   "xp": 35
  },
@@ -1245,9 +1245,9 @@
   "xp": 14
  },
  "nuke0": {
-  "schuesse": 22,
-  "treffer": 20,
-  "xp": 340
+  "schuesse": 23,
+  "treffer": 21,
+  "xp": 353
  },
  "beacon1": {
   "schuesse": 21,
@@ -1260,19 +1260,19 @@
   "xp": 28
  },
  "chance0": {
-  "schuesse": 20,
+  "schuesse": 21,
   "treffer": 9,
   "xp": 49
  },
  "dig2": {
-  "schuesse": 30,
-  "treffer": 23,
-  "xp": 409
+  "schuesse": 32,
+  "treffer": 24,
+  "xp": 420
  },
  "witch1": {
-  "schuesse": 19,
-  "treffer": 9,
-  "xp": 95
+  "schuesse": 20,
+  "treffer": 10,
+  "xp": 108
  },
  "skeet0": {
   "schuesse": 16,
@@ -1310,12 +1310,12 @@
   "xp": 95
  },
  "batterram0": {
-  "schuesse": 12,
+  "schuesse": 13,
   "treffer": 7,
   "xp": 65
  },
  "pinata0": {
-  "schuesse": 13,
+  "schuesse": 14,
   "treffer": 9,
   "xp": 101
  },
@@ -1325,9 +1325,9 @@
   "xp": 283
  },
  "bumper1": {
-  "schuesse": 12,
-  "treffer": 8,
-  "xp": 105
+  "schuesse": 13,
+  "treffer": 9,
+  "xp": 108
  },
  "carpetbomb0": {
   "schuesse": 9,
@@ -1370,9 +1370,9 @@
   "xp": 155
  },
  "fountain0": {
-  "schuesse": 15,
-  "treffer": 14,
-  "xp": 114
+  "schuesse": 16,
+  "treffer": 15,
+  "xp": 121
  },
  "radar1": {
   "schuesse": 16,
@@ -1380,9 +1380,9 @@
   "xp": 191
  },
  "build0": {
-  "schuesse": 18,
-  "treffer": 12,
-  "xp": 119
+  "schuesse": 19,
+  "treffer": 13,
+  "xp": 125
  },
  "oddball1": {
   "schuesse": 40,
@@ -1390,9 +1390,9 @@
   "xp": 287
  },
  "fireworks1": {
-  "schuesse": 22,
-  "treffer": 14,
-  "xp": 143
+  "schuesse": 23,
+  "treffer": 15,
+  "xp": 160
  },
  "hidblade2": {
   "schuesse": 2,
@@ -1410,9 +1410,9 @@
   "xp": 14
  },
  "punisher0": {
-  "schuesse": 29,
-  "treffer": 16,
-  "xp": 200
+  "schuesse": 30,
+  "treffer": 17,
+  "xp": 220
  },
  "tweeter1": {
   "schuesse": 23,
@@ -1420,9 +1420,9 @@
   "xp": 268
  },
  "quake1": {
-  "schuesse": 1,
-  "treffer": 1,
-  "xp": 15
+  "schuesse": 2,
+  "treffer": 2,
+  "xp": 17
  },
  "tweeter0": {
   "schuesse": 18,
@@ -1465,9 +1465,9 @@
   "xp": 100
  },
  "drone1": {
-  "schuesse": 28,
-  "treffer": 20,
-  "xp": 199
+  "schuesse": 29,
+  "treffer": 21,
+  "xp": 206
  },
  "shank2": {
   "schuesse": 3,
@@ -1500,9 +1500,9 @@
   "xp": 211
  },
  "stream3": {
-  "schuesse": 19,
-  "treffer": 16,
-  "xp": 176
+  "schuesse": 20,
+  "treffer": 17,
+  "xp": 185
  },
  "portal1": {
   "schuesse": 40,
@@ -1515,9 +1515,9 @@
   "xp": 19
  },
  "pentagram1": {
-  "schuesse": 21,
-  "treffer": 16,
-  "xp": 218
+  "schuesse": 22,
+  "treffer": 17,
+  "xp": 228
  },
  "rocketfire0": {
   "schuesse": 13,
@@ -1530,9 +1530,9 @@
   "xp": 191
  },
  "build2": {
-  "schuesse": 28,
-  "treffer": 21,
-  "xp": 175
+  "schuesse": 29,
+  "treffer": 22,
+  "xp": 177
  },
  "count1": {
   "schuesse": 14,
@@ -1585,9 +1585,9 @@
   "xp": 9
  },
  "magnet0": {
-  "schuesse": 1,
-  "treffer": 1,
-  "xp": 7
+  "schuesse": 2,
+  "treffer": 2,
+  "xp": 11
  },
  "confuser1": {
   "schuesse": 4,
@@ -1620,9 +1620,9 @@
   "xp": 88
  },
  "uzi0": {
-  "schuesse": 1,
-  "treffer": 0,
-  "xp": 0
+  "schuesse": 2,
+  "treffer": 1,
+  "xp": 2
  },
  "pentagram0": {
   "schuesse": 11,
@@ -1680,9 +1680,9 @@
   "xp": 9
  },
  "bumper0": {
-  "schuesse": 13,
-  "treffer": 9,
-  "xp": 90
+  "schuesse": 14,
+  "treffer": 10,
+  "xp": 102
  },
  "pongslam0": {
   "schuesse": 18,
@@ -1690,9 +1690,9 @@
   "xp": 145
  },
  "restrictedbar2": {
-  "schuesse": 6,
-  "treffer": 5,
-  "xp": 47
+  "schuesse": 9,
+  "treffer": 7,
+  "xp": 69
  },
  "relocator0": {
   "schuesse": 1,
@@ -1755,7 +1755,7 @@
   "xp": 61
  },
  "cropduster1": {
-  "schuesse": 25,
+  "schuesse": 26,
   "treffer": 20,
   "xp": 226
  },
@@ -1765,9 +1765,9 @@
   "xp": 35
  },
  "kiss1": {
-  "schuesse": 10,
-  "treffer": 7,
-  "xp": 63
+  "schuesse": 11,
+  "treffer": 8,
+  "xp": 66
  },
  "jackpot1": {
   "schuesse": 10,
@@ -1805,9 +1805,9 @@
   "xp": 5
  },
  "deceiver2": {
-  "schuesse": 3,
-  "treffer": 3,
-  "xp": 41
+  "schuesse": 4,
+  "treffer": 4,
+  "xp": 44
  },
  "bounce1": {
   "schuesse": 3,
@@ -1825,9 +1825,9 @@
   "xp": 15
  },
  "count3": {
-  "schuesse": 2,
-  "treffer": 1,
-  "xp": 7
+  "schuesse": 3,
+  "treffer": 2,
+  "xp": 11
  },
  "jack0": {
   "schuesse": 4,
@@ -1845,19 +1845,19 @@
   "xp": 0
  },
  "money1": {
-  "schuesse": 1,
-  "treffer": 1,
-  "xp": 6
+  "schuesse": 2,
+  "treffer": 2,
+  "xp": 9
  },
  "bounce2": {
-  "schuesse": 2,
+  "schuesse": 3,
   "treffer": 0,
   "xp": 0
  },
  "gull2": {
-  "schuesse": 1,
-  "treffer": 1,
-  "xp": 9
+  "schuesse": 2,
+  "treffer": 2,
+  "xp": 14
  },
  "gull0": {
   "schuesse": 1,
@@ -1865,9 +1865,9 @@
   "xp": 7
  },
  "shrap0": {
-  "schuesse": 1,
-  "treffer": 0,
-  "xp": 0
+  "schuesse": 2,
+  "treffer": 1,
+  "xp": 2
  },
  "shrap1": {
   "schuesse": 3,
@@ -1890,7 +1890,7 @@
   "xp": 0
  },
  "snow0": {
-  "schuesse": 1,
+  "schuesse": 2,
   "treffer": 0,
   "xp": 0
  },
@@ -1915,6 +1915,21 @@
   "xp": 0
  },
  "earlybird0": {
+  "schuesse": 1,
+  "treffer": 0,
+  "xp": 0
+ },
+ "shockwave1": {
+  "schuesse": 1,
+  "treffer": 0,
+  "xp": 0
+ },
+ "multiball3": {
+  "schuesse": 1,
+  "treffer": 1,
+  "xp": 3
+ },
+ "magnet1": {
   "schuesse": 1,
   "treffer": 0,
   "xp": 0

@@ -23,8 +23,10 @@ An XP-farming bot for ShellShock Live on Steam. It joins or hosts XP-farm lobbie
 - **Two modes.** The 4,08x XP farm with up to eight players, or a fast 3,42x duel. Each has its own start button.
 - **Aiming.** Simulates every angle and power pair at once (gravity, wind, bounce walls) and takes the shot with the most expected hits. After each shot it re-fits the model to the flight path it saw.
 - **Weapon choice.** A database of 438 weapon levels (damage, flight type, splits, radius) ranks the weapons in hand by expected XP.
-- **Movement.** Drives towards the map edge at round start, and to a better spot when no safe bounce shot is possible from where it stands.
-- **Crates.** Collects crates whenever they are reachable.
+- **Extras on the way.** Prefers shots through x2/x3 bubbles, then portals and bounce walls. When no enemy is in reach it shoots down a crate or drone.
+- **Movement.** Drives towards the map edge at round start, and to a better spot when no safe bounce shot is possible from where it stands. It avoids ravines, where grenades roll in.
+- **Crates.** Drives to crates in reach at the start of its turn.
+- **Any screen.** Fits the game window to your screen at start and checks known labels before the first click.
 - **Account XP.** Reads the account total in the lobby and reports what each round credited.
 - **Dashboard control.** Start and stop, live view, flow graph, history and every setting in the Bot Control Center, with a setup assistant for the first start.
 - **Never spends.** No purchases, never bets gears, and limited items stay untouched. The farm mode never plays Ranked.
@@ -74,7 +76,7 @@ The bot waits about 10 minutes in its own empty lobby, then looks for an open 3,
 
 | Part | Technique |
 |:--|:--|
-| Capture | Win32 `PrintWindow` on the game window, client coordinates scaled from a 1875×1360 reference |
+| Capture | Win32 `PrintWindow` on the game window, picture and clicks are converted to and from a 1875×1360 reference, calibrated at start |
 | Vision | colour masks for tanks, bounce walls and terrain; OpenCV template matching for digits |
 | Text | built-in Windows OCR (German) through `winrt` for menus, names, wind and turn timer |
 | Physics | vectorised trajectory simulation in NumPy: gravity, wind, wall reflections, ground impact. Constants live in `daten/kalibrierung.json` and are re-fitted after each shot |

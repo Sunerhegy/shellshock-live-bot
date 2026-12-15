@@ -5,6 +5,20 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-15
+
+### Added
+- Window calibration at start. The bot fits the game window to the screen, compares known labels with their expected position and corrects the rest. Lobby, weapon list and Overcharge clicks now land on smaller screens such as 1920x1080 too.
+- The bot drives to a crate in reach at the start of its turn. Before, weapon choice and planning often used up the time.
+- Without a hit in reach the bot shoots down a crate or drone.
+
+### Changed
+- Shots through x2/x3 bubbles come first, then portals and bounce walls, in both modes. The best candidates of each kind are always calculated in detail.
+- Both modes avoid standing in a ravine. A tank that sits in a crater leaves it at the start of its turn.
+
+### Fixed
+- Fallback shots no longer leave the field. They land as close to an enemy as possible.
+
 ## [1.4.1] - 2026-12-15
 
 ### Changed

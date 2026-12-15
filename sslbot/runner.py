@@ -17,11 +17,11 @@ import numpy as np
 from PIL import Image
 
 from . import ocr, overlay_daten, physik, sicht, tempo, waffen
-from . import konto
+from . import kalibrierung, konto
 from . import waffen_db
 from .beschreibung import LOBBY_1G1, LOBBY_STANDARD
 from .fenster import Fenster
-from .menue import Menue
+from .menue import Menue, zustand
 from .steuerung import Steuerung
 
 DATEN = waffen.DATEN
@@ -67,9 +67,11 @@ class Runner:
     def __init__(self, link) -> None:
         self.link = link
         self.f = Fenster()
+        self._kalib_ab = 0.0
         self.f.sanft = bool(self.e("spiel.sanft", True))
         self.f.log_fn = lambda t: self.log("warn", "fenster", t)
         self.m = Menue(self.f, lambda t: self.log("info", "lobby", t))
+        self.m.kalibrieren = self._kalibrieren
         self.st = Steuerung(self.f, lambda t: self.log("info", "zielen", t))
         self.k = physik.laden()
         self.metr = {"runden": 0, "schuesse": 0, "treffer": 0}
@@ -282,6 +284,25 @@ class Runner:
         except Exception as ex:
             self.log("debug", "ergebnis", f"{ex}")
 
+    def _kalibrieren(self) -> bool:
+        """zuerst prüfen, wie groß ShellShock ist (je Spielfenster einmal), damit alle Klickpunkte sitzen."""
+        if getattr(self, "_kalib_h", None) == self.f.h or time.time() < getattr(self, "_kalib_ab", 0):
+            return False
+        self._kalib_ab = time.time() + 4
+        try:
+            ok = kalibrierung.kalibrieren(self.f, zustand, lambda st, t: self.log(st, "kalibrierung", t))
+        except Exception as ex:
+            self.log("warn", "kalibrierung", f"fehlgeschlagen: {ex}")
+            ok = False
+        if ok is None:
+            return False
+        self._kalib_n = 0 if ok else getattr(self, "_kalib_n", 0) + 1
+        if ok or self._kalib_n >= 3:
+            self._kalib_h, self._kalib_n = self.f.h, 0
+        else:
+            self._kalib_ab = time.time() + 60
+        return True
+
     def schritt(self) -> None:
         if not self.f.finden() or not self.f.offen():
             self.melden(zustand="Spiel zu")
@@ -297,6 +318,7 @@ class Runner:
             else:
                 self.link.sleep(10)
             return
+        self._kalibrieren()
         z, img, zeilen = self.m.jetzt()
         if img is None:
             self.link.sleep(1)
@@ -393,10 +415,12 @@ class Runner:
                 time.time() - getattr(self, "_gr_t", 0) > 20:
             self._gr_t = time.time()
             try:
-                _alt = self.f.groesse()
+                _alt = self.f.echte_groesse()
                 if self.f.normalgroesse():
-                    self.log("info", "fenster", f"Spielfenster war {_alt[0]}x{_alt[1]} – auf 1875x1360 zurückgesetzt "
-                                                f"(Menü-Klickpunkte sind darauf gemessen), jetzt {self.f.groesse()}")
+                    _neu = self.f.echte_groesse()
+                    self.log("info", "fenster", f"Spielfenster war {_alt[0]}x{_alt[1]} – jetzt {_neu[0]}x{_neu[1]} "
+                                                f"(passendes Seitenverhältnis für den Bildschirm)")
+                    self._kalib_h = None
                     return
             except Exception as ex:
                 self.log("debug", "fenster", f"Größe setzen: {ex}")
@@ -1000,6 +1024,11 @@ class Runner:
             self.chat_zu()
         self._ergebnisbild = False
         self.modus_pruefen(img)
+        try:
+            if not self._kiste_zuerst(img):
+                self._schlucht_zuerst(img)
+        except Exception as ex:
+            self.log("debug", "fahren", f"Kiste/Schlucht: {ex}")
         self.waffe_waehlen()
         img = self.ruhiges_bild()
         bild_t = time.time()
@@ -1072,7 +1101,7 @@ class Runner:
                     break
             rest = frist - time.time() + 3
         _nah82 = [q for q in (getattr(lage, "boden_kisten", []) or [])
-                  if ich is not None and 10 <= abs(float(q[0]) - float(ich.x)) <= 260]
+                  if ich is not None and 10 <= abs(float(q[0]) - float(ich.x)) <= 320]
         if ich is not None and not (rest > 16 or (rest > 10 and _nah82)) and getattr(lage, "boden_kisten", None):
             self.log("info", "fahren", f"Kiste bleibt liegen: keine Zeit (Rest {rest:.0f} s), Kisten bei x="
                                        f"{', '.join(f'{q[0]:.0f}' for q in lage.boden_kisten[:3])}")
@@ -1297,7 +1326,10 @@ class Runner:
                 self.log("info", "fahren", f"Startstellung: {_st_grund} (x={ich.x:.0f}) – keine Fahrt nötig; "
                                            f"Gegner x={sorted(int(g.x) for g in (lage.gegner or []))}")
         eng = ich is not None and any(abs(p.x - ich.x) < 90 and abs(p.y - ich.y) < 90 for p in lage.gegner)
-        if ich is not None and self.e("spiel.bewegen", True) and (self.guete(plan) < 250 or eng) \
+        _schl = physik.mulde(feld.boden, ich.x) if ich is not None else 0.0
+        if ich is not None and _schl > 55:
+            self.log("info", "fahren", f"Stehe {_schl:.0f} px tief in einer Schlucht – suche einen freieren Platz")
+        if ich is not None and self.e("spiel.bewegen", True) and (self.guete(plan) < 250 or eng or _schl > 55) \
                 and not getattr(self, "kiste_hier", None) \
                 and (rest > 18 or (plan is None and rest > 12)) \
                 and not self._kein_fahren() and not self._zur_mitte() and not self._tank_leer():
@@ -1622,6 +1654,8 @@ class Runner:
             else:
                 self.log("info", "zielen", "Schon 2 Züge in Folge ausgelassen – schieße diesmal trotzdem (Kick-Schutz)")
         self._leer_zuege = 0
+        if ich is not None:
+            winkel, staerke = self.im_feld_halten(feld, k, lage, w, plan, winkel, staerke)
         ok = self.st.einstellen(self.st.bot_zu_spiel(winkel), staerke, (ich.x, ich.y) if ich else None,
                                 bis=max(frist, time.time() + 2.5) if getattr(self, "_eile", False) else frist)
         if not ok:
@@ -1767,6 +1801,11 @@ class Runner:
                                       wind_faktor=(w.wind if w else 1.0),
                                       salve_drift=self.SALVE_DRIFT.get(w.familie if w else "", 0.0) * float(lage.wind or 0),
                                       rollen=(self.ROLLER.get(w.familie, 2 if waffen.ist_flare(w) else None) if w else None))
+            if nv is None or nv[2] > 60:
+                ks = self._kisten_notschuss(feld, k, lage, w)
+                if ks is not None:
+                    self.log("info", "zielen", f"Kein Gegner zu treffen – schieße Kiste/Drohne ab: {ks[0]:.0f}°/{ks[1]:.0f}")
+                    return ks
             if nv is None or nv[2] > 260:
                 self.log("info", "zielen", f"Fast-Treffer: keine Bahn ≤ 260 px an einem Gegner "
                                            f"({'keine' if nv is None else format(nv[2], '.0f') + ' px'}, {time.time() - _t86:.1f} s)")
@@ -1777,6 +1816,144 @@ class Runner:
         except Exception as ex:
             self.log("debug", "zielen", f"Fast-Treffer: {ex}")
             return None
+
+    def _kisten_notschuss(self, feld, k, lage, w):
+        if w is not None and w.familie in self.KEIN_FLUG:
+            return None
+        return physik.kisten_schuss(feld, k, float(lage.wind or 0), getattr(lage, "boden_kisten", []) or [],
+                                    schwerkraft=(w.schwerkraft if w else 1.0), wind_faktor=(w.wind if w else 1.0))
+
+    def im_feld_halten(self, feld, k, lage, w, plan, winkel, staerke):
+        """(„schießt er manchmal einfach direkt ins Nichts aus dem Feld raus, das bringt absolut nichts“):
+        Schüsse ohne sicheren Treffer, die das Feld verlassen, durch Kistenschuss oder Einschlag nahe am Gegner ersetzen."""
+        try:
+            if feld is None or k is None or (plan is not None and plan.bewertung >= 10 and abs(plan.winkel - winkel) < 2):
+                return winkel, staerke
+            if w is not None and w.familie in self.KEIN_FLUG:
+                return winkel, staerke
+            sk, wf, wi = (w.schwerkraft if w else 1.0), (w.wind if w else 1.0), float(lage.wind or 0)
+            if physik.bleibt_im_feld(feld, k, winkel, staerke, wi, schwerkraft=sk, wind_faktor=wf):
+                return winkel, staerke
+            nv = physik.naher_versuch(feld, k, wi, schwerkraft=sk, wind_faktor=wf)
+            neu, was = None, "Kiste/Drohne"
+            if nv is None or nv[2] > 60:
+                neu = self._kisten_notschuss(feld, k, lage, w)
+            if neu is None:
+                neu, was = ((nv[0], nv[1]), f"{nv[2]:.0f} px neben Gegner") if nv is not None else (None, "")
+            if neu is None:
+                neu, was = physik.sicherer_schuss(feld, k, wi, schwerkraft=sk, wind_faktor=wf), "Einschlag im Feld"
+            if neu is None:
+                self.log("info", "zielen", f"{winkel:.0f}°/{staerke:.0f} verlässt das Feld, nichts Besseres gefunden")
+                return winkel, staerke
+            self.log("info", "zielen", f"{winkel:.0f}°/{staerke:.0f} flöge aus dem Feld – stattdessen {neu[0]:.0f}°/{neu[1]:.0f} "
+                                       f"({was})")
+            return neu
+        except Exception as ex:
+            self.log("debug", "zielen", f"{ex}")
+            return winkel, staerke
+
+    def _kiste_zuerst(self, img) -> bool:
+        """(„mehr versuchen zu Versorgungskisten zu fahren“): blieben 132 Kisten liegen,
+        weil nach Waffenwahl und Planung die Zeit fehlte. Jetzt gleich zu Zugbeginn hinfahren, wenn eine in Reichweite liegt."""
+        if self._eile or not (self.e("spiel.bewegen", True) and self.e("spiel.kisten_holen", True)) \
+                or self._zur_mitte() or self._kein_fahren():
+            return False
+        t = self._zug_timer0
+        if t is not None and t < 24:
+            return False
+        hud = int(sicht.BASIS_H * 1205 / 1360)
+        if not sicht.boden_kisten(img, hud, ()):
+            return False
+        tk = self.tank_stand(img)
+        if tk is not None and tk < 0.15:
+            return False
+        lage = sicht.auswerten(img, self.e("spiel.name", ""))
+        if lage.ich is None:
+            return False
+        feld = physik.Feld.aus_lage(lage)
+        hol = self.kiste_waehlen(lage, feld)
+        x0 = float(lage.ich.x)
+        if hol is None or hol[2] == "drohne" or not 12 <= abs(float(hol[0]) - x0) <= (380 if t is not None else 200):
+            return False
+        hx, _, art, _ = hol
+        sg = 1.0 if hx > x0 else -1.0
+        if abs(hx - x0) > 250 and any(40 < sg * (float(g.x) - x0) < abs(hx - x0) + 150 for g in lage.gegner):
+            return False
+        ms = float(np.clip(abs(hx - x0) / 80.0 + 0.8, 1.5, 5.0))
+        self.log("info", "fahren", f"Kiste ({'Heilung' if art == 'heil' else 'Waffe'}) bei x={hx:.0f}, {abs(hx - x0):.0f} px weit – "
+                                   f"hole sie gleich zu Zugbeginn")
+        self.fahren(float(hx), lage, max_s=ms)
+        self.st.letzter_winkel = None
+        self._kiste_ri57 = (time.time(), int(sg), abs(float(hx) - x0))
+        time.sleep(0.3)
+        b2 = self.f.bild()
+        if b2 is None:
+            return True
+        noch = [q for q in sicht.boden_kisten(b2, hud, ()) if abs(q[0] - hx) < 35]
+        l2 = sicht.auswerten(b2, self.e("spiel.name", "")) if noch else None
+        if not noch:
+            self.kisten_runde = getattr(self, "kisten_runde", 0) + 1
+            self.log("info", "fahren", f"Kiste eingesammelt ({self.kisten_runde} in dieser Runde)")
+        elif l2 is not None and l2.ich is not None and (abs(l2.ich.x - hx) < 45 or abs(l2.ich.x - x0) < 15):
+            self.kiste_sperre = (hx, time.time())
+            self.log("info", "fahren", f"Kiste noch da, stehe bei x={l2.ich.x:.0f} – lasse sie liegen")
+        return True
+
+    def freier_platz(self, boden, x0: float, gegner=(), breite: float = 1875.0):
+        """nächster Platz (höchstens 260 px), der deutlich freier liegt als x0 und erreichbar ist. (x, Tiefe) oder None."""
+        hier = physik.mulde(boden, x0)
+        gx = [float(g.x) for g in gegner]
+        nah0 = min([abs(g - x0) for g in gx] or [999.0])
+        best = None
+        for d in range(40, 261, 10):
+            for x in (x0 - d, x0 + d):
+                if not 45 <= x <= breite - 45:
+                    continue
+                a, e = sorted((int(x0), int(x)))
+                w = boden[a:e + 1] if x > x0 else boden[a:e + 1][::-1]
+                if len(w) > 13 and float(np.nanmax(w[:-12] - w[12:])) > 60:
+                    continue
+                t = physik.mulde(boden, x)
+                nah = min([abs(g - x) for g in gx] or [999.0])
+                if t > hier - 25 or t > 35 or (nah < 160 and nah < nah0):
+                    continue
+                wert = -t - 0.15 * d + 0.05 * min(nah, 400.0)
+                if best is None or wert > best[0]:
+                    best = (wert, float(x), t)
+        return (best[1], best[2]) if best else None
+
+    def _schlucht_zuerst(self, img) -> bool:
+        """(„nicht in einer Schlucht stehen“; 18:34: am Kraterrand festgesessen, 184 LP, im nächsten
+        Umlauf tot): die Platzsuche kommt erst nach der Planung, dann fehlt die Zeit. Deshalb gleich zu Zugbeginn heraus."""
+        x0 = getattr(self, "_ich_zuletzt", None)
+        if x0 is None or x0[0] != self.spiel_seit or self._eile or not self.e("spiel.bewegen", True) \
+                or self._zur_mitte() or self._kein_fahren():
+            return False
+        t = self._zug_timer0
+        if t is None or t < 24:
+            return False
+        hud = int(sicht.BASIS_H * 1205 / 1360)
+        bd = sicht.boden(img, hud)
+        if physik.mulde(np.where(np.isnan(bd), float(hud), bd), x0[1]) < 40:
+            return False
+        tk = self.tank_stand(img)
+        if tk is not None and tk < 0.3:
+            return False
+        lage = sicht.auswerten(img, self.e("spiel.name", ""))
+        if lage.ich is None:
+            return False
+        b = np.asarray(physik.Feld.aus_lage(lage).boden, np.float64)
+        tief = physik.mulde(b, lage.ich.x)
+        if tief < 40:
+            return False
+        z = self.freier_platz(b, float(lage.ich.x), lage.gegner, float(lage.breite or 1875))
+        if z is None:
+            self.log("info", "fahren", f"Stehe {tief:.0f} px tief in einer Schlucht, aber kein freierer Platz erreichbar")
+            return False
+        self.log("info", "fahren", f"Raus aus der Schlucht: x={lage.ich.x:.0f} ({tief:.0f} px tief) -> x={z[0]:.0f} ({z[1]:.0f} px)")
+        self.fahren(z[0], lage, max_s=float(np.clip(abs(z[0] - lage.ich.x) / 80.0 + 0.8, 1.5, 4.0)))
+        self.st.letzter_winkel = None
+        return True
 
     def zahnraeder_sammeln(self, img) -> None:
         """herumliegende Zahnräder (goldener Kranz, grüne Mitte) mit der Maus überfahren = einsammeln.
@@ -2679,6 +2856,8 @@ class Runner:
             self._banden_bewegung(lage)
         except Exception as ex:
             self.log("debug", "zielen", f"{ex}")
+        if lage.ich is not None:
+            self._ich_zuletzt = (self.spiel_seit, float(lage.ich.x))
         w = waffen.finden(lage.waffe) if lage.waffe else None
         _zw = getattr(self, "_zug_waffe", None)
         if w is None and _zw and time.time() - _zw[1] < 45:
@@ -3428,6 +3607,8 @@ class Runner:
             s_ -= 1.5 * max(0.0, 220.0 - d)
             if any(abs(k_ - x) < 30 for k_ in kx):
                 s_ += 140.0
+            if b is not None:
+                s_ -= min(220.0, 2.0 * max(0.0, physik.mulde(b, x) - 30.0))
             r_ = min(x, breite - x)
             s_ += 220.0 * max(0.0, 1.0 - r_ / 450.0) - 0.2 * max(0.0, r_ - 450.0)
             if weg:
@@ -3477,7 +3658,9 @@ class Runner:
             return min([abs(p.x - x_) for p in lage.gegner] or [400.0])
         def _bonus(x_):
             return 25.0 * min(_abstand(x_), 400.0) / 400.0
-        basis_b = basis + _bonus(ich.x)
+        def _schlucht(x_):
+            return min(90.0, 0.9 * max(0.0, physik.mulde(b, x_) - 30.0))
+        basis_b = basis + _bonus(ich.x) - _schlucht(ich.x)
         best, best_x = (basis_b - 30 if eng else basis_b + 5), None
         gesperrt = []
         _kand = []
@@ -3532,7 +3715,7 @@ class Runner:
                 continue
             f2 = dataclasses.replace(feld, ich=(float(x), _ty))
             g_roh = self.guete(self.plan_fuer(f2, k, lage, w, schnell=True))
-            g = g_roh + (_bonus(x) if g_roh >= 100 else 0.0)
+            g = g_roh + (_bonus(x) if g_roh >= 100 else 0.0) - _schlucht(x)
             if g > best:
                 best, best_x, best_wand = g, float(x), wand_ok
             if g > _schwelle:

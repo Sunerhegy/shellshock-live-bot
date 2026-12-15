@@ -42,6 +42,10 @@ class Schnell:
         self.text_t = time.time()
         self.dauer = []
         self.geladen = False
+        self.boden = None
+        self.kisten: list = []
+        self.boden_t = 0.0
+        self.boden_job = None
 
     @staticmethod
     def hud_da(b: np.ndarray) -> bool:
@@ -194,6 +198,7 @@ class Schnell:
         if jetzt - getattr(self, "zahnrad_t", 0) > 0.4:
             r.zahnraeder_sammeln(b)
             self.zahnrad_t = time.time()
+        self._gelaende(b)
         if jetzt - self.gelesen_t < 0.45:
             return
         z = ocr.lesen(b)
@@ -217,6 +222,58 @@ class Schnell:
             return
         if self.waffe_offen and jetzt - self.schuss_t > 1.0:
             self._waffe_waehlen(b)
+
+    def _gelaende(self, b) -> None:
+        """Gelände und Kisten nebenher lesen (0,4 s im Hintergrund), damit die Fahrt zu Zugbeginn sofort losgeht."""
+        if self.boden_job is not None:
+            if not self.boden_job.done():
+                return
+            try:
+                self.boden, self.kisten = self.boden_job.result()
+            except Exception as ex:
+                self.r.log("debug", "fahren", f"Gelände lesen: {ex}")
+            self.boden_job = None
+        if time.time() - self.boden_t < 3.0 or time.time() - self.schuss_t < 1.5:
+            return
+        self.boden_t = time.time()
+        hud = int(sicht.BASIS_H * 1205 / 1360)
+        self.boden_job = self.pool.submit(lambda: (sicht.boden(b, hud), sicht.boden_kisten(b, hud, ())))
+
+    def _fahrziel(self, reich: float, breite: int):
+        """Ziel-x für diesen Zug. Kiste in Reichweite zuerst, sonst der Platz mit passendem Abstand
+        zum Gegner, der nicht in einer Schlucht liegt. Immer mindestens 35 px bewegen. None = kein Gelände bekannt."""
+        if self.boden is None:
+            return None, ""
+        ix, gx = self.ich[0], self.geg[0]
+        bd = np.where(np.isnan(self.boden), 1205.0, self.boden)
+        soll = float(self.r.e("spiel.schnell_abstand", 180))
+
+        def wand(x):
+            a, e = sorted((int(ix), int(x)))
+            s = bd[a:e + 1] if x > ix else bd[a:e + 1][::-1]
+            return len(s) > 13 and float(np.max(s[:-12] - s[12:])) > 85
+        for q in sorted(self.kisten, key=lambda q: abs(q[0] - ix)):
+            d = abs(q[0] - ix)
+            hoch = float(bd[int(np.clip(q[0], 0, len(bd) - 1))]) - q[1]
+            if 12 <= d <= reich + 130 and abs(q[0] - gx) > 60 and (q[3] or hoch < 60) and not wand(q[0]) \
+                    and (1 if q[0] > ix else -1) not in self.sperre:
+                return float(q[0]), f"Kiste ({'Heilung' if q[2] == 'heil' else 'Waffe'})"
+        best = None
+        for x in np.arange(max(70.0, ix - reich), min(breite - 70.0, ix + reich) + 1, 12.0):
+            ri = 1 if x > ix else -1
+            if abs(x - ix) < 35 or ri in self.sperre or wand(x):
+                continue
+            d = abs(x - gx)
+            wert = -0.5 * abs(d - soll) - (150.0 if d < 110 else 0.0) - min(160.0, 1.6 * max(0.0, physik.mulde(bd, x) - 20.0)) \
+                - 0.05 * abs(x - ix) - (10.0 if ri == self.fahr_ri else 0.0)
+            if (ix - gx) * (x - gx) < 0:
+                wert -= 200.0
+            if best is None or wert > best[0]:
+                best = (wert, float(x))
+        if best is None:
+            return None, ""
+        m0, m1 = physik.mulde(bd, ix), physik.mulde(bd, best[1])
+        return best[1], f"raus aus der Schlucht ({m0:.0f} -> {m1:.0f} px tief)" if m0 > 50 and m1 < m0 - 20 else ""
 
     def _waffe_wert(self, w) -> float:
         if w is None:
@@ -288,8 +345,17 @@ class Schnell:
         tk = r.tank_stand(b)
         if tk is not None and tk < 0.06:
             return 0.0
+        tempo = max(60.0, getattr(self, "tempo_px", TEMPO_PX))
+        zx, grund = self._fahrziel(hoechstens * tempo, b.shape[1])
+        if zx is not None:
+            ri, weg = (1 if zx > self.ich[0] else -1), abs(zx - self.ich[0])
+            if grund.startswith("Kiste"):
+                hoechstens = max(hoechstens, min(2.6, weg / tempo + 0.15))
+                self.kisten = []
+            if grund:
+                r.log("info", "fahren", f"{grund}: x={self.ich[0]:.0f} -> {zx:.0f}")
         self.fahr_ri = ri
-        s = min(hoechstens, weg / max(60.0, getattr(self, "tempo_px", TEMPO_PX)))
+        s = min(hoechstens, weg / tempo)
         r.f.taste("d" if ri > 0 else "a", 1, halten=s, pause=0.0)
         return s
 
@@ -442,6 +508,8 @@ class Schnell:
             return weit > self.r.KEIN_FLUG[w.familie]
         if plan is not None and plan.bewertung >= 10:
             return False
+        if art.startswith("auf Kiste"):
+            return False
         m = re.search(r"knapp \((\d+) px", art.split(" (nach")[0])
         return not m or int(m.group(1)) > 45 + (w.splash if w is not None else 0)
 
@@ -521,10 +589,17 @@ class Schnell:
         if g is None:
             return 60.0, 60.0, "blind (kein Gegner gefunden)", None
         try:
-            nv = physik.naher_versuch(feld, k, float(lage.wind or 0), schwerkraft=(w.schwerkraft if w else 1.0),
-                                      wind_faktor=(w.wind if w else 1.0))
-            if nv is not None and nv[2] <= 200:
+            sk, wf = (w.schwerkraft if w else 1.0), (w.wind if w else 1.0)
+            nv = physik.naher_versuch(feld, k, float(lage.wind or 0), schwerkraft=sk, wind_faktor=wf)
+            if nv is None or nv[2] > 60:
+                ks = physik.kisten_schuss(feld, k, float(lage.wind or 0), self.kisten, schwerkraft=sk, wind_faktor=wf)
+                if ks is not None:
+                    return ks[0], ks[1], f"auf Kiste/Drohne, knapp ({nv[2] if nv else 999:.0f} px daneben)", None
+            if nv is not None:
                 return nv[0], nv[1], f"knapp ({nv[2]:.0f} px daneben)", None
+            sw = physik.sicherer_schuss(feld, k, float(lage.wind or 0), schwerkraft=sk, wind_faktor=wf)
+            if sw is not None:
+                return sw[0], sw[1], "Einschlag im Feld", None
         except Exception as ex:
             r.log("debug", "zielen", f"naher Versuch: {type(ex).__name__}: {ex}")
         wi = math.degrees(math.atan2(lage.ich.y - g.y, g.x - lage.ich.x))

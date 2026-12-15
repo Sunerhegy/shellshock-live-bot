@@ -1283,6 +1283,7 @@ def _bewerten(erg: Ergebnis, feld: Feld, splash: float, rollen: int | None = Non
         punkte[zur] = 70.0
     nur_b = (punkte > 0) & (punkte < 10)
     punkte[nur_b & (de < 300)] = 1
+    punkte[nur_b & ((erg.ende_art == 3) | (erg.ende_art == 0)) & ~bon] = 0.0
     return punkte, ziel, direkt
 
 
@@ -1409,6 +1410,24 @@ def zielen(feld: Feld, k: Konstanten, wind: float, splash: float = 70.0, zeit_ma
     reihe = np.argsort(-wert.ravel())
     reihe = reihe[wert.ravel()[reihe] > 0][:3000]
     kandidaten = list(reihe[:(24 if gruendlich else 6)])
+    _rw, _rf = wert.ravel(), raster.ravel()
+    _extra = []
+    for _m, _n in ((erg.mal, (10, 5)), ((erg.portal > 0) if erg.portal is not None else None, (6, 3)),
+                   ((erg.abpraller > 0) if BANDEN_BONUS > 0 and not PFLICHT_BANDE else None, (0, 3)),
+                   (erg.bonus, (5, 2))):
+        if _m is None or not _m.any():
+            continue
+        _m = np.asarray(_m, bool) & (_rf >= 10)
+        _ix = np.nonzero(_m)[0]
+        _gew = []
+        for c in _ix[np.argsort(-_rw[_ix])]:
+            if len(_gew) >= (_n[0] if gruendlich else _n[1]):
+                break
+            if all(abs(W.ravel()[c] - W.ravel()[q]) >= 3 or abs(S.ravel()[c] - S.ravel()[q]) >= 3 for q in _gew):
+                _gew.append(c)
+        _extra += _gew
+    kandidaten += [c for c in _extra if c not in kandidaten]
+    anz_k += len(_extra)
     for c in reihe:
         w_c, s_c = W.ravel()[c], S.ravel()[c]
         if len(kandidaten) >= anz_k:
@@ -1451,7 +1470,15 @@ def zielen(feld: Feld, k: Konstanten, wind: float, splash: float = 70.0, zeit_ma
     if buendel45 > 0:
         _dev = np.minimum(np.abs(fw - 45.0), np.abs(fw - 135.0))
         wert2 = wert2 - buendel45 * np.minimum(1.0, _dev / 45.0) * (p2 > 0)
-    top = np.argsort(-wert2)[:(140 if gruendlich else 20)]
+    _rang = np.argsort(-wert2)
+    top = _rang[:(140 if gruendlich else 20)]
+    for _m, _n in ((erg2.mal, (40, 14)), ((erg2.portal > 0) if erg2.portal is not None else None, (24, 8)),
+                   ((erg2.abpraller > 0) if BANDEN_BONUS > 0 and not PFLICHT_BANDE else None, (0, 8)),
+                   (erg2.bonus, (16, 5))):
+        if _m is not None and _m.any():
+            _r = _rang[np.asarray(_m, bool)[_rang] & (p2[_rang] >= 10)]
+            top = np.concatenate([top, _r[:(_n[0] if gruendlich else _n[1])]])
+    top = top[np.sort(np.unique(top, return_index=True)[1])]
     top = top[p2[top] >= 10]
     if len(top) and time.time() - t0 < zeit_max + 2:
         halt = np.zeros(len(top), np.int32)
@@ -1525,7 +1552,8 @@ def zielen(feld: Feld, k: Konstanten, wind: float, splash: float = 70.0, zeit_ma
         wert2[top] -= 50 * (ex_ & (halt == 0))
         if erg2.mal is not None:
             mt = erg2.mal[top] & (p2[top] >= 10)
-            wert2[top] += mt * np.where(halt >= 2, 160, np.where(halt == 1, 70, 0))
+            _guete = np.clip((p2[top] - 20.0) / 120.0, 0.0, 1.0)
+            wert2[top] += mt * _guete * np.where(halt >= 3, 260, np.where(halt == 2, 180, np.where(halt == 1, 70, 0)))
         _ext = np.zeros(len(top), np.int32)
         if BANDEN_BONUS > 0 and not PFLICHT_BANDE:
             wert2[top] -= BANDEN_BONUS * ((erg2.abpraller[top] > 0) & (p2[top] >= 10) & (halt < 3))
@@ -1535,7 +1563,7 @@ def zielen(feld: Feld, k: Konstanten, wind: float, splash: float = 70.0, zeit_ma
             _ext += np.minimum(erg2.portal[top], 2).astype(np.int32)
         wert2[top] += 30 * _ext * ((halt >= 2) & (p2[top] >= 10))
         if erg2.portal is not None:
-            wert2[top] += 20 * ((erg2.portal[top] > 0) & (halt >= 2) & (p2[top] >= 10))
+            wert2[top] += 45 * ((erg2.portal[top] > 0) & (halt >= 2) & (p2[top] >= 10))
         if erg2.loch is not None:
             wert2[top] -= 60 * (erg2.loch[top] & (halt == 4))
         if erg2.loch is not None:
@@ -1572,17 +1600,73 @@ def zielen(feld: Feld, k: Konstanten, wind: float, splash: float = 70.0, zeit_ma
 _simulieren = simulieren
 
 
+def kisten_schuss(feld: Feld, k: Konstanten, wind: float, kisten=(), schwerkraft: float = 1.0,
+                  wind_faktor: float = 1.0) -> tuple[float, float] | None:
+    """Schuss, der eine Versorgungskiste oder Drohne abschießt (Mitte des breitesten Fensters), nie bei mir."""
+    import dataclasses
+    f2 = dataclasses.replace(feld, bonus=list(feld.bonus) + [(float(q[0]), float(q[1])) for q in kisten])
+    f2.bonus = [q for q in f2.bonus if math.hypot(q[0] - feld.ich[0], q[1] - feld.ich[1]) > 180]
+    if not f2.bonus:
+        return None
+    W, S = np.meshgrid(np.arange(11, 170, 1.0), np.arange(16, 101, 2.0), indexing="ij")
+    e = simulieren(f2, k, W.ravel(), S.ravel(), wind, schwerkraft=schwerkraft, wind_faktor=wind_faktor)
+    if e.bonus is None:
+        return None
+    g = (e.bonus & (e.panzer != 99)).reshape(W.shape).astype(float)
+    pd = np.pad(g, 1)
+    nb = sum(pd[1 + i:1 + i + g.shape[0], 1 + j:1 + j + g.shape[1]] for i in (-1, 0, 1) for j in (-1, 0, 1)) * (g > 0)
+    b = int(np.argmax(nb.ravel()))
+    if nb.ravel()[b] < 3:
+        return None
+    return float(W.ravel()[b]), float(S.ravel()[b])
+
+
 def sicherer_schuss(feld: Feld, k: Konstanten, wind: float, schwerkraft: float = 1.0,
                     wind_faktor: float = 1.0) -> tuple[float, float] | None:
-    """Kein Bandenschuss möglich: Schuss, der am weitesten von mir entfernt einschlägt (nie bei mir selbst). fester Notschuss 60°/70 bei Gegenwind 57 kann zu mir zurückkommen."""
+    """Kein Treffer möglich: der Einschlag IM FELD, der einem Gegner am nächsten kommt, nie bei mir selbst
+    (p458: vorher galt „aus dem Bild geflogen“ als besonders sicher). fester Notschuss 60°/70 bei Gegenwind 57 kann zu mir zurückkommen."""
     W, S = np.meshgrid(np.arange(15, 166, 3.0), np.arange(30, 101, 5.0), indexing="ij")
     erg = simulieren(feld, k, W.ravel(), S.ravel(), wind, schwerkraft=schwerkraft, wind_faktor=wind_faktor)
     de = np.hypot(erg.ende_x - feld.ich[0], erg.ende_y - feld.ich[1])
-    de[np.isnan(de) | (erg.panzer == 99)] = -1
-    b = int(np.argmax(de))
-    if de[b] < 200:
+    selbst = erg.panzer == 99
+    drin = ((erg.ende_art == 1) | (erg.ende_art == 2)) & ~selbst & ~np.isnan(de)
+    gut = drin & (de >= 200)
+    if gut.any():
+        if feld.ziele:
+            zl = np.array(feld.ziele, np.float64).reshape(-1, 2)
+            dz = np.hypot(erg.ende_x[:, None] - zl[None, :, 0], erg.ende_y[:, None] - zl[None, :, 1]).min(axis=1)
+            b = int(np.argmin(np.where(gut, dz, 1e9)))
+        else:
+            b = int(np.argmax(np.where(gut, de, -1)))
+        return float(W.ravel()[b]), float(S.ravel()[b])
+    b = int(np.argmax(np.where(drin, de, -1)))
+    if not drin[b] or de[b] < 130:
         return None
     return float(W.ravel()[b]), float(S.ravel()[b])
+
+
+def bleibt_im_feld(feld: Feld, k: Konstanten, winkel: float, staerke: float, wind: float, schwerkraft: float = 1.0,
+                   wind_faktor: float = 1.0) -> bool:
+    """landet der Schuss im Feld (Boden/Panzer) oder nimmt er wenigstens eine Kiste/Drohne mit?"""
+    w_ = winkel + np.array([0.0, -1.0, 1.0])
+    e = simulieren(feld, k, w_, np.full(3, float(staerke)), wind, schwerkraft=schwerkraft, wind_faktor=wind_faktor)
+    ok = (e.ende_art == 1) | (e.ende_art == 2)
+    if e.bonus is not None:
+        ok |= e.bonus
+    return bool(ok.sum() >= 2)
+
+
+def mulde(boden, x: float, weit: int = 170) -> float:
+    """(„nicht in einer Schlucht stehen, so dass z. B. Granaten nicht so leicht reinfallen“): so viele
+    Pixel liegt der Platz x unter dem niedrigeren der beiden Ränder links und rechts (0 = frei oder Kuppe)."""
+    b = np.asarray(boden, np.float64)
+    n = len(b)
+    xi = int(np.clip(x, 0, n - 1))
+    hier = np.nanmedian(b[max(0, xi - 8):xi + 9]) if np.isfinite(b[max(0, xi - 8):xi + 9]).any() else np.nan
+    li, re = b[max(0, xi - weit):max(0, xi - 22)], b[min(n, xi + 22):min(n, xi + weit)]
+    if np.isnan(hier) or len(li) < 20 or len(re) < 20 or not np.isfinite(li).any() or not np.isfinite(re).any():
+        return 0.0
+    return float(max(0.0, min(hier - np.nanpercentile(li, 5), hier - np.nanpercentile(re, 5))))
 
 
 def naher_versuch(feld: Feld, k: Konstanten, wind: float, schwerkraft: float = 1.0,
@@ -1614,7 +1698,8 @@ def naher_versuch(feld: Feld, k: Konstanten, wind: float, schwerkraft: float = 1
         dm = np.where(ok, dm, 1e4)
         return dm, zi
 
-    W, S = np.meshgrid(np.arange(9, 172, 2.0), np.arange(10, 101, 2.0), indexing="ij")
+    W, S = np.meshgrid(np.arange(-60, 241, 2.0) if schwerkraft == 0 else np.arange(9, 172, 2.0), np.arange(10, 101, 2.0),
+                       indexing="ij")
     dm, zi = _abst(W.ravel(), S.ravel())
     g = np.minimum(dm.reshape(W.shape), 2000.0)
     nb = (np.roll(g, 1, 0) + np.roll(g, -1, 0) + np.roll(g, 1, 1) + np.roll(g, -1, 1)) / 4.0

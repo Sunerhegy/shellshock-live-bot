@@ -77,7 +77,11 @@ class Menue:
 
     def jetzt(self) -> tuple[str, np.ndarray | None, list]:
         img, z = self.lesen()
-        return zustand(z), img, z
+        zu = zustand(z)
+        if zu in ("hauptmenue", "lobby") and getattr(self, "kalibrieren", None) and self.kalibrieren():
+            img, z = self.lesen()
+            zu = zustand(z)
+        return zu, img, z
 
     def _ov_x(self, zeilen) -> tuple[int, int]:
         """X „Zurück zum Spiel“ – per OCR („x“ ganz oben rechts), sonst Basis 1830,48 skaliert.

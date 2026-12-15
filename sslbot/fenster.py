@@ -1,7 +1,9 @@
 """Fenster von ShellShock Live finden, Bild holen (PrintWindow, stört das Spiel nicht) und Eingaben senden.
 
-Koordinaten sind immer Client-Pixel des Spielfensters. Für feste HUD-Stellen rechnet `rel()` von der
-Basisgröße 1875x1360 (so wurde das Spiel beim Erkunden gemessen) auf die aktuelle Größe um.
+p457: Alle anderen Module rechnen IMMER in der Basisgröße 1875x1360 (so wurde das Spiel gemessen). Nur dieses Modul
+kennt das echte Fenster: `bild()` bringt das Bild auf die Basisgröße, `_maus()` rechnet Klicks zurück. So passen
+Lobby, Waffenliste und Items auf jedem Bildschirm. `normalgroesse()` wählt das größte Fenster im selben Seitenverhältnis,
+das auf den Bildschirm passt; `kalib` gleicht einen gemessenen Rest aus (siehe kalibrierung.py).
 """
 from __future__ import annotations
 
@@ -26,9 +28,14 @@ class _LASTINPUT(ctypes.Structure):
     _fields_ = [("cbSize", wintypes.UINT), ("dwTime", wintypes.DWORD)]
 
 try:
-    user32.SetProcessDPIAware()
+    user32.SetProcessDpiAwarenessContext.argtypes = [ctypes.c_void_p]
+    if not user32.SetProcessDpiAwarenessContext(ctypes.c_void_p(-4)):
+        user32.SetProcessDPIAware()
 except Exception:
-    pass
+    try:
+        user32.SetProcessDPIAware()
+    except Exception:
+        pass
 
 TITEL = "ShellShockLive"
 BASIS_B, BASIS_H = 1875, 1360
@@ -45,9 +52,16 @@ class _BIH(ctypes.Structure):
                 ("c", ctypes.c_uint32), ("d", ctypes.c_uint32)]
 
 
+class _MONINFO(ctypes.Structure):
+    _fields_ = [("cbSize", wintypes.DWORD), ("rcMonitor", wintypes.RECT), ("rcWork", wintypes.RECT),
+                ("dwFlags", wintypes.DWORD)]
+
+
 class Fenster:
     def __init__(self) -> None:
         self.h = 0
+        self._vb_n: dict[int, int] = {}
+        self.kalib = (1.0, 0.0, 1.0, 0.0)
         self.haengt_seit = None
         self.log_fn = None
         self.sanft = True
@@ -196,31 +210,104 @@ class Fenster:
         user32.ClientToScreen(self.h, ctypes.byref(p))
         return p.x, p.y, r.right, r.bottom
 
+    def bildschirm(self) -> tuple[tuple[int, int, int, int], tuple[int, int, int, int]]:
+        """(ganzer Bildschirm, nutzbare Fläche ohne Taskleiste) des Bildschirms, auf dem das Spiel liegt (x, y, b, h)."""
+        user32.MonitorFromWindow.restype = ctypes.c_void_p
+        m = user32.MonitorFromWindow(self.h, 2)
+        mi = _MONINFO(ctypes.sizeof(_MONINFO))
+        user32.GetMonitorInfoW(ctypes.c_void_p(m), ctypes.byref(mi))
+        f = lambda q: (q.left, q.top, q.right - q.left, q.bottom - q.top)
+        return f(mi.rcMonitor), f(mi.rcWork)
+
+    @staticmethod
+    def zielgroesse(frei_b: int, frei_h: int) -> tuple[int, int]:
+        """Größte Spielfläche im Seitenverhältnis 1875:1360, die in frei_b x frei_h passt (nie größer als die Basis)."""
+        k = min(1.0, frei_b / BASIS_B, frei_h / BASIS_H)
+        return int(BASIS_B * k), int(BASIS_H * k)
+
+    def vollbild(self) -> bool:
+        """Randloses Vollbild bzw. Fenster ohne Titelleiste, das den ganzen Bildschirm füllt."""
+        (_, _, mb, mh), _ = self.bildschirm()
+        _, _, w, h = self.client()
+        stil = user32.GetWindowLongW(self.h, -16)
+        return w >= mb - 2 and h >= mh - 2 and not (stil & 0x00C00000)
+
     def normalgroesse(self) -> bool:
-        """Client auf 1875x1360 zurücksetzen. Das Fenster stand bei 1779 bzw. 1746 px Breite – alle
-        festen Menü-Koordinaten (Einstellungs-Panel, Bereit-Haken, Rauswerfen) sind auf 1875 gemessen und lagen
-        daneben (Bereit-Haken falsch gelesen, Steam-Profile statt Rauswerfen). True = Größe geändert."""
-        if not self.offen() or user32.IsIconic(self.h) or user32.IsZoomed(self.h):
+        """p135/p457: Spielfläche auf die passende Größe bringen: 1875x1360 oder, wenn der Bildschirm kleiner ist, das größte
+        Fenster im selben Seitenverhältnis. Nur dann liegen alle gemessenen Stellen richtig. True = geändert."""
+        if not self.offen() or user32.IsIconic(self.h):
             return False
-        w, h = self.groesse()
-        if (w, h) == (BASIS_B, BASIS_H) or w <= 0 or h <= 0:
-            return False
+        geaendert = False
+        if self.vollbild() and self._vb_n.get(self.h, 0) < 2:
+            if self._sicher_vorne():
+                self._vb_n[self.h] = self._vb_n.get(self.h, 0) + 1
+                user32.keybd_event(0x12, 0x38, 0, 0)
+                user32.keybd_event(0x0D, 0x1C, 0, 0)
+                time.sleep(0.05)
+                user32.keybd_event(0x0D, 0x1C, 2, 0)
+                user32.keybd_event(0x12, 0x38, 2, 0)
+                self._eigene_eingabe()
+                time.sleep(2.0)
+                geaendert = True
+        if user32.IsZoomed(self.h):
+            user32.ShowWindow(self.h, 9)
+            time.sleep(0.8)
+            geaendert = True
+        _, _, w, h = self.client()
+        if w <= 0 or h <= 0:
+            return geaendert
         r = wintypes.RECT()
         user32.GetWindowRect(self.h, ctypes.byref(r))
-        ow = (r.right - r.left) + (BASIS_B - w)
-        oh = (r.bottom - r.top) + (BASIS_H - h)
-        user32.SetWindowPos(self.h, 0, r.left, r.top, ow, oh, 0x0004 | 0x0010)
+        _, (ax, ay, ab, ah) = self.bildschirm()
+        rb, rh = (r.right - r.left) - w, (r.bottom - r.top) - h
+        if w == BASIS_B and h == BASIS_H:
+            zb, zh = w, h
+        else:
+            zb, zh = self.zielgroesse(ab - max(0, rb - 16), ah - max(0, rh - 8))
+        cx, cy, _, _ = self.client()
+        (mx, my, mb, mh), _ = self.bildschirm()
+        x, y = r.left, r.top
+        if cx < mx or cx + zb > mx + mb:
+            x = max(ax - 8, min(x, ax + ab - zb - rb + 8))
+        if cy < my or cy + zh > my + mh:
+            y = max(ay, min(y, ay + ah - zh - rh + 8))
+        if (abs(w - zb) <= 1 and abs(h - zh) <= 1) and (x, y) == (r.left, r.top):
+            return geaendert
+        user32.SetWindowPos(self.h, 0, x, y, zb + rb, zh + rh, 0x0004 | 0x0010)
         time.sleep(0.8)
-        return True
+        _, _, w2, h2 = self.client()
+        return geaendert or (w2, h2) != (w, h) or (x, y) != (r.left, r.top)
 
-    def groesse(self) -> tuple[int, int]:
+    def echte_groesse(self) -> tuple[int, int]:
         _, _, w, h = self.client()
         return w, h
 
+    def groesse(self) -> tuple[int, int]:
+        """Größe, in der der Bot rechnet: immer die Basis."""
+        return BASIS_B, BASIS_H
+
     def rel(self, x: float, y: float) -> tuple[int, int]:
-        """Basis-Koordinate (1875x1360) -> aktuelle Client-Koordinate."""
-        w, h = self.groesse()
-        return int(round(x * w / BASIS_B)), int(round(y * h / BASIS_H))
+        return int(round(x)), int(round(y))
+
+    def zu_echt(self, x: float, y: float) -> tuple[float, float]:
+        """Basis-Koordinate -> echte Client-Koordinate (Fenstergröße + gemessener Rest)."""
+        _, _, w, h = self.client()
+        a, b, c, d = self.kalib
+        return (a * x + b) * w / BASIS_B, (c * y + d) * h / BASIS_H
+
+    def _auf_basis(self, a: np.ndarray) -> np.ndarray:
+        """Echtes Bild -> Basisgröße. Gleiche Größe und keine Restabweichung: unverändert."""
+        h, w = a.shape[:2]
+        if (w, h) == (BASIS_B, BASIS_H) and self.kalib == (1.0, 0.0, 1.0, 0.0):
+            return a
+        import cv2
+        if self.kalib == (1.0, 0.0, 1.0, 0.0):
+            return cv2.resize(a, (BASIS_B, BASIS_H), interpolation=cv2.INTER_AREA if w > BASIS_B else cv2.INTER_CUBIC)
+        k, b, c, d = self.kalib
+        fx, fy = w / BASIS_B, h / BASIS_H
+        m = np.float32([[k * fx, 0, b * fx], [0, c * fy, d * fy]])
+        return cv2.warpAffine(a, m, (BASIS_B, BASIS_H), flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP,
+                              borderMode=cv2.BORDER_REPLICATE)
 
     def vorne(self) -> bool:
         return user32.GetForegroundWindow() == self.h
@@ -256,7 +343,7 @@ class Fenster:
         return False
 
     def bild(self) -> np.ndarray | None:
-        """RGB-Bild des Client-Bereichs (H x W x 3, uint8)."""
+        """RGB-Bild des Client-Bereichs, auf 1360 x 1875 x 3 gebracht (uint8)."""
         if not self.offen():
             return None
         if self._haenger():
@@ -280,7 +367,7 @@ class Fenster:
         gdi32.DeleteDC(mdc)
         user32.ReleaseDC(self.h, hdc)
         a = np.frombuffer(buf, dtype=np.uint8).reshape(h, w, 4)
-        return a[:, :, 2::-1].copy()
+        return self._auf_basis(a[:, :, 2::-1].copy())
 
     def taste(self, name: str, n: int = 1, halten: float = 0.03, pause: float = 0.025) -> None:
         if not self._sicher_vorne():
@@ -315,8 +402,9 @@ class Fenster:
     def _maus(self, x: int, y: int) -> None:
         self._schub_auf()
         x0, y0, _, _ = self.client()
-        user32.SetCursorPos(int(x0 + x), int(y0 + y))
-        self._bot_pos = (int(x0 + x), int(y0 + y))
+        ex, ey = self.zu_echt(x, y)
+        user32.SetCursorPos(int(x0 + ex), int(y0 + ey))
+        self._bot_pos = (int(x0 + ex), int(y0 + ey))
         self._eigene_eingabe()
 
     def klick(self, x: int, y: int, warten: float = 0.08) -> None:
