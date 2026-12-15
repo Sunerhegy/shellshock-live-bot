@@ -1,5 +1,5 @@
 ﻿# ShellShock-Live-Bot – Installer (Windows)
-# Braucht das Bot Control Center (Dashboard). Fehlt es oder ist es veraltet, installiert dieser Installer es zuerst:
+# Braucht das Bot Control Center (Dashboard). Fehlt es oder ist es älter als $MinDashboard, installiert bzw. aktualisiert dieser Installer es zuerst:
 #   1. aus -DashboardQuelle <Ordner>, 2. aus dem Nachbarordner ..\Dashboard (beide Repos nebeneinander entpackt),
 #   3. sonst als ZIP von GitHub ($DashboardRepo).
 # Installiert den Bot nach <Dashboard>\bots\shellshock-live, legt eine eigene Python-Umgebung an und
@@ -18,7 +18,8 @@ $DashboardRepo = 'Sunerhegy/bot-control-center'
 $ErrorActionPreference = 'Stop'
 $Quelle = Split-Path -Parent $PSScriptRoot
 $Home_ = if ($env:DASHBOARD_CONTROL_HOME) { $env:DASHBOARD_CONTROL_HOME } else { Join-Path $HOME '.bot-control-center' }
-$MinDashboard = [version]'1.0.0'
+# Ab 1.4.0 gibt es die Startknöpfe je Modus (4,08x Farm / 3,42x 1 gegen 1).
+$MinDashboard = [version]'1.4.0'
 
 function Info($de, $en) { Write-Host "  $de" -ForegroundColor Cyan; Write-Host "  $en" -ForegroundColor DarkGray }
 function Ok($de, $en)   { Write-Host "  OK  $de / $en" -ForegroundColor Green }
@@ -59,14 +60,38 @@ function DashboardProblem {
   return $null
 }
 
+# Ordner eines schon installierten Dashboards (auch bei einer älteren Version), sonst $null.
+function DashboardOrdner {
+  if (-not (Test-Path $markerDatei)) { return $null }
+  try { $o = [string](Get-Content $markerDatei -Raw -Encoding UTF8 | ConvertFrom-Json).app_dir } catch { return $null }
+  if ($o -and (Test-Path (Join-Path $o 'package.json'))) { return $o.TrimEnd('\') }
+  return $null
+}
+
 function DashboardInstallieren {
   $inst = $null; $tmp = $null
+  # Ein vorhandenes Dashboard wird in seinem Ordner aktualisiert, nicht ein zweites Mal woanders installiert.
+  $ordner = DashboardOrdner
+  if ($ordner) {
+    $offen_ = Get-CimInstance Win32_Process -Filter "Name='electron.exe' OR Name='node.exe'" -ErrorAction SilentlyContinue |
+      Where-Object { $_.CommandLine -and $_.CommandLine.IndexOf($ordner, [StringComparison]::OrdinalIgnoreCase) -ge 0 }
+    if ($offen_) {
+      Stopp 'Das Dashboard muss aktualisiert werden, läuft aber noch. Bitte Bots stoppen, das Dashboard schließen und den Installer erneut starten.' `
+            'The dashboard needs an update but is still running. Please stop the bots, close the dashboard and run the installer again.'
+    }
+  }
   $kand = @()
   if ($DashboardQuelle) { $kand += $DashboardQuelle }
   $kand += (Join-Path (Split-Path -Parent $Quelle) 'Dashboard')
   foreach ($k in $kand) {
     $f = Join-Path $k 'installer\install.ps1'
-    if ((Test-Path $f) -and (Test-Path (Join-Path $k 'dashboard-core'))) { $inst = $f; break }
+    if (-not ((Test-Path $f) -and (Test-Path (Join-Path $k 'dashboard-core')))) { continue }
+    try { $kv = [version](Get-Content (Join-Path $k 'package.json') -Raw -Encoding UTF8 | ConvertFrom-Json).version } catch { $kv = [version]'0.0.0' }
+    if ($kv -lt $MinDashboard) {
+      Info "Der Ordner $k enthält nur Version $kv und wird übersprungen." "The folder $k only contains version $kv and is skipped."
+      continue
+    }
+    $inst = $f; break
   }
   if ($inst) {
     Info "Installiere das Dashboard aus $(Split-Path -Parent (Split-Path -Parent $inst)) ..." "Installing the dashboard from $(Split-Path -Parent (Split-Path -Parent $inst)) ..."
@@ -93,7 +118,9 @@ function DashboardInstallieren {
     if (-not $f) { Stopp 'Im heruntergeladenen Paket ist kein Dashboard-Installer.' 'The downloaded package contains no dashboard installer.' }
     $inst = $f.FullName
   }
-  & powershell -NoProfile -ExecutionPolicy Bypass -File $inst -OhneStart
+  $opt = @('-OhneStart')
+  if ($ordner) { $opt += @('-Ziel', $ordner) }
+  & powershell -NoProfile -ExecutionPolicy Bypass -File $inst @opt
   $rc = $LASTEXITCODE
   if ($tmp) { Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue }
   if ($rc -ne 0) { Stopp 'Die Dashboard-Installation ist fehlgeschlagen (Meldungen oben).' 'The dashboard installation failed (see messages above).' }
@@ -101,7 +128,7 @@ function DashboardInstallieren {
 
 $problem = DashboardProblem
 if ($problem) {
-  Info "Bot Control Center (Dashboard): $($problem[0]) - wird jetzt zuerst installiert." "Bot Control Center (dashboard): $($problem[1]) - installing it first."
+  Info "Bot Control Center (Dashboard): $($problem[0]) - wird jetzt zuerst $(if (DashboardOrdner) { 'aktualisiert' } else { 'installiert' })." "Bot Control Center (dashboard): $($problem[1]) - $(if (DashboardOrdner) { 'updating' } else { 'installing' }) it first."
   Write-Host ""
   DashboardInstallieren
   Write-Host ""

@@ -89,11 +89,11 @@ In der eigenen leeren Lobby wartet der Bot etwa 10 Minuten. Danach sucht er eine
 
 **Voraussetzungen:** Windows 10/11, [Python](https://www.python.org) 3.11+ und [Node.js](https://nodejs.org) 20+ (der Installer bietet beides über `winget` an), ShellShock Live über Steam mit Spielsprache Deutsch.
 
-Der Installer prüft das Dashboard (1.0.0 oder neuer) und installiert es bei Bedarf: aus einem Ordner `Dashboard` neben diesem, wenn beide Repos nebeneinander entpackt sind, sonst als Download von GitHub. Danach kopiert er den Bot nach `<Dashboard>\bots\shellshock-live`, legt eine eigene Python-Umgebung an und meldet den Bot an, die Kachel erscheint sofort. Ein erneuter Aufruf aktualisiert den Bot und behält, was er gelernt hat (Kalibrierung, Waffenwerte). `Uninstall.bat` entfernt den Bot, mit `-VaultLoeschen` auch seine Daten im Vault.
+Der Installer braucht das Dashboard ab 1.4.0. Fehlt es oder ist es älter, richtet er es zuerst ein oder aktualisiert es im vorhandenen Ordner: aus einem Ordner `Dashboard` neben diesem, wenn beide Repos nebeneinander entpackt sind, sonst als Download von GitHub. Danach kopiert er den Bot nach `<Dashboard>\bots\shellshock-live`, legt eine eigene Python-Umgebung an und meldet den Bot an, die Kachel erscheint sofort. Ein erneuter Aufruf aktualisiert den Bot und behält, was er gelernt hat (Kalibrierung, Waffenwerte). `Uninstall.bat` entfernt den Bot, mit `-VaultLoeschen` auch seine Daten im Vault.
 
 ## Benutzung
 
-1. Im Dashboard starten **4,08x Farm** und **3,42x 1 gegen 1** die beiden Modi. Ein Klick auf den anderen Knopf wechselt den Modus im laufenden Betrieb. Die Knöpfe brauchen Bot Control Center 1.4.0, bei älteren Versionen wählst du das Preset unter **Just Play**. Unter **Custom** stellst du Lobby, Zugdauer, Rauswurf, 3-fach-Tempo, Zielen und mehr ein.
+1. Im Dashboard starten **4,08x Farm** und **3,42x 1 gegen 1** die beiden Modi. Ein Klick auf den anderen Knopf wechselt den Modus im laufenden Betrieb. Unter **Custom** stellst du Lobby, Zugdauer, Rauswurf, 3-fach-Tempo, Zielen und mehr ein.
 2. Für jede eigene Eingabe holt der Bot das Spielfenster nach vorne und gibt danach dein Fenster und deine Mausposition zurück. Er wartet bis zu 0,8 Sekunden auf eine Tipp-Pause. Du kannst am PC weiterarbeiten, wirst aber kurz unterbrochen. Zum Beenden im Dashboard **Stopp** drücken.
 3. Im Farm-Modus schreibt der Bot zu Beginn jeder Runde einmal „gl hf Sunerhegy“ in den Spielchat. Das ist das Wasserzeichen des Projekts.
 

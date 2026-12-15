@@ -89,11 +89,11 @@ The bot waits about 10 minutes in its own empty lobby, then looks for an open 3,
 
 **Requirements:** Windows 10/11, [Python](https://www.python.org) 3.11+ and [Node.js](https://nodejs.org) 20+ (the installer offers both through `winget`), ShellShock Live on Steam with the game language set to German.
 
-The installer checks for the dashboard (1.0.0 or newer) and installs it when needed: from a `Dashboard` folder next to this one if you unzipped both repos side by side, otherwise as a download from GitHub. It then copies the bot to `<dashboard>\bots\shellshock-live`, creates a private Python environment and registers the bot, so the tile appears right away. Running it again updates the bot and keeps what it learned (calibration, weapon values). `Uninstall.bat` removes the bot; `-VaultLoeschen` also deletes its data in the vault.
+The installer needs dashboard 1.4.0 or newer. If it is missing or older, the installer sets it up or updates it in place first: from a `Dashboard` folder next to this one if you unzipped both repos side by side, otherwise as a download from GitHub. It then copies the bot to `<dashboard>\bots\shellshock-live`, creates a private Python environment and registers the bot, so the tile appears right away. Running it again updates the bot and keeps what it learned (calibration, weapon values). `Uninstall.bat` removes the bot; `-VaultLoeschen` also deletes its data in the vault.
 
 ## Use
 
-1. In the dashboard, **4,08x farm** and **3,42x one on one** start the two modes. Clicking the other button while the bot runs switches the mode. The buttons need Bot Control Center 1.4.0; on older versions pick the preset under **Just Play**. **Custom** lets you change lobby, turn time, kicking, 3x speed, aiming and more.
+1. In the dashboard, **4,08x farm** and **3,42x one on one** start the two modes. Clicking the other button while the bot runs switches the mode. **Custom** lets you change lobby, turn time, kicking, 3x speed, aiming and more.
 2. For each of its own inputs the bot brings the game window to the front, then gives your window and mouse position back. It waits up to 0.8 seconds for a pause in your typing. You can keep using the PC, but expect short interruptions. Press **Stop** in the dashboard to end it.
 3. In the farm mode the bot writes "gl hf Sunerhegy" in the game chat once at the start of each round. That is the project's watermark.
 

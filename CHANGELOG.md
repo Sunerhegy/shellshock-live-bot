@@ -5,6 +5,16 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-15
+
+### Changed
+- The installer now requires Bot Control Center 1.4.0. An older dashboard is updated automatically, so the start buttons for both modes are always there.
+
+### Fixed
+- A dashboard in a custom folder is updated in that folder. Before, the installer would have set up a second one in the default location.
+- A `Dashboard` folder next to the bot is skipped when it holds an older version than required. The installer then downloads the current one.
+- If the dashboard needs an update but is still running, the installer says so before it downloads anything.
+
 ## [1.4.0] - 2026-12-15
 
 ### Added
