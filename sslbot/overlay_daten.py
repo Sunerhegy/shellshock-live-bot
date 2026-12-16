@@ -72,6 +72,11 @@ def plan(lage, feld, w, plan, winkel, staerke, modell: str = "", wiki_typ: str =
                 "extras": plan.extras, "direkt": plan.direkt,
                 "ende": [_f(a) for a in plan.ende] if getattr(plan, "ende", None) else None,
             }
+        try:
+            from . import schaden
+            d["schaden"] = schaden.schaetzen(feld, w, plan)
+        except Exception:
+            d["schaden"] = None
         _stand = d
         _schreiben()
     except Exception:

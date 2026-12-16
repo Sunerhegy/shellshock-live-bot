@@ -243,6 +243,18 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
     regen_z = np.full(n, -1, np.int16)
     regen_bits = np.zeros(n, np.int64)
     regen_ich = np.zeros(n, bool)
+    _dach = np.full(len(feld.ziele), -1e9)
+    if regen:
+        for _j, (_gx, _gy) in enumerate(feld.ziele):
+            for (_x1, _y1, _x2, _y2) in feld.striche:
+                if min(_x1, _x2) - 15.0 <= _gx <= max(_x1, _x2) + 15.0:
+                    _u = min(1.0, max(0.0, (_gx - _x1) / (_x2 - _x1))) if abs(_x2 - _x1) > 1e-6 else 0.0
+                    _sy = _y1 + _u * (_y2 - _y1)
+                    if _sy < _gy - 25.0:
+                        _dach[_j] = max(_dach[_j], _sy)
+            for (_kx, _ky, _kr) in feld.kreise:
+                if abs(_gx - _kx) < _kr and _ky < _gy - 25.0:
+                    _dach[_j] = max(_dach[_j], _ky + float(np.sqrt(max(0.0, _kr * _kr - (_gx - _kx) ** 2))))
     t_ende = np.full(n, np.nan)
     if apex_merken:
         apex_vor = np.full((n, 2), np.nan)
@@ -466,7 +478,7 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
             _gilt = aktiv[i] & ((abpr[i] > 0) if PFLICHT_BANDE else (s * dt > 1.2))
             if _gilt.any():
                 jj = np.nonzero(_gilt)[0]
-                _ub = (np.abs(x1[jj, None] - ziele[None, :, 0]) < 9.0) & (y1[jj, None] < ziele[None, :, 1] - 25)
+                _ub = (np.abs(x1[jj, None] - ziele[None, :, 0]) < 9.0) & (y1[jj, None] < ziele[None, :, 1] - 25) & (y1[jj, None] > _dach[None, :])
                 _hz = _ub.any(axis=1)
                 if _hz.any():
                     gi = i[jj[_hz]]
@@ -979,6 +991,9 @@ def _bewerten(erg: Ergebnis, feld: Feld, splash: float, rollen: int | None = Non
                     for (_kx, _ky, _kr) in feld.kreise:
                         _ged |= (np.abs(_ex - _kx) < _kr + 5.0) & (_ky + _kr < _ey - 15.0)
                     d = np.where(_ged[:, None], 1e4, d)
+                    from . import schaden as _sch
+                    _zu = np.array([_sch.himmel_frei(feld, _g[0], _g[1]) < 0.6 for _g in ziele])
+                    d = np.where(_zu[None, :], 1e4, d)
             dm = d.min(axis=1)
             nah = dm < splash
             idx = np.nonzero(boden)[0][nah]

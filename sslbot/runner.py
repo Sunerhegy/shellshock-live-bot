@@ -17,7 +17,7 @@ import numpy as np
 from PIL import Image
 
 from . import ocr, overlay_daten, physik, sicht, tempo, waffen
-from . import kalibrierung, konto
+from . import kalibrierung, konto, schaden
 from . import waffen_db
 from .beschreibung import LOBBY_1G1, LOBBY_STANDARD
 from .fenster import Fenster
@@ -3175,8 +3175,7 @@ class Runner:
             return ()
         return self.FAECHER.get((w.familie, w.stufe)) or self.FAECHER.get((w.familie, None)) or ()
 
-    VON_OBEN = {"air", "asteroid", "beacon", "carpetbomb", "cat", "godrays", "pinpoint", "rain",
-                "acidrain", "satellite", "star", "storm", "stickybomb"}
+    VON_OBEN = schaden.HIMMEL
 
     def plan_fuer(self, feld, k, lage, w, schnell: bool = False):
         pl = self._plan_fuer_roh(feld, k, lage, w, schnell)
@@ -3298,6 +3297,10 @@ class Runner:
             _m.append("wirft entlang der ganzen Bahn senkrecht ab – jeder überflogene Gegner zählt")
         if w and w.familie == "spike":
             _m.append("Dornen-Sicherheitsabstand 420 px")
+        if w and w.familie in self.DURCH_BANDEN and (feld.striche or feld.kreise):
+            import dataclasses
+            feld = dataclasses.replace(feld, striche=[], kreise=[])
+            _m.append("Kugeln gehen durch Banden")
         if w and w.familie in self.VERSTECKTE_BAHN and feld.striche:
             import dataclasses
             feld = dataclasses.replace(feld, striche=[])
@@ -3358,7 +3361,8 @@ class Runner:
                                                             or (w.familie == "stickybomb" and w.stufe == 2))
                                        else 0.0))
 
-    DURCH_BODEN = ("rainbow", "laserbeam", "sausage")
+    DURCH_BODEN = ("rainbow", "laserbeam", "sausage", "through")
+    DURCH_BANDEN = ("glock", "rifle", "uzi", "laserbeam")
     VERSTECKTE_BAHN = ("witch", "spaz", "rocketfire")
 
     def kiste_waehlen(self, lage, feld):

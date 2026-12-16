@@ -5,6 +5,16 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-16
+
+### Added
+- `daten/schaden_modell.json` with the average damage per hit for 159 weapon levels, measured on the practice range. The bot uses it to estimate the damage per enemy for each planned shot and writes the estimate to `daten/overlay.json`. It does not affect weapon choice yet.
+
+### Fixed
+- Weapons that strike from above no longer count as a hit when a bounce wall covers the enemy. Magic Shower and the seagulls only count where they drop below the wall. Bounstrike, Kamikaze and 2012 are now treated as strikes from above too.
+- Glock, M4, UZI and Laser Beam weapons are planned as straight shots through bounce walls. Before, the plan bounced them off the walls.
+- Flintlock and Blunderbuss are planned as shots that pass through the ground.
+
 ## [1.5.0] - 2026-12-15
 
 ### Added
