@@ -5,6 +5,22 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-17
+
+### Added
+- Weapon choice now uses the expected damage of the planned shot: damage per enemy, capped at the health that enemy has left, minus damage to the own tank, with a bonus for kills. The measured damage per hit also feeds into which enemy is preferred.
+- `daten/waffen_bande.tsv` with aimed shots and hits per weapon, measured on the practice range with bounce walls. In the farm mode the hit chance of a weapon is blended with this rate.
+- Homing Missile and Homing Rockets are simulated with their steering: from the top of the arc they turn towards the nearest enemy.
+- ShockShell Trio, Rampage and Riot are planned as weapons that run along the ground. They do not count as a hit when the shot has to touch a bounce wall first.
+
+### Changed
+- For weapons that strike from above, enemies without a bounce wall over them are preferred.
+- Updated weapon data and damage values.
+
+### Fixed
+- One-Bounce to Seven-Bounce: contacts with walls count as bounces too, and the shot only explodes after the last one. Five-Bounce and Seven-Bounce are rated lower in the farm mode, Bouncy Ball and Super Ball no longer count as a hit there.
+- The witch, Spaz and Rocket Fire weapons: a planned path that crosses a straight bounce wall is marked as risky. Before, these walls were ignored.
+
 ## [1.5.1] - 2026-12-16
 
 ### Added

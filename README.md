@@ -22,7 +22,7 @@ An XP-farming bot for ShellShock Live on Steam. It joins or hosts XP-farm lobbie
 - **Lobbies.** Joins or creates the XP-farm lobby, kicks players who are not ready after a set time and presses 3x speed after the battle.
 - **Two modes.** The 4,08x XP farm with up to eight players, or a fast 3,42x duel. Each has its own start button.
 - **Aiming.** Simulates every angle and power pair at once (gravity, wind, bounce walls) and takes the shot with the most expected hits. After each shot it re-fits the model to the flight path it saw.
-- **Weapon choice.** A database of 438 weapon levels (damage, flight type, splits, radius) ranks the weapons in hand by expected XP.
+- **Weapon choice.** A database of 438 weapon levels (damage, flight type, splits, radius) ranks the weapons in hand by expected XP. The damage the planned shot should do to each enemy, capped at their remaining health, counts too.
 - **Extras on the way.** Prefers shots through x2/x3 bubbles, then portals and bounce walls. When no enemy is in reach it shoots down a crate or drone.
 - **Movement.** Drives towards the map edge at round start, and to a better spot when no safe bounce shot is possible from where it stands. It avoids ravines, where grenades roll in.
 - **Crates.** Drives to crates in reach at the start of its turn.

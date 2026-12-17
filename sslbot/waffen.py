@@ -429,6 +429,24 @@ def gemessen(wid: str, abstand_px: float) -> float | None:
     return next((v[j] for j in sorted(range(3), key=lambda j: abs(j - i)) if v[j] is not None), None)
 
 
+_bande: dict | None = None
+
+
+def bande_quote(wid: str):
+    """(gezielte Schüsse, Treffer) dieser Waffe im Schießstand mit Banden, None = nicht gemessen."""
+    global _bande
+    if _bande is None:
+        _bande = {}
+        try:
+            for z in (DATEN / "waffen_bande.tsv").read_text(encoding="utf-8").splitlines():
+                t = z.split("\t")
+                if not z.startswith("#") and len(t) >= 4:
+                    _bande[t[0]] = (int(t[1]), int(t[2]))
+        except Exception:
+            pass
+    return _bande.get(wid)
+
+
 def wert(w: Waffe, abstand_px: float | None = None, n_gegner: int = 1) -> float:
     """Erwarteter Schaden = Trefferchance x lagebezogenes Potenzial."""
     return p_treffer(w) * potenzial(w, abstand_px, n_gegner)

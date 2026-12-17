@@ -165,7 +165,8 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
                durch_boden: bool = False, geld_px: float = 0.0,
                boden_hops: int = 0, hop_splash: float = 40.0, hop_e: float = HOP_E,
                hop_knall: bool = True, hop_rand: bool = False, apex_merken: bool = False,
-               panzer_aus: bool = False, tunnel: bool = False, treff_r: float = 0.0, regen: bool = False) -> Ergebnis:
+               panzer_aus: bool = False, tunnel: bool = False, treff_r: float = 0.0, regen: bool = False,
+               lenk=None, sperr=(), hop_alle: bool = False) -> Ergebnis:
     """Alle Kandidaten gleichzeitig fliegen lassen. schwerkraft/wind_faktor für Waffen, die anders fliegen
     (z. B. Sniper: 0/0)."""
     n = len(winkel)
@@ -227,6 +228,7 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
     sch_fertig = np.zeros(n, bool)
     sch_abpr = np.zeros(n, np.int16)
     nach_apex = np.zeros(n, bool)
+    lenk_z = np.full(n, -1, np.int16)
     KANTE_PX = 24.0
     KANTE_NAH = 18.0
     if durch_boden:
@@ -259,6 +261,17 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
     if apex_merken:
         apex_vor = np.full((n, 2), np.nan)
         apex_nach = np.full((n, 2), np.nan)
+
+    def _hop_bande(gi, h):
+        """(18 Aufnahmen 5x-/7x-Hüpfer): Banden zählen als Sprung; sind alle Sprünge verbraucht, explodiert er dort"""
+        leer = hops[gi] <= 0
+        if leer.any():
+            g_ = gi[leer]
+            art[g_] = 1
+            ende_x[g_], ende_y[g_] = x1[h][leer], y1[h][leer]
+            ende_vx[g_], ende_vy[g_] = vx[g_], vy[g_]
+            aktiv[g_] = False
+        hops[gi] = np.maximum(hops[gi] - 1, 0)
 
     for s in range(schritte):
         if not aktiv.any():
@@ -296,7 +309,22 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
             vy[i] += np.where(nach_apex[i], ay * apex_g, ay) * dt
             nach_apex[i] |= (vy[i] >= 0)
         else:
+            _vyl = vy[i].copy() if lenk else None
             vy[i] += ay * dt
+            if lenk and len(ziele):
+                _neu = (lenk_z[i] < 0) & (_vyl < 0) & (vy[i] >= 0)
+                if _neu.any():
+                    _gl = i[_neu]
+                    lenk_z[_gl] = np.argmin(np.hypot(x[_gl][:, None] - ziele[None, :, 0], y[_gl][:, None] - ziele[None, :, 1]), axis=1)
+                _gl = i[lenk_z[i] >= 0]
+                if len(_gl):
+                    _v = np.maximum(np.hypot(vx[_gl], vy[_gl]), lenk[1]) + lenk[2] * dt
+                    _wi = np.arctan2(vy[_gl], vx[_gl])
+                    _so = np.arctan2(ziele[lenk_z[_gl], 1] - y[_gl], ziele[lenk_z[_gl], 0] - x[_gl])
+                    _dw = (_so - _wi + np.pi) % (2 * np.pi) - np.pi
+                    _mx = _v / lenk[0] * dt
+                    _wi = _wi + np.clip(_dw, -_mx, _mx)
+                    vx[_gl], vy[_gl] = np.cos(_wi) * _v, np.sin(_wi) * _v
         if apex_merken:
             ap = (vy_vor < 0) & (vy[i] >= 0)
             if ap.any():
@@ -354,6 +382,8 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
                 y1[h] = py + vy[gi] * dt * (1 - t)
                 ab1_x[gi[abpr[gi] == 0]] = px[abpr[gi] == 0]
                 abpr[gi] += 1
+                if hop_alle:
+                    _hop_bande(gi, h)
                 t_ab[gi] = s * dt
                 nach_apex[gi] = vy[gi] >= 0
                 sperre[gi, j] = 3
@@ -402,10 +432,20 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
                     y1[h] = py + vy[gi] * dt * (1 - t)
                     ab1_x[gi[abpr[gi] == 0]] = px[abpr[gi] == 0]
                     abpr[gi] += 1
+                    if hop_alle:
+                        _hop_bande(gi, h)
                     t_ab[gi] = s * dt
                     nach_apex[gi] = vy[gi] >= 0
                     sperre[gi, jj] = 3
         sperre[i] = np.maximum(sperre[i] - 1, 0)
+        for (_ax, _ay, _bx, _by) in sperr:
+            _d1 = (_bx - _ax) * (y0 - _ay) - (_by - _ay) * (x0 - _ax)
+            _d2 = (_bx - _ax) * (y1 - _ay) - (_by - _ay) * (x1 - _ax)
+            _d3 = (x1 - x0) * (_ay - y0) - (y1 - y0) * (_ax - x0)
+            _d4 = (x1 - x0) * (_by - y0) - (y1 - y0) * (_bx - x0)
+            _qu = (_d1 * _d2 < 0) & (_d3 * _d4 < 0)
+            if _qu.any():
+                kante[i[_qu]] = True
 
         if port:
             for P, Q in port:
@@ -464,6 +504,8 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
             d = np.hypot(x1[:, None] - ziele[None, :, 0], y1[:, None] - ziele[None, :, 1])
             r_l = lock_r if lock_r > 0 else panzer_r
             nah = d.min(axis=1) < np.where(abpr[i] > 0, treff_r if treff_r > 0 and lock_r <= 0 else r_l, r_l + (45.0 if lock_r > 0 else 14.0))
+            if hop_alle:
+                nah &= (hops[i] <= 0) & aktiv[i]
             if nah.any():
                 h = np.nonzero(nah)[0]
                 gi = i[h]
@@ -507,6 +549,8 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
         if s * dt > eigen_frei:
             de = np.hypot(x1 - (sx_[i] if ich_x is not None else sx_), y1 - (sy_[i] if ich_y is not None else sy_))
             selbst = (de < panzer_r + 16.0) & aktiv[i]
+            if hop_alle:
+                selbst &= hops[i] <= 0
             if selbst.any():
                 gi = i[selbst]
                 getroffen[gi] = 99
@@ -1312,14 +1356,14 @@ def zielen(feld: Feld, k: Konstanten, wind: float, splash: float = 70.0, zeit_ma
            hop_e: float = HOP_E, hop_knall: bool = True, hop_rand: bool = False,
            t_max: float = 0.0, nutzlast: bool = False, ab_nah_r: float = 0.0,
            feuerwerk: float = 0.0, pin_drift: float = 0.0, jet: bool = False,
-           buendel45: float = 0.0, scheitel_pflicht: bool = False, t_tanz: float = 0.0,
+           buendel45: float = 0.0, scheitel_pflicht: bool = False, lenk=None, sperr: tuple = (), hop_alle: bool = False, t_tanz: float = 0.0,
            oben_frei: bool = False, treff_r: float = 0.0, mitte: bool = True,
            regen: bool = False, teil: tuple = (), hopser: bool = False, salve_drift: float = 0.0, feger: bool = False, zufall: bool = False, sterne: int = 0) -> Plan | None:
     """Grob-Raster (2° x 2) -> beste Bereiche fein nachrechnen. Wählt den robustesten Treffer.
     faecher: Kugeln einer Mehrfach-Waffe als (Winkel-Versatz °, Stärke-Faktor); erste = Mitte."""
     t0 = time.time()
     import functools
-    simulieren = functools.partial(_simulieren, lock_r=lock_r, apex_g=apex_g, bumerang=bumerang, lock_x=lock_x,
+    simulieren = functools.partial(_simulieren, lenk=lenk, sperr=sperr, hop_alle=hop_alle, max_zeit=(34.0 if hop_alle else 14.0), lock_r=lock_r, apex_g=apex_g, bumerang=bumerang, lock_x=lock_x,
                                    durch_boden=durch_boden, geld_px=geld_px,
                                    boden_hops=boden_hops, hop_splash=hop_splash, hop_e=hop_e,
                                    hop_knall=hop_knall, hop_rand=hop_rand,

@@ -102,3 +102,16 @@ def schaetzen(feld, w, plan, basis=None) -> dict | None:
     return {"gegner": [round(a * mal) for a, _ in erg], "sperre": [b < 0.5 for _, b in erg],
             "ich": round(einer(feld.ich[0], feld.ich[1], False)[0]) if not regen else 0,
             "chance": min(0.97, 0.45 + 0.13 * hart)}
+
+
+def nutzen(feld, w, plan, hp=None) -> dict | None:
+    """(„den besten Schuss auf den sinnvollsten Gegner errechnen“): erwarteter Schaden über alle Gegner,
+    je Gegner höchstens sein restliches Leben; eigener Schaden wird abgezogen. kills = Gegner, die der Schuss erledigt."""
+    s = schaetzen(feld, w, plan)
+    if not s:
+        return None
+    hp = hp if hp and len(hp) == len(s["gegner"]) else [None] * len(s["gegner"])
+    summe = sum(min(d, h) if h is not None else d for d, h in zip(s["gegner"], hp))
+    kills = sum(1 for d, h in zip(s["gegner"], hp) if h is not None and d >= 1.1 * h and d > 0)
+    return {"schaden": max(0.0, float(summe) - float(s["ich"])), "kills": kills, "gegner": s["gegner"],
+            "ich": s["ich"], "sperre": s["sperre"]}

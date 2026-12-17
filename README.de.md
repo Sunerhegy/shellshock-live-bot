@@ -22,7 +22,7 @@ Ein XP-Farm-Bot für ShellShock Live auf Steam. Er tritt XP-Farm-Lobbys bei oder
 - **Lobbys.** Tritt der XP-Farm-Lobby bei oder erstellt sie, wirft nicht bereite Spieler nach einer einstellbaren Zeit raus und drückt nach dem Kampf 3-fach-Tempo.
 - **Zielen.** Simuliert alle Paare aus Winkel und Stärke auf einmal (Schwerkraft, Wind, Banden) und nimmt den Schuss mit den meisten erwarteten Treffern. Nach jedem Schuss gleicht er das Modell an der gesehenen Flugbahn neu ab.
 - **Zwei Modi.** Die 4,08x-XP-Farm mit bis zu acht Spielern oder ein schnelles 3,42x-Duell. Jeder Modus hat einen eigenen Startknopf.
-- **Waffenwahl.** Eine Datenbank mit 438 Waffenstufen (Schaden, Flugart, Aufteilung, Radius) ordnet die Waffen auf der Hand nach erwarteten XP.
+- **Waffenwahl.** Eine Datenbank mit 438 Waffenstufen (Schaden, Flugart, Aufteilung, Radius) ordnet die Waffen auf der Hand nach erwarteten XP. Dazu zählt, wie viel Schaden der geplante Schuss je Gegner anrichten dürfte, höchstens dessen restliches Leben.
 - **Extras unterwegs.** Bevorzugt Schüsse durch x2/x3-Blasen, danach Portale und Banden. Ist kein Gegner erreichbar, schießt er eine Kiste oder Drohne ab.
 - **Fahren.** Fährt zu Rundenbeginn Richtung Kartenrand und zu einem besseren Platz, wenn von seinem Standort kein sicherer Bandenschuss geht. Schluchten meidet er, weil dort Granaten hineinrollen.
 - **Kisten.** Fährt gleich zu Beginn seines Zugs zu erreichbaren Kisten.

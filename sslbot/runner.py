@@ -2245,6 +2245,12 @@ class Runner:
             mx = max(bek)
             _wi0 = waffen.wiki_info(w) if w is not None else None
             _pot0 = float(_wi0[0] or 0) if _wi0 and _wi0[2] not in ("heilt", "selbst", "global") else 0.0
+            try:
+                _t8 = schaden.tabelle().get(w.id) if w is not None and _pot0 > 0 else None
+                if _t8 and _t8[0] >= 3 and _t8[1] > 0:
+                    _pot0 = float(_t8[1])
+            except Exception:
+                pass
             if _pot0 > 0:
                 _ws = [6.5 + 0.075 * min(_pot0, x if x is not None else _pot0)
                        + (5.0 if x is not None and _pot0 >= 1.1 * x else 0.0) for x in hp]
@@ -2269,6 +2275,12 @@ class Runner:
                 bon[i] += 40.0 * min(1.0, d / 1200.0) if wi[2] == "fern" else 30.0 * max(0.0, 1.0 - d / 600.0)
             teile.append(("Entfernungsschaden – ferne Gegner bevorzugt" if wi[2] == "fern"
                           else "Nahkampf – nahe Gegner bevorzugt") + f" ({w.de})")
+        if w is not None and w.familie in schaden.HIMMEL and len(getattr(feld, "ziele", []) or []) == len(bon):
+            _fr8 = [schaden.himmel_frei(feld, gx, gy) for gx, gy in feld.ziele]
+            if any(v < 0.5 for v in _fr8) and any(v >= 0.5 for v in _fr8):
+                for i, v in enumerate(_fr8):
+                    bon[i] += 80.0 * v
+                teile.append("von oben frei " + ", ".join(f"{v:.0%}" for v in _fr8))
         if any(b > 0 for b in bon):
             feld.ziel_bonus = bon
             if time.time() - getattr(self, "_zb_log_t", 0) > 20:
@@ -2546,6 +2558,18 @@ class Runner:
                 if halt >= 3:
                     p_plan = (0.73 if halt == 3 else 0.82) if pl.robust % 100 >= 15 else (0.64 if halt == 3 else 0.58)
                 fak = max(0.5, min(2.0, pl.bewertung / 100.0))
+                try:
+                    _nz = schaden.nutzen(feld, w, pl, self._hp_liste(lg))
+                    if _nz is not None:
+                        _pn = 5.0 * (6.5 + 0.075 * _nz["schaden"] + 5.0 * _nz["kills"])
+                        if _nz["schaden"] < 4:
+                            _pn = 5.0
+                        teile.append(f"{w.de}: Schaden {'/'.join(str(x) for x in _nz['gegner'])}"
+                                     + (f", ich {_nz['ich']}" if _nz["ich"] else "")
+                                     + (f", {_nz['kills']} Kill" if _nz["kills"] else "") + "")
+                        pot = 0.3 * pot + 0.7 * _pn
+                except Exception as ex:
+                    self.log("debug", "waffe", f"Schaden: {ex}")
             _a = 0.4
             _e = waffen.lern_daten().get(w.id) or {}
             if w.klasse in ("wesen", "graber", "gelaende", "spezial"):
@@ -2555,6 +2579,10 @@ class Runner:
             p = (1 - _a) * p_plan + _a * waffen.p_treffer(w)
             if physik.PFLICHT_BANDE and (pl is None or pl.bewertung < 10 or pl.robust // 100 <= 2):
                 p = min(p, p_plan + 0.15)
+            _bq = waffen.bande_quote(w.id) if physik.PFLICHT_BANDE else None
+            if _bq:
+                _bn = min(10, _bq[0])
+                p = (8.0 * p + _bn * _bq[1] / max(1, _bq[0])) / (8.0 + _bn)
             neu = pot * p * fak + 0.01 * w.stufe
             _top = w.familie == "nuke" or (pot >= 82 and w.klasse not in ("spezial", "wesen"))
             _mehr = bool(pl is not None and "weitere Gegner" in (pl.extras or ""))
@@ -3127,7 +3155,7 @@ class Runner:
         ("cluster", 2): ((2.4, 0.97), (-2.3, 1.02), (-2.3, 0.95)),
         ("cluster", None): ((1.3, 0.97), (1.0, 1.03), (-1.0, 0.97), (-3.3, 0.86)),
         ("turret", 1): ((1.0, 0.84), (3.0, 0.9), (7.0, 0.9)),
-        ("homing", 1): ((1.5, 0.87), (0.0, 1.09)),
+        ("homing", 1): ((0.0, 0.90),),
         ("bound", 2): ((-1.0, 1.06), (1.0, 1.04), (-2.0, 1.02)),
         ("sync", None): ((0.0, 0.85), (0.0, 0.9), (0.0, 0.95), (0.0, 1.05)),
         ("through", None): ((-3.0, 1.0), (3.0, 1.0)),
@@ -3178,6 +3206,8 @@ class Runner:
     VON_OBEN = schaden.HIMMEL
 
     def plan_fuer(self, feld, k, lage, w, schnell: bool = False):
+        if w is not None and w.familie in self.BODEN_LAUF:
+            return self._boden_plan(feld, k, lage, w)
         pl = self._plan_fuer_roh(feld, k, lage, w, schnell)
         if pl is not None and w is not None and w.familie == "wander" and physik.PFLICHT_BANDE and pl.bewertung >= 10:
             self.log("debug", "zielen", f"{w.de}: kringelt nach der Pflicht-Bande ziellos - Plan zählt nicht "
@@ -3187,6 +3217,11 @@ class Runner:
             self.log("debug", "zielen", f"{w.de}: kein fliegendes Geschoss (Schießstand) – Plan zählt nicht "
                                         f"(Wert {pl.bewertung:.0f} -> 5)")
             pl.bewertung = 5.0
+        if pl is not None and w is not None and w.familie == "superball" and physik.PFLICHT_BANDE and pl.bewertung >= 10:
+            self.log("debug", "zielen", f"{w.de}: springt mit Banden unberechenbar weiter - Plan zählt nicht")
+            pl.bewertung = 5.0
+        if pl is not None and w is not None and w.familie == "bounce" and w.stufe >= 2 and physik.PFLICHT_BANDE and pl.bewertung > 45:
+            pl.bewertung = 45.0
         if pl is not None and w is not None and w.familie == "rainbow" and physik.PFLICHT_BANDE and pl.bewertung >= 10 and pl.robust // 100 < 4:
             self.log("debug", "zielen", f"{w.de}: Abpraller-Plan nur {pl.robust // 100}/4 – Kugeln laufen nach der Bande "
                                         f"auseinander, Plan zählt nicht (Wert {pl.bewertung:.0f} -> 5)")
@@ -3201,6 +3236,35 @@ class Runner:
                                         f"(Wert {pl.bewertung:.0f} -> 5)")
             pl.bewertung = 5.0
         return pl
+
+    BODEN_LAUF = {"shell": 1900.0, "rampage": 800.0}
+
+    def _boden_plan(self, feld, k, lage, w):
+        try:
+            self.ziel_bonus_setzen(feld, lage, w)
+        except Exception as ex:
+            self.log("debug", "ziel", f"Zielzuschlag: {ex}")
+        weit, alle = self.BODEN_LAUF[w.familie], w.familie == "rampage"
+        bonus = list(getattr(feld, "ziel_bonus", None) or [])
+        best = None
+        for s in (-1, 1):
+            Z = sorted((abs(gx - feld.ich[0]), i) for i, (gx, gy) in enumerate(feld.ziele)
+                       if (gx - feld.ich[0]) * s > 20 and abs(gx - feld.ich[0]) <= weit)
+            if not Z:
+                continue
+            wert = 100.0 + (bonus[Z[0][1]] if Z[0][1] < len(bonus) else 0.0) + (25.0 * (len(Z) - 1) if alle else 0.0)
+            if best is None or wert > best[0]:
+                best = (wert, s, Z[0][1], len(Z))
+        self._modell = "läuft am Boden zum ersten Gegner" if not alle else "Wellen am Boden, treffen jeden auf dem Weg"
+        if best is None:
+            return None
+        wert, s, z, n = best
+        x0, x1 = int(feld.ich[0]), int(feld.ziele[z][0])
+        bahn = [(float(x), float(feld.boden[min(max(x, 0), len(feld.boden) - 1)]) - 8.0) for x in range(x0, x1, 12 * s)]
+        if physik.PFLICHT_BANDE:
+            wert = 5.0
+        return physik.Plan(30.0 if s > 0 else 150.0, 40.0, z, wert, True, 0, 400, bahn=bahn,
+                           ende=(float(x1), float(feld.ziele[z][1])))
 
     def _plan_fuer_roh(self, feld, k, lage, w, schnell: bool = False):
         try:
@@ -3301,8 +3365,10 @@ class Runner:
             import dataclasses
             feld = dataclasses.replace(feld, striche=[], kreise=[])
             _m.append("Kugeln gehen durch Banden")
+        _sperr = ()
         if w and w.familie in self.VERSTECKTE_BAHN and feld.striche:
             import dataclasses
+            _sperr = tuple(feld.striche)
             feld = dataclasses.replace(feld, striche=[])
             _m.append("versteckte Bahn: flache Banden wirken nicht, nur runde (Wiki)")
         _fc = self.faecher_fuer(w)
@@ -3329,7 +3395,10 @@ class Runner:
                              zufall=bool(w and (w.familie in self.ZUFALL or w.id in self.ZUFALL)),
                              pin_drift=(0.00096 * float(lage.wind or 0) if w and w.familie == "pinpoint" else 0.0),
                              jet=bool(w and w.familie == "fighter"),
-                             scheitel_pflicht=bool(w and w.familie in ("drone", "homing")),
+                             scheitel_pflicht=bool(w and w.familie == "drone"),
+                             hop_alle=bool(w and w.familie == "bounce"),
+                             sperr=_sperr,
+                             lenk=((60.0, 450.0, 1500.0) if w and w.familie == "homing" else None),
                              t_tanz=(2.2 * (2.0 * 77.0 * k.k_v / k.g) / 4.0 if w and w.familie == "moons" else 0.0),
                              buendel45=(120.0 if w and (w.familie == "count" or (w.familie == "dig" and w.stufe >= 2))
                                         else 0.0),
