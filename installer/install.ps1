@@ -206,8 +206,11 @@ New-Item -ItemType Directory -Force -Path $Ziel | Out-Null
 & robocopy (Join-Path $Quelle 'sslbot') (Join-Path $Ziel 'sslbot') /MIR /NFL /NDL /NJH /NJS /NP /XD __pycache__ | Out-Null
 if ($LASTEXITCODE -ge 8) { Stopp 'Kopieren fehlgeschlagen (sslbot).' 'Copy failed (sslbot).' }
 Copy-Item (Join-Path $Quelle 'main.py'), (Join-Path $Quelle 'requirements.txt') -Destination $Ziel -Force
-# Daten: vorhandene (gelernte) Dateien nie überschreiben
-& robocopy (Join-Path $Quelle 'daten') (Join-Path $Ziel 'daten') /E /XC /XN /XO /NFL /NDL /NJH /NJS /NP | Out-Null
+# Daten: Messwerte und Tabellen kommen immer aus dem Paket. Was der Bot selbst lernt, wird nie überschrieben.
+$Gelernt = @('waffen_lernen.json', 'waffen_profil.tsv')
+& robocopy (Join-Path $Quelle 'daten') (Join-Path $Ziel 'daten') /E /IS /IT /XF @Gelernt /NFL /NDL /NJH /NJS /NP | Out-Null
+if ($LASTEXITCODE -ge 8) { Stopp 'Kopieren fehlgeschlagen (daten).' 'Copy failed (daten).' }
+& robocopy (Join-Path $Quelle 'daten') (Join-Path $Ziel 'daten') @Gelernt /XC /XN /XO /NFL /NDL /NJH /NJS /NP | Out-Null
 if ($LASTEXITCODE -ge 8) { Stopp 'Kopieren fehlgeschlagen (daten).' 'Copy failed (daten).' }
 [IO.File]::WriteAllText($spielerDatei, (@{ name = $Spielername } | ConvertTo-Json), (New-Object Text.UTF8Encoding($false)))
 Ok 'Dateien kopiert' 'Files copied'

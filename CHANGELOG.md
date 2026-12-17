@@ -5,6 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-17
+
+### Fixed
+- Updates now bring new weapon data, damage tables and flight values to existing installations. Before, the installer kept every file that was already in `daten/`, so only the program code was new. The bot's own learning data (`waffen_lernen.json`, `waffen_profil.tsv`) and the player name stay untouched.
+
 ## [1.6.0] - 2026-12-17
 
 ### Added
