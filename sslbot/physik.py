@@ -73,6 +73,7 @@ def speichern(k: Konstanten) -> None:
 
 
 BANDEN_BONUS = 0.0
+JET_PLATZ = 300.0
 TEIL_VOR_BANDE = True
 PFLICHT_BANDE = True
 LOCH_R = 150.0
@@ -166,6 +167,7 @@ class Ergebnis:
     ende_vy: np.ndarray | None = None
     t_ab: np.ndarray | None = None
     t_ab1: np.ndarray | None = None
+    ab1_y: np.ndarray | None = None
 
 
 def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarray, wind: float,
@@ -218,6 +220,7 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
     ende_vx = np.zeros(n)
     t_ab = np.zeros(n)
     t_ab1 = np.full(n, np.nan)
+    ab1_y = np.full(n, np.nan)
     ende_vy = np.zeros(n)
     getroffen = np.full(n, -1, np.int16)
     abpr_vor = np.zeros(n, bool)
@@ -395,6 +398,7 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
                 x1[h] = px + vx[gi] * dt * (1 - t)
                 y1[h] = py + vy[gi] * dt * (1 - t)
                 t_ab1[gi[abpr[gi] == 0]] = s * dt
+                ab1_y[gi[abpr[gi] == 0]] = py[abpr[gi] == 0]
                 ab1_x[gi[abpr[gi] == 0]] = px[abpr[gi] == 0]
                 abpr[gi] += 1
                 if hop_alle and HOP_BANDE:
@@ -446,6 +450,7 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
                     x1[h] = px + vx[gi] * dt * (1 - t)
                     y1[h] = py + vy[gi] * dt * (1 - t)
                     t_ab1[gi[abpr[gi] == 0]] = s * dt
+                    ab1_y[gi[abpr[gi] == 0]] = py[abpr[gi] == 0]
                     ab1_x[gi[abpr[gi] == 0]] = px[abpr[gi] == 0]
                     abpr[gi] += 1
                     if hop_alle and HOP_BANDE:
@@ -725,7 +730,7 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
         _bn += (_bb & 1).astype(np.int16)
         _bb >>= 1
     return Ergebnis(winkel, staerke, abpr, ende_x, ende_y, art, getroffen, abpr_vor, bahnen, bonus, ende_vx, p_zahl, mal, loch, kante, ab1_x,
-                    ich_x, ich_y, bonus_n=_bn, t_ende=t_ende, ende_vy=ende_vy, t_ab=t_ab, t_ab1=t_ab1,
+                    ich_x, ich_y, bonus_n=_bn, t_ende=t_ende, ende_vy=ende_vy, t_ab=t_ab, t_ab1=t_ab1, ab1_y=ab1_y,
                     apex_vor=apex_vor if apex_merken else None, apex_nach=apex_nach if apex_merken else None,
                     regen_z=regen_z if regen else None, regen_ich=regen_ich if regen else None,
                     regen_n=(np.array([bin(int(b_)).count("1") for b_ in regen_bits], np.int16) if regen else None))
@@ -1275,6 +1280,11 @@ def _bewerten(erg: Ergebnis, feld: Feld, splash: float, rollen: int | None = Non
         _nb = _nach if PFLICHT_BANDE else np.zeros(n, bool)
         bx = np.where(_nb, erg.apex_nach[:, 0], np.where(_vor, erg.apex_vor[:, 0], erg.apex_nach[:, 0]))
         by = np.where(_nb, erg.apex_nach[:, 1], np.where(_vor, erg.apex_vor[:, 1], erg.apex_nach[:, 1]))
+        _kipp = np.zeros(n, bool)
+        if PFLICHT_BANDE and erg.ab1_x is not None and erg.ab1_y is not None:
+            _kipp = ~_vor & ~_nach & ~np.isnan(erg.ab1_x) & ~np.isnan(erg.ab1_y)
+            bx = np.where(_kipp, erg.ab1_x, bx)
+            by = np.where(_kipp, erg.ab1_y, by)
         g = ~np.isnan(bx)
         _bx = np.nan_to_num(bx, nan=-1e5)
         _by = np.nan_to_num(by, nan=-1e5)
@@ -1297,10 +1307,18 @@ def _bewerten(erg: Ergebnis, feld: Feld, splash: float, rollen: int | None = Non
             frei &= ~(np.hypot(sx - (x1 + u * vx_), sy - (y1 + u * vy_)) < 6.0).any(axis=1)
         pts = np.where(g & frei, 90.0, 0.0)
         if PFLICHT_BANDE:
-            pts = np.where(_nb & ok, pts, 0.0)
+            pts = np.where((_nb | _kipp) & ok, pts, 0.0)
+            if erg.ab1_x is not None:
+                _W = float(len(feld.boden))
+                _ri = np.sign(np.nan_to_num(erg.apex_nach[:, 0] - erg.ab1_x))
+                _platz = np.where(_ri >= 0, _W - _bx, _bx)
+                pts = np.where(_nb & (_platz < JET_PLATZ), 0.0, pts)
             pts = np.where(_vor, 0.0, pts)
             punkte = np.where(_vor & (punkte > 0), 0.0, punkte)
-        punkte = np.where(punkte > 0, punkte * 0.5, punkte)
+        if PFLICHT_BANDE:
+            punkte = np.where(_nb & (punkte > 0), 0.0, punkte)
+        else:
+            punkte = np.where(punkte > 0, punkte * 0.5, punkte)
         nimm = pts > punkte
         punkte = np.where(nimm, pts, punkte)
         ziel = np.where(nimm, zi, ziel)

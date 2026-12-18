@@ -5,6 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 
+## [1.7.1] - 2026-12-18
+
+### Fixed
+- Fighter Jet: it only does damage when it touches a bounce wall from below while still climbing. If it tips down at the wall, it dives onto the nearest enemy. If it keeps climbing, it flies straight from the top of its arc and needs room before the screen edge to fire. Plans that reach the top of the arc before any wall, or too close to the edge, no longer count. In the practice range the real hits now get full value; the live miss on 18.12. would have been rejected.
+
 ## [1.7.0] - 2026-12-18
 
 ### Added

@@ -243,12 +243,20 @@ def bauen(feld, k, w, plan, winkel: float, staerke: float, wind: float, a: dict 
         S.append(["teilung", "Ladung fällt vom höchsten Punkt senkrecht nach unten"])
     elif a.get("jet") and ziele:
         ap = erg.apex_nach if physik.PFLICHT_BANDE or np.isnan(erg.apex_vor[haupt, 0]) else erg.apex_vor
-        if not np.isnan(ap[haupt, 0]):
+        _kipp = (physik.PFLICHT_BANDE and np.isnan(ap[haupt, 0]) and np.isnan(erg.apex_vor[haupt, 0])
+                 and getattr(erg, "ab1_y", None) is not None and not np.isnan(erg.ab1_y[haupt]))
+        if _kipp:
+            x, y = float(erg.ab1_x[haupt]), float(erg.ab1_y[haupt])
+            zx, zy = min(ziele, key=lambda q: np.hypot(q[0] - x, q[1] - y))
+            d["punkte"].append([round(x, 1), round(y, 1), "teilung"])
+            d["strahlen"].append([round(x, 1), round(y, 1), round(zx, 1), round(zy, 1)])
+            S.append(["teilung", "trifft die Bande im Steigflug von unten und kippt auf den nächsten Gegner"])
+        elif not np.isnan(ap[haupt, 0]):
             x, y = float(ap[haupt, 0]), float(ap[haupt, 1])
             zx, zy = min(ziele, key=lambda q: np.hypot(q[0] - x, q[1] - y))
             d["punkte"].append([round(x, 1), round(y, 1), "teilung"])
             d["strahlen"].append([round(x, 1), round(y, 1), round(zx, 1), round(zy, 1)])
-            S.append(["teilung", "feuert vom höchsten Punkt Raketen auf den nächsten Gegner"])
+            S.append(["teilung", "fliegt ab dem höchsten Punkt geradeaus und schießt auf den nächsten Gegner (braucht Platz bis zum Rand)"])
     elif a.get("feger") and landet:
         px = [q for q in ziele] + [tuple(feld.ich)]
         for ri in (-1, 1):
