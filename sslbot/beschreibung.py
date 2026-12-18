@@ -37,6 +37,10 @@ WERTE_1G1 = {"lobby.name": "3,42x XP 1v1", "lobby.zugdauer": "20", "lobby.spiele
              "lobby.kick_nach_s": 20, "spiel.schnell": True}
 
 
+OVERLAY_TEXT = ("Zeichnet über das Spiel, was der Bot erkennt und wie er schießen will: Boden, Panzer, Banden, geplante Bahn, "
+                "erwarteter Schaden und danach den echten Flug. Wirkt sofort, auch während der Bot läuft.")
+
+
 def _spielername() -> str:
     """Eigener Spielername – fragt der Installer ab (daten/spieler.json). Im Dashboard unter Custom änderbar."""
     try:
@@ -119,6 +123,7 @@ def manifest() -> dict:
             {"profile": "1g1", "label": "3,42x 1 gegen 1", "icon": "⚡",
              "description": "Schnelles Duell (3,42x XP): nah heranfahren, Schuss in höchstens 5 Sekunden"},
         ],
+        "quick_toggles": [{"key": "spiel.overlay", "label": "Anzeige im Spiel", "description": OVERLAY_TEXT}],
         "force_tasks": [
             {"id": "neue_lobby", "label": "🔁 Neue Lobby", "description": "Aktuelle Lobby/Runde verlassen und neu erstellen"},
             {"id": "jetzt_starten", "label": "▶️ Nicht mehr warten", "description": "Trödler sofort rauswerfen"},
@@ -176,6 +181,8 @@ def schema() -> dict:
                  "description": "Nutzt die 3,42x-Lobby (Deathmatch, 2 Spieler, 600 LP), fährt nah an den Gegner und schießt sofort."},
                 {"key": "spiel.schnell_abstand", "type": "number", "label": "1 gegen 1: Abstand zum Gegner", "default": 180,
                  "min": 120, "max": 700, "unit": "px", "visible_if": {"field": "spiel.schnell", "in": [True]}},
+                {"key": "spiel.overlay", "type": "toggle", "label": "Anzeige im Spiel", "default": True,
+                 "description": OVERLAY_TEXT},
                 {"key": "spiel.zielen", "type": "toggle", "label": "Automatisch zielen und schießen", "default": True},
                 {"key": "spiel.name", "type": "text", "label": "Eigener Spielername (genau wie im Spiel)", "default": _spielername(),
                  "help": "Damit erkennt der Bot den eigenen Panzer und zählt die Gegner richtig."},

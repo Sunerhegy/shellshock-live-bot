@@ -4,6 +4,14 @@ p457: Alle anderen Module rechnen IMMER in der Basisgröße 1875x1360 (so wurde 
 kennt das echte Fenster: `bild()` bringt das Bild auf die Basisgröße, `_maus()` rechnet Klicks zurück. So passen
 Lobby, Waffenliste und Items auf jedem Bildschirm. `normalgroesse()` wählt das größte Fenster im selben Seitenverhältnis,
 das auf den Bildschirm passt; `kalib` gleicht einen gemessenen Rest aus (siehe kalibrierung.py).
+
+p472 (Freund will im Vollbild spielen): Vollbild bleibt Vollbild. Gemessen in sechs Größen:
+- in der Runde wächst alles (Feld und Leiste unten) mit der Breite (k = Breite/1875) und hängt am unteren Rand; ist das
+  Bild flacher als 1875:1360, fehlt oben Himmel. Nur die Anzeigen oben (EDIT links, Zug/Zeit/Wind in der Mitte) wachsen
+  mit der Höhe (s = Höhe/1360).
+- in den Menüs wächst alles mit der Höhe und hängt links oder rechts (Hauptmenü) bzw. in der Mitte (wird je Bildschirm
+  in kalibrierung.py an bekannten Beschriftungen bestimmt).
+Der Bot rechnet weiter in 1875x1360: `bild()` setzt das Basisbild zusammen, `zu_echt()` rechnet Klicks zurück.
 """
 from __future__ import annotations
 
@@ -21,6 +29,7 @@ user32.GetForegroundWindow.restype = wintypes.HWND
 user32.SetForegroundWindow.argtypes = [wintypes.HWND]
 user32.BringWindowToTop.argtypes = [wintypes.HWND]
 user32.IsWindow.argtypes = [wintypes.HWND]
+user32.IsWindowVisible.argtypes = [wintypes.HWND]
 kernel32.GetTickCount.restype = wintypes.DWORD
 
 
@@ -62,6 +71,10 @@ class Fenster:
         self.h = 0
         self._vb_n: dict[int, int] = {}
         self.kalib = (1.0, 0.0, 1.0, 0.0)
+        self.lage = "basis"
+        self.anker = "lr"
+        self.anker_je: dict[str, str] = {"hauptmenue": "lr"}
+        self.vollbild_lassen = True
         self.haengt_seit = None
         self.log_fn = None
         self.sanft = True
@@ -114,7 +127,7 @@ class Fenster:
                 war_spiel = s["fg"] == self.h
                 if unbewegt and not (innen and war_spiel):
                     user32.SetCursorPos(int(s["pos"][0]), int(s["pos"][1]))
-                if not war_spiel and s["fg"] and user32.IsWindow(s["fg"]) and self.vorne():
+                if not war_spiel and s["fg"] and user32.IsWindow(s["fg"]) and user32.IsWindowVisible(s["fg"]) and self.vorne():
                     self._fenster_vor(s["fg"])
             except Exception:
                 pass
@@ -238,6 +251,8 @@ class Fenster:
         if not self.offen() or user32.IsIconic(self.h):
             return False
         geaendert = False
+        if self.vollbild_lassen and (self.vollbild() or self._randlos()):
+            return False
         if self.vollbild() and self._vb_n.get(self.h, 0) < 2:
             if self._sicher_vorne():
                 self._vb_n[self.h] = self._vb_n.get(self.h, 0) + 1
@@ -278,6 +293,40 @@ class Fenster:
         _, _, w2, h2 = self.client()
         return geaendert or (w2, h2) != (w, h) or (x, y) != (r.left, r.top)
 
+    def _randlos(self) -> bool:
+        """Fenster ohne Titelleiste, das den Bildschirm ausfüllt (randloses Vollbild)"""
+        try:
+            (_, _, mb, mh), _ = self.bildschirm()
+            _, _, w, h = self.client()
+            return not (user32.GetWindowLongW(self.h, -16) & 0x00C00000) and w >= mb - 2 and h >= mh - 40
+        except Exception:
+            return False
+
+    @staticmethod
+    def _passt(w: int, h: int) -> bool:
+        return abs((w / h) / (BASIS_B / BASIS_H) - 1) <= 0.012
+
+    @staticmethod
+    def _lage_aus_bild(a: np.ndarray) -> str:
+        """Runde oder Menü? In der Runde steht unten der blaue WAFFEN-Kasten (in allen Größen gleich hoch gemessen)."""
+        h, w = a.shape[:2]
+        k = w / BASIS_B
+        y0, y1 = int(h - k * (BASIS_H - 1228)), int(h - k * (BASIS_H - 1262))
+        q = a[max(0, y0):max(0, y1), int(k * 640):int(k * 980)].astype(np.int16)
+        blau = float(((q[..., 2] > 140) & (q[..., 0] < 100)).mean()) if q.size else 0.0
+        return "spiel" if blau > 0.4 else "menue"
+
+    def _stuecke(self, w: int, h: int):
+        """Teile des Basisbilds als (x0, y0, x1, y1 in Basis-Pixeln, Faktor, Versatz x, Versatz y): echt = f*basis + v"""
+        k, s = w / BASIS_B, h / BASIS_H
+        if self.lage == "spiel":
+            feld = (0, 0, BASIS_B, BASIS_H, k, 0.0, h - k * BASIS_H)
+            return [feld, (0, 0, 420, 120, s, 0.0, 0.0),
+                    (640, 0, 1235, 170, s, w / 2 - s * BASIS_B / 2, 0.0)]
+        if self.anker == "mitte":
+            return [(0, 0, BASIS_B, BASIS_H, s, w / 2 - s * BASIS_B / 2, 0.0)]
+        return [(0, 0, BASIS_B // 2, BASIS_H, s, 0.0, 0.0), (BASIS_B // 2, 0, BASIS_B, BASIS_H, s, w - s * BASIS_B, 0.0)]
+
     def echte_groesse(self) -> tuple[int, int]:
         _, _, w, h = self.client()
         return w, h
@@ -293,14 +342,40 @@ class Fenster:
         """Basis-Koordinate -> echte Client-Koordinate (Fenstergröße + gemessener Rest)."""
         _, _, w, h = self.client()
         a, b, c, d = self.kalib
-        return (a * x + b) * w / BASIS_B, (c * y + d) * h / BASIS_H
+        x, y = a * x + b, c * y + d
+        if self.lage == "basis" or self._passt(w, h):
+            return x * w / BASIS_B, y * h / BASIS_H
+        st = self._stuecke(w, h)
+        if self.lage == "spiel":
+            st = st[:2]
+        for x0, y0, x1, y1, f, vx, vy in reversed(st):
+            if x0 <= x < x1 and y0 <= y < y1:
+                return f * x + vx, f * y + vy
+        x0, y0, x1, y1, f, vx, vy = self._stuecke(w, h)[0]
+        return f * x + vx, f * y + vy
 
     def _auf_basis(self, a: np.ndarray) -> np.ndarray:
         """Echtes Bild -> Basisgröße. Gleiche Größe und keine Restabweichung: unverändert."""
         h, w = a.shape[:2]
         if (w, h) == (BASIS_B, BASIS_H) and self.kalib == (1.0, 0.0, 1.0, 0.0):
+            self.lage = "basis"
             return a
         import cv2
+        if not self._passt(w, h):
+            self.lage = self._lage_aus_bild(a)
+            aus = np.zeros((BASIS_H, BASIS_B, 3), np.uint8)
+            st = self._stuecke(w, h)
+            for i, (x0, y0, x1, y1, f, vx, vy) in enumerate(st):
+                m = np.float32([[f, 0, f * x0 + vx], [0, f, f * y0 + vy]])
+                aus[y0:y1, x0:x1] = cv2.warpAffine(a, m, (x1 - x0, y1 - y0), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP,
+                                                   borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0))
+                if i == 0 and self.lage == "spiel":
+                    for u0, v0, u1, v1, g, ux, uy in st[1:]:
+                        X0, X1 = int((g * u0 + ux - vx) / f), int((g * u1 + ux - vx) / f) + 1
+                        Y0, Y1 = int((g * v0 + uy - vy) / f), int((g * v1 + uy - vy) / f) + 1
+                        aus[max(0, Y0):max(0, Y1), max(0, X0):max(0, X1)] = 0
+            return aus
+        self.lage = "basis"
         if self.kalib == (1.0, 0.0, 1.0, 0.0):
             return cv2.resize(a, (BASIS_B, BASIS_H), interpolation=cv2.INTER_AREA if w > BASIS_B else cv2.INTER_CUBIC)
         k, b, c, d = self.kalib
@@ -367,7 +442,29 @@ class Fenster:
         gdi32.DeleteDC(mdc)
         user32.ReleaseDC(self.h, hdc)
         a = np.frombuffer(buf, dtype=np.uint8).reshape(h, w, 4)
+        if a[::16, ::16, :3].max() < 8 and (self.vollbild() or self._randlos()):
+            a = self._vom_bildschirm(w, h)
+            if a is None:
+                return None
         return self._auf_basis(a[:, :, 2::-1].copy())
+
+    def _vom_bildschirm(self, w: int, h: int):
+        """Bild direkt vom Bildschirm (nur, wenn das Spiel vorne liegt)"""
+        if not self.vorne():
+            return None
+        x0, y0, _, _ = self.client()
+        hdc = user32.GetDC(0)
+        mdc = gdi32.CreateCompatibleDC(hdc)
+        bmp = gdi32.CreateCompatibleBitmap(hdc, w, h)
+        gdi32.SelectObject(mdc, bmp)
+        gdi32.BitBlt(mdc, 0, 0, w, h, hdc, x0, y0, 0x00CC0020)
+        bih = _BIH(ctypes.sizeof(_BIH), w, -h, 1, 32, 0, 0, 0, 0, 0, 0)
+        buf = ctypes.create_string_buffer(w * h * 4)
+        gdi32.GetDIBits(mdc, bmp, 0, h, buf, ctypes.byref(bih), 0)
+        gdi32.DeleteObject(bmp)
+        gdi32.DeleteDC(mdc)
+        user32.ReleaseDC(0, hdc)
+        return np.frombuffer(buf, dtype=np.uint8).reshape(h, w, 4)
 
     def taste(self, name: str, n: int = 1, halten: float = 0.03, pause: float = 0.025) -> None:
         if not self._sicher_vorne():

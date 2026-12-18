@@ -78,6 +78,10 @@ class Menue:
     def jetzt(self) -> tuple[str, np.ndarray | None, list]:
         img, z = self.lesen()
         zu = zustand(z)
+        if self.f.lage == "menue" and self.f.anker_je.get(zu, "lr") != self.f.anker:
+            self.f.anker = self.f.anker_je.get(zu, "lr")
+            img, z = self.lesen()
+            zu = zustand(z)
         if zu in ("hauptmenue", "lobby") and getattr(self, "kalibrieren", None) and self.kalibrieren():
             img, z = self.lesen()
             zu = zustand(z)

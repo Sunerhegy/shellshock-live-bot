@@ -57,6 +57,10 @@ def messen(zeilen, zustand: str) -> list[tuple[str, float, float, float, float]]
     return aus
 
 
+def _weg(p) -> float:
+    return max(max(abs(q[3] - q[1]), abs(q[4] - q[2])) for q in p)
+
+
 def anpassen(p) -> tuple[tuple[float, float, float, float], float]:
     """ist = a*soll + b je Achse (kleinste Quadrate; ohne genug Abstand nur Verschiebung) und größter Rest danach."""
     q = np.array([z[1:] for z in p], float)
@@ -81,16 +85,38 @@ def kalibrieren(f: Fenster, zustand_fn, log) -> bool | None:
     zeilen = ocr.lesen(img)
     zu = zustand_fn(zeilen)
     p = messen(zeilen, zu)
+    if f.lage == "menue" and zu in PUNKTE:
+        best = (_weg(p) if len(p) >= 3 else 1e9, f.anker, img, zeilen, p)
+        for anker in ("lr", "mitte"):
+            if anker == best[1]:
+                continue
+            f.anker = anker
+            i2 = f.bild()
+            if i2 is None:
+                continue
+            z2 = ocr.lesen(i2)
+            p2 = messen(z2, zu)
+            if len(p2) >= 3 and _weg(p2) < best[0]:
+                best = (_weg(p2), anker, i2, z2, p2)
+        _, f.anker, img, zeilen, p = best
+        f.anker_je[zu] = f.anker
     if len(p) < 3:
         return None
     w, h = f.echte_groesse()
     (_, _, mb, mh), _ = f.bildschirm()
     wo = f"Spielfenster {w}x{h} auf Bildschirm {mb}x{mh}" + (" (Größe angepasst)" if geaendert else "")
     format_ok = abs((w / h) / (BASIS_B / BASIS_H) - 1) <= 0.01
+    if not format_ok:
+        wo += f" (Vollbild/anderes Format, umgerechnet: {f.lage}" + (f", Menü hängt {'in der Mitte' if f.anker == 'mitte' else 'links/rechts'}" if f.lage == "menue" else "") + ")"
     weg = max(max(abs(q[3] - q[1]), abs(q[4] - q[2])) for q in p)
     if weg <= TOLERANZ:
         log("info", f"{wo}: kalibriert, {len(p)} Prüfpunkte sitzen (größte Abweichung {weg:.0f} px)")
         return True
+    if not format_ok:
+        schlimm = max(p, key=lambda q: abs(q[3] - q[1]) + abs(q[4] - q[2]))
+        log("warn" if weg > 3 * TOLERANZ else "info",
+            f"{wo}: {len(p)} Prüfpunkte, größte Abweichung {weg:.0f} px ({schlimm[0]})")
+        return weg <= 3 * TOLERANZ
     k, rest = anpassen(p)
     if rest <= TOLERANZ and 0.9 < k[0] < 1.1 and 0.9 < k[2] < 1.1:
         f.kalib = k
@@ -98,5 +124,5 @@ def kalibrieren(f: Fenster, zustand_fn, log) -> bool | None:
         return True
     schlimm = max(p, key=lambda q: abs(q[3] - q[1]) + abs(q[4] - q[2]))
     log("warn", f"{wo}: Klickpunkte passen nicht ({schlimm[0]} liegt {weg:.0f} px daneben"
-                + ("" if format_ok else ", falsches Seitenverhältnis") + "). Bitte das Spiel im Fenstermodus starten.")
+                + ("" if format_ok else ", falsches Seitenverhältnis") + "). Bitte melden (Bildschirmgröße und Modus) oder das Spiel im Fenstermodus starten.")
     return False

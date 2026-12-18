@@ -1182,7 +1182,16 @@ def wind_lesen(rgb: np.ndarray, lernen: bool = True) -> int | None:
     n, lab, st, _ = cv2.connectedComponentsWithStats(hell, 8)
     if n < 2:
         return None
-    i = 1 + int(np.argmax(st[1:, 4]))
+    if not any(1.05 <= st[j][2] / max(1, st[j][3]) <= 2.8 and st[j][4] >= 0.45 * st[j][2] * st[j][3] for j in range(1, n)):
+        hell = cv2.morphologyEx(hell, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))
+        n, lab, st, _ = cv2.connectedComponentsWithStats(hell, 8)
+        if n < 2:
+            return None
+    def _wolke(j):
+        b_, h_, f_ = st[j][2], st[j][3], st[j][4]
+        return 1.05 <= b_ / max(1, h_) <= 2.8 and f_ >= 0.45 * b_ * h_
+    kand = [j for j in range(1, n) if _wolke(j)]
+    i = max(kand, key=lambda j: st[j][4]) if kand else 1 + int(np.argmax(st[1:, 4]))
     cx, cy, cb, ch = st[i][:4]
     if st[i][4] < 300 * (w / BASIS_B) ** 2:
         return None

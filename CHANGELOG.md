@@ -5,6 +5,27 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-18
+
+### Added
+- In-game view of what the bot thinks, with an on/off switch in the account header of the dashboard („Anzeige im Spiel“). It shows the planned path, every bounce and ground contact, split parts, rain, rolling paths and blast radius, a short text per weapon that explains how the bot expects the shot to play out, and how safe the plan is against small measuring errors.
+- After each shot the real flight is drawn in green next to the plan, with the average distance between the two. This makes it easy to see where a shot went wrong.
+- Fullscreen and other screen formats: the game no longer has to run in a window. The bot reads the screen and clicks in any size, also in borderless fullscreen and on ultrawide or 4:3 screens.
+
+### Changed
+- Weapon data from the finished practice-range training with bounce walls and wind for all weapons and levels.
+
+### Fixed
+- Wind reading when a ring wall sits right behind the wind cloud.
+- Clicks no longer get lost when an invisible Windows panel (quick settings) held the focus.
+- Hopping weapons (One-Bounce to Seven-Bounce, grenades of level 1–2, Super Ball, shrapnel grenades): hops no longer explode on a tank they pass, a hop right next to the own tank no longer counts, and the shot explodes only after the last hop. Compared with real flights in the practice range, the predicted hit now matches far more often (Super Ball 0 % → 100 %, Grenade 44 % → 89 %, Shrapnel Grenade 44 % → 69 %).
+- Weapons with random or scattering flight (Bouncy Ball, the Pinger family, Water Balloon, Crazy Balls, Asteroids, Shooting Star, Pins and Needles, Three- and Five-Bounce) are chosen more by their real hit rate than by the plan, because the plan says little about where they land.
+- Training no longer keeps a wrong power correction forever: the check now compares against the correction in use. Sniper went from 0/10 to 3/9.
+- Bounce weapons (One-, Three- and Five-Bounce) now pick the shot that still hits when the ground slope at each bounce is a few degrees off. Before, a plan that looked certain hit 1 in 30 times with Three-Bounce; now 5 of 9 (Five-Bounce 3/7, One-Bounce 4/7).
+- Napalm and Splitter weapons split before a bounce wall when the ground behind it is closer than their split time. The parts then never bounced and did no damage in the bounce mode. Such plans no longer count, and Heavy Napalm is planned with its 11 flames.
+- The bot no longer drives into a ring wall. From inside a ring every shot bounced back onto the own tank. If no safe shot exists, the fallback shot now goes off screen or as far away as possible instead of a fixed angle.
+- Starting the bot while the game is still in the practice range: the bot leaves the range by itself. Before, it took the range for a running match.
+
 ## [1.6.1] - 2026-12-17
 
 ### Fixed

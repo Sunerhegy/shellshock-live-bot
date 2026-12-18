@@ -1,4 +1,4 @@
-"""Overlay-Daten – was der Bot erkannt und berechnet hat, als JSON für werkzeug/overlay.py.
+"""Overlay-Daten – was der Bot erkannt und berechnet hat, als JSON für overlay_fenster.py.
 
 „baue mir ein Overlay ein, das zeigt, was erkannt wird, was errechnet wird bzw. wie die Schussbahn
 gedacht war, so kann ich besser nach Fehlern schauen“. Der Bot schreibt bei jedem Schuss daten/overlay.json
@@ -77,6 +77,14 @@ def plan(lage, feld, w, plan, winkel, staerke, modell: str = "", wiki_typ: str =
             d["schaden"] = schaden.schaetzen(feld, w, plan)
         except Exception:
             d["schaden"] = None
+        try:
+            from . import physik, vorstellung
+            if plan is not None:
+                d["modell"] = getattr(plan, "modell", None) or modell
+                d["vorstellung"] = vorstellung.bauen(feld, physik.laden(), w, plan, plan.winkel, plan.staerke,
+                                                     float(lage.wind or 0), getattr(plan, "rechnung", None))
+        except Exception as ex:
+            d["vorstellung_fehler"] = repr(ex)[:200]
         _stand = d
         _schreiben()
     except Exception:
@@ -92,6 +100,20 @@ def ergebnis(text: str) -> None:
     _schreiben()
 
 
+def flug(punkte, text: str | None = None) -> None:
+    """echten Flug aus der Aufnahme dazulegen (grüne Punkte neben der geplanten weißen Bahn)."""
+    if not _stand:
+        return
+    _stand["echt"] = [[round(a), round(b)] for a, b, *_ in punkte[::max(1, len(punkte) // 700)]]
+    if text:
+        _stand["genau"] = [text]
+    _schreiben()
+
+
+def laeuft() -> bool:
+    return _proz is not None and _proz.poll() is None
+
+
 def starten() -> None:
     """Overlay-Fenster als eigenen Prozess starten (ohne Konsole); endet von selbst, wenn der Bot endet."""
     global _proz
@@ -100,7 +122,7 @@ def starten() -> None:
     exe = Path(sys.executable)
     pyw = exe.with_name("pythonw.exe")
     try:
-        _proz = subprocess.Popen([str(pyw if pyw.exists() else exe), str(BASIS / "werkzeug" / "overlay.py"),
+        _proz = subprocess.Popen([str(pyw if pyw.exists() else exe), str(Path(__file__).with_name("overlay_fenster.py")),
                                   str(os.getpid())], cwd=str(BASIS), creationflags=0x08000000)
     except Exception:
         _proz = None

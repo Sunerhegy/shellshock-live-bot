@@ -26,7 +26,8 @@ An XP-farming bot for ShellShock Live on Steam. It joins or hosts XP-farm lobbie
 - **Extras on the way.** Prefers shots through x2/x3 bubbles, then portals and bounce walls. When no enemy is in reach it shoots down a crate or drone.
 - **Movement.** Drives towards the map edge at round start, and to a better spot when no safe bounce shot is possible from where it stands. It avoids ravines, where grenades roll in.
 - **Crates.** Drives to crates in reach at the start of its turn.
-- **Any screen.** Fits the game window to your screen at start and checks known labels before the first click.
+- **Any screen.** Window or fullscreen, any size and format. The picture and every click are converted to one reference size, and known labels are checked before the first click.
+- **See what it thinks.** A switch in the dashboard turns on an in-game view: planned path, bounces, blast radius, a short text per weapon, and after the shot the real flight next to the plan.
 - **Account XP.** Reads the account total in the lobby and reports what each round credited.
 - **Dashboard control.** Start and stop, live view, flow graph, history and every setting in the Bot Control Center, with a setup assistant for the first start.
 - **Never spends.** No purchases, never bets gears, and limited items stay untouched. The farm mode never plays Ranked.

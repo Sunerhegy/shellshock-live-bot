@@ -34,6 +34,14 @@ def pathlib_name(p: str) -> str:
     return os.path.basename(p)
 
 
+def _gezielt(modell, feld, k, wind, **kw):
+    """Plan rechnen und sich merken, WIE gerechnet wurde (für die Anzeige im Spiel)."""
+    pl = physik.zielen(feld, k, wind, **kw)
+    if pl is not None:
+        pl.rechnung, pl.modell = kw, modell
+    return pl
+
+
 class Runner:
     _SPERR_DATEI = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "daten", "beitritt_sperre.json")
 
@@ -97,6 +105,26 @@ class Runner:
                "Nur Freunde": "Ja" if self.e("lobby.nur_freunde", False) else "Nein"}
         return [(l, nr, ers.get(l, w)) for l, nr, w in (LOBBY_1G1 if self.schnell_an() else LOBBY_STANDARD)]
 
+    def overlay_schalten(self) -> None:
+        """Anzeige im Spiel an/aus. Der Schalter im Dashboard steht in settings/<account>.yaml und gilt in jedem Profil."""
+        try:
+            import yaml
+            d = yaml.safe_load((self.link.dir / "settings" / f"{self.link.account}.yaml").read_text(encoding="utf-8")) or {}
+            an = ((d.get("values") or {}).get("spiel") or {}).get("overlay")
+        except Exception:
+            an = None
+        an = bool(self.e("spiel.overlay", True)) if an is None else bool(an)
+        if an and not overlay_daten.laeuft():
+            overlay_daten.starten()
+            time.sleep(1.2)
+            if overlay_daten.laeuft():
+                self.log("info", "anzeige", "Anzeige im Spiel an")
+            else:
+                self.log("warn", "anzeige", "Anzeige im Spiel startet nicht (fehlt tkinter in dieser Python-Installation?)")
+        elif not an and overlay_daten.laeuft():
+            overlay_daten.stoppen()
+            self.log("info", "anzeige", "Anzeige im Spiel aus")
+
     def schnell_an(self) -> bool:
         """1g1-Modus (3,42x XP, Züge unter 3 s)."""
         return bool(self.e("spiel.schnell", False))
@@ -118,8 +146,8 @@ class Runner:
 
     def run(self) -> str:
         self.link.update(status="running", activity="Start", loop_node_id="fenster")
-        if self.e("spiel.overlay", True):
-            overlay_daten.starten()
+        self.link.on_settings_reloaded = lambda _v: self.overlay_schalten()
+        self.overlay_schalten()
         liste = [x for x in (self.e("ablauf") or []) if isinstance(x, dict) and x.get("enabled")]
         if not liste:
             liste = [{"id": "farmen", "minuten": 0, "anzahl": 0}]
@@ -322,6 +350,14 @@ class Runner:
         z, img, zeilen = self.m.jetzt()
         if img is None:
             self.link.sleep(1)
+            return
+        if z == "im_spiel" and any(ocr.normal(l.text).startswith("edit") and l.y < 120 and l.x < 400 for l in zeilen):
+            self.log("info", "menue", "Schießstand erkannt (EDIT oben links) – verlasse ihn")
+            if any("spiel verlassen" in ocr.normal(l.text) for l in zeilen):
+                self.f.klick(936, 761)
+            else:
+                self.f.klick(1799, 1284)
+            self.link.sleep(3)
             return
         self.live(img)
         if z == "im_spiel":
@@ -2572,7 +2608,7 @@ class Runner:
                     self.log("debug", "waffe", f"Schaden: {ex}")
             _a = 0.4
             _e = waffen.lern_daten().get(w.id) or {}
-            if w.klasse in ("wesen", "graber", "gelaende", "spezial"):
+            if w.klasse in ("wesen", "graber", "gelaende", "spezial") or w.familie in ("superball", "ping", "waterballoons", "crazyball", "asteroid") or w.id in ("star1", "pinpoint1", "pinpoint2") or (w.familie == "bounce" and w.stufe >= 1):
                 _a = 0.4 + 0.4 * min(1.0, _e.get("schuesse", 0) / 10)
             else:
                 _a = 0.4 + 0.3 * min(1.0, _e.get("schuesse", 0) / 12)
@@ -3192,6 +3228,7 @@ class Runner:
         ("split", 3): ((3.0, (-11.0, 11.0)), (2.0, (-11.0, 11.0)), (1.0, (-11.0, 11.0))),
         ("napalm", 0): ((1.25, (-13.5, -8.1, -2.7, 2.7, 8.1, 13.5)),),
         ("napalm", 1): ((1.3, (-14.0, -8.4, -2.8, 2.8, 8.4, 14.0)),),
+        ("napalm", 2): ((1.3, (-14.0, -11.2, -8.4, -5.6, -2.8, 0.0, 2.8, 5.6, 8.4, 11.2, 14.0)),),
     }
 
     OHNE_MITTE = {("taser", 0), ("bounsplode", 1), ("minion", 0), ("minion", 1), ("gravits", 0), ("gravits", 1),
@@ -3235,6 +3272,45 @@ class Runner:
             self.log("debug", "zielen", f"{w.de}: fliegt durch Banden, Flugmodell fehlt (0/3) – Plan zählt nicht "
                                         f"(Wert {pl.bewertung:.0f} -> 5)")
             pl.bewertung = 5.0
+        if pl is not None and w is not None and w.familie == "bounce" and pl.bewertung >= 10 \
+                and getattr(pl, "rechnung", None) and not getattr(self, "_eile", False) \
+                and bool(self.e("spiel.huepfer_robust", True)):
+            _r = None
+            try:
+                from . import vorstellung as _vs
+                _sk = _vs._sim_args(pl.rechnung)
+                _sk.pop("apex_merken", None)
+                _r = physik.robust_huepfer(feld, k, float(lage.wind or 0), _sk, plan=(pl.winkel, pl.staerke),
+                                           ziel_vor=pl.ziel, bande=bool(physik.PFLICHT_BANDE))
+            except Exception as ex:
+                self.log("debug", "zielen", f"{w.de}: robuste Hüpfer-Wahl fehlgeschlagen ({ex})")
+            if _r:
+                _pp = float(_r.get("p_plan") or 0.0)
+                _wahl = None
+                if _r.get("p_vor", 0.0) >= 0.5 and _r["p_vor"] >= _pp + 0.15:
+                    _wahl = (_r["winkel_vor"], _r["staerke_vor"], pl.ziel, _r["p_vor"])
+                elif _r.get("p", 0.0) >= 0.5 and _r["p"] >= _pp + 0.25:
+                    _wahl = (_r["winkel"], _r["staerke"], _r["ziel"], _r["p"])
+                if _wahl:
+                    _alt = (pl.winkel, pl.staerke)
+                    pl.winkel, pl.staerke, pl.ziel = float(_wahl[0]), float(_wahl[1]), int(_wahl[2])
+                    try:
+                        _e = physik.simulieren(feld, k, np.array([pl.winkel]), np.array([pl.staerke]),
+                                               float(lage.wind or 0), bahn_merken=True, **_sk)
+                        _b = _e.bahnen[0]
+                        _b = _b[~np.isnan(_b[:, 0])]
+                        pl.bahn = [(float(x), float(y)) for x, y in _b]
+                        pl.ende = (float(_e.ende_x[0]), float(_e.ende_y[0]))
+                    except Exception:
+                        pass
+                    pl.bewertung = max(10.0, min(pl.bewertung, 30.0 + 60.0 * _wahl[3]))
+                    self.log("debug", "zielen", f"{w.de}: robust nachgewählt {_alt[0]:.0f}°/{_alt[1]:.0f} "
+                                                f"({_pp:.0%}) -> {pl.winkel:.0f}°/{pl.staerke:.0f} ({_wahl[3]:.0%}), "
+                                                f"{_r.get('dauer', 0):.1f} s")
+                else:
+                    pl.bewertung = min(pl.bewertung, 10.0 + 60.0 * max(_pp, float(_r.get("p", 0.0))))
+                    self.log("debug", "zielen", f"{w.de}: kein robuster Hüpfer-Schuss (Plan {_pp:.0%}, bester "
+                                                f"{float(_r.get('p', 0.0)):.0%}) – Wert {pl.bewertung:.0f}")
         return pl
 
     BODEN_LAUF = {"shell": 1900.0, "rampage": 800.0}
@@ -3332,7 +3408,7 @@ class Runner:
         if hupf > 1:
             _m.append(f"Hüpfer: {hupf} Aufschläge, Sprünge am Boden gerechnet, "
                       + ("jeder explodiert" if w and w.familie == "bounsplode" else
-                         "Sprünge harmlos – Explosion erst am Ende oder bei Panzerkontakt"))
+                         "Sprünge harmlos, auch am Panzer vorbei – Explosion erst nach dem letzten Abpraller"))
         elif hupf or spring:
             _m.append(f"Hüpfer {hupf or spring} Aufschläge")
         if w and w.klasse in ("teilt", "luft"):
@@ -3378,7 +3454,7 @@ class Runner:
             _m.append(f"Fächer {len(_fc) + 1} Bahnen" + (f" Winkel ±{_wv:g}°" if _wv else "")
                       + (f" Stärke ±{_sv:.0%}" if _sv else "") + " – mind. 1 Kugel Bande->Gegner")
         self._modell = ", ".join(_m) or "normale Kugel (Einschlag beim Aufprall)"
-        return physik.zielen(feld, k, float(lage.wind or 0), faecher=_fc,
+        return _gezielt(self._modell, feld, k, float(lage.wind or 0), faecher=_fc,
                              splash=(_splash_hupf if _splash_hupf else 40.0 if hupf else w.splash if w else 70.0),
                              huepfer=(spring if hupf > 1 else (hupf or spring)),
                              t_max=_t_max, nutzlast=_nutzlast,
@@ -3396,7 +3472,7 @@ class Runner:
                              pin_drift=(0.00096 * float(lage.wind or 0) if w and w.familie == "pinpoint" else 0.0),
                              jet=bool(w and w.familie == "fighter"),
                              scheitel_pflicht=bool(w and w.familie == "drone"),
-                             hop_alle=bool(w and w.familie == "bounce"),
+                             hop_alle=bool(w and (w.familie in ("bounce", "superball", "shrap") or (w.familie == "nade" and w.stufe <= 2))),
                              sperr=_sperr,
                              lenk=((60.0, 450.0, 1500.0) if w and w.familie == "homing" else None),
                              t_tanz=(2.2 * (2.0 * 77.0 * k.k_v / k.g) / 4.0 if w and w.familie == "moons" else 0.0),
@@ -3834,6 +3910,28 @@ class Runner:
         if self._tank_leer():
             self.log("info", "fahren", f"Tank in diesem Zug schon leer – keine weitere Fahrt (Ziel x={ziel_x:.0f})")
             return
+        try:
+            _bd84 = getattr(lage, "boden", None)
+
+            def _im_ring84(xq):
+                yq = float(lage.ich.y)
+                if _bd84 is not None and len(_bd84):
+                    _v = float(_bd84[int(np.clip(xq, 0, len(_bd84) - 1))])
+                    yq = _v if _v == _v else yq
+                return any(math.hypot(xq - float(_k.x), yq - 12.0 - float(_k.y)) < float(_k.r) + 35.0 for _k in (lage.kreise or []))
+
+            if _im_ring84(float(ziel_x)):
+                _br84 = float(getattr(lage, "breite", 0) or 1875)
+                _kand = [float(xx) for xx in range(30, int(_br84) - 30, 5) if not _im_ring84(float(xx))]
+                _neu = min(_kand, key=lambda xx: abs(xx - float(ziel_x))) if _kand else None
+                if _neu is None or abs(_neu - float(x)) < 15 or abs(_neu - float(ziel_x)) > 250:
+                    self.log("info", "fahren", f"Ziel x={ziel_x:.0f} liegt in einem Bandenring – Schuss prallt dort auf mich "
+                                               f"zurück, fahre nicht")
+                    return
+                self.log("info", "fahren", f"Ziel x={ziel_x:.0f} liegt in einem Bandenring – halte außerhalb bei x={_neu:.0f}")
+                ziel_x = _neu
+        except Exception as _ex84:
+            self.log("debug", "fahren", f"{_ex84}")
         tempo = getattr(self, "fahr_tempo", 130.0)
         while time.time() - t0 < max_s and abs(ziel_x - x) > 10 and steht < 1 and blind < 3:
             dauer = min(1.2, max(0.08, abs(ziel_x - x) / tempo))
@@ -3884,6 +3982,8 @@ class Runner:
         bild_nr = 0
         t0 = time.time()
         t_xp = t0
+        klein, zeiten = [], []
+        vor_klein = cv2.resize(img[:1240], None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA) if overlay_daten.laeuft() else None
         folge = []
         while time.time() - t0 < 10.5 and not self.link.stop_requested:
             b = self.f.bild()
@@ -3892,6 +3992,9 @@ class Runner:
             if xp is None or time.time() - t_xp < 0.4:
                 mx = b if (mx is None or mx.shape != b.shape) else np.maximum(mx, b)
                 _tf = time.time() - t0
+                if vor_klein is not None and len(klein) < 110 and b.shape == img.shape:
+                    klein.append(cv2.resize(b[:1240], None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA))
+                    zeiten.append(_tf)
                 if len(folge) < 12 and (not folge or _tf - folge[-1][0] >= 0.6):
                     try:
                         _hb = b.shape[0] * 1210 // 1360
@@ -3913,6 +4016,15 @@ class Runner:
                         xp = int(m.group(1).replace(".", "") or 0)
                         t_xp = time.time()
             time.sleep(0.02 if time.time() - t0 < 4.0 else 0.12)
+        if klein:
+            try:
+                from . import spur
+                pu = spur.filtern(spur.spur(klein, vor_klein, zeiten), lage, plan.bahn if plan is not None else None)
+                dk = spur.deckung(pu, plan.bahn) if plan is not None else None
+                overlay_daten.flug(pu, f"Echter Flug: im Mittel {dk[1]:.0f} px neben der Planung, {100 * dk[0]:.0f} % der Bahn getroffen"
+                                   if dk else None)
+            except Exception as _ex469:
+                self.log("debug", "anzeige", f"Flugspur: {_ex469}")
         try:
             bahn = plan.bahn if plan is not None else None
             Image.fromarray(sicht.zeichnen(img, lage, bahn)).save(ordner / f"{marke}_plan.jpg", quality=80)

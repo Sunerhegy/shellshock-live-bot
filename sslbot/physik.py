@@ -22,6 +22,16 @@ import numpy as np
 
 DATEN = Path(__file__).resolve().parent.parent / "daten"
 KALIB_DATEI = DATEN / "kalibrierung.json"
+HOP_FREI = 60.0
+HOP_PANZER = False
+HOP_KIPP = 0.0
+_HOP_RNG = np.random.default_rng(480)
+HOP_GLATT = 41
+HOP_DX = 12
+HOP_NAH_ICH = 300.0
+HOP_MEID_PANZER = 40.0
+HOP_MEID_REST = 99
+HOP_BANDE = False
 
 
 @dataclass
@@ -63,6 +73,7 @@ def speichern(k: Konstanten) -> None:
 
 
 BANDEN_BONUS = 0.0
+TEIL_VOR_BANDE = True
 PFLICHT_BANDE = True
 LOCH_R = 150.0
 HOP_E = 0.7
@@ -154,6 +165,7 @@ class Ergebnis:
     regen_ich: np.ndarray | None = None
     ende_vy: np.ndarray | None = None
     t_ab: np.ndarray | None = None
+    t_ab1: np.ndarray | None = None
 
 
 def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarray, wind: float,
@@ -163,7 +175,7 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
                kreis_d=None, strich_d=None, boden_d=None, loch_f_arr=None,
                lock_r: float = 0.0, strich_n=None, apex_g: float = 1.0, bumerang: bool = False, lock_x: float = 0.0,
                durch_boden: bool = False, geld_px: float = 0.0,
-               boden_hops: int = 0, hop_splash: float = 40.0, hop_e: float = HOP_E,
+               boden_hops: int = 0, hop_splash: float = 40.0, hop_e: float = HOP_E, hop_et: float = 0.0,
                hop_knall: bool = True, hop_rand: bool = False, apex_merken: bool = False,
                panzer_aus: bool = False, tunnel: bool = False, treff_r: float = 0.0, regen: bool = False,
                lenk=None, sperr=(), hop_alle: bool = False) -> Ergebnis:
@@ -205,6 +217,7 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
     art = np.zeros(n, np.int8)
     ende_vx = np.zeros(n)
     t_ab = np.zeros(n)
+    t_ab1 = np.full(n, np.nan)
     ende_vy = np.zeros(n)
     getroffen = np.full(n, -1, np.int16)
     abpr_vor = np.zeros(n, bool)
@@ -241,6 +254,7 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
     bahnen = np.full((n, schritte, 2), np.nan, np.float32) if bahn_merken else None
     eigen_frei = 0.25
     hops = np.full(n, int(boden_hops), np.int16)
+    hop_px = np.full(n, np.nan); hop_py = np.full(n, np.nan)
     _bglatt = None
     regen_z = np.full(n, -1, np.int16)
     regen_bits = np.zeros(n, np.int64)
@@ -380,9 +394,10 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
                 vy[gi] = (vy[gi] - 2 * dot * ny) * k.e
                 x1[h] = px + vx[gi] * dt * (1 - t)
                 y1[h] = py + vy[gi] * dt * (1 - t)
+                t_ab1[gi[abpr[gi] == 0]] = s * dt
                 ab1_x[gi[abpr[gi] == 0]] = px[abpr[gi] == 0]
                 abpr[gi] += 1
-                if hop_alle:
+                if hop_alle and HOP_BANDE:
                     _hop_bande(gi, h)
                 t_ab[gi] = s * dt
                 nach_apex[gi] = vy[gi] >= 0
@@ -430,9 +445,10 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
                     vy[gi] = (vy[gi] - 2 * dot * ny) * k.e
                     x1[h] = px + vx[gi] * dt * (1 - t)
                     y1[h] = py + vy[gi] * dt * (1 - t)
+                    t_ab1[gi[abpr[gi] == 0]] = s * dt
                     ab1_x[gi[abpr[gi] == 0]] = px[abpr[gi] == 0]
                     abpr[gi] += 1
-                    if hop_alle:
+                    if hop_alle and HOP_BANDE:
                         _hop_bande(gi, h)
                     t_ab[gi] = s * dt
                     nach_apex[gi] = vy[gi] >= 0
@@ -506,6 +522,20 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
             nah = d.min(axis=1) < np.where(abpr[i] > 0, treff_r if treff_r > 0 and lock_r <= 0 else r_l, r_l + (45.0 if lock_r > 0 else 14.0))
             if hop_alle:
                 nah &= (hops[i] <= 0) & aktiv[i]
+                if HOP_PANZER:
+                    _pk = (d.min(axis=1) < panzer_r) & (hops[i] > 0) & aktiv[i] & ~(np.hypot(x1 - hop_px[i], y1 - hop_py[i]) < 20.0)
+                    if _pk.any():
+                        h5 = np.nonzero(_pk)[0]; g5 = i[h5]; zi = np.argmin(d[h5], axis=1)
+                        nx5 = x1[h5] - ziele[zi, 0]; ny5 = y1[h5] - ziele[zi, 1]; nn5 = np.hypot(nx5, ny5) + 1e-6
+                        nx5 /= nn5; ny5 /= nn5
+                        dot5 = vx[g5] * nx5 + vy[g5] * ny5
+                        rein = dot5 < 0
+                        vx[g5] = np.where(rein, (vx[g5] - 2 * dot5 * nx5) * hop_e, vx[g5])
+                        vy[g5] = np.where(rein, (vy[g5] - 2 * dot5 * ny5) * hop_e, vy[g5])
+                        x[g5] = ziele[zi, 0] + nx5 * (panzer_r + 1.0); y[g5] = ziele[zi, 1] + ny5 * (panzer_r + 1.0)
+                        hops[g5] = np.where(rein, hops[g5] - 1, hops[g5])
+                        hop_px[g5] = x[g5]; hop_py[g5] = y[g5]
+                nah &= ~(np.hypot(x1 - hop_px[i], y1 - hop_py[i]) < HOP_FREI)
             if nah.any():
                 h = np.nonzero(nah)[0]
                 gi = i[h]
@@ -607,24 +637,44 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
                     art[g3] = 2
                     ende_x[g3], ende_y[g3] = px[st], py[st]
                     aktiv[g3] = False
+                if hop_alle and HOP_NAH_ICH > 0:
+                    _sx6 = sx_[gi] if ich_x is not None else sx_
+                    _n6 = aktiv[gi] & (hops[gi] == int(boden_hops)) & (np.abs(px - _sx6) < HOP_NAH_ICH) & (s * dt < 0.6)
+                    if HOP_MEID_PANZER > 0 and len(ziele):
+                        _n6 |= aktiv[gi] & (hops[gi] > 0) & (hops[gi] <= HOP_MEID_REST) & (np.hypot(px[:, None] - ziele[None, :, 0], py[:, None] - ziele[None, :, 1]).min(axis=1) < HOP_MEID_PANZER)
+                    if _n6.any():
+                        g6 = gi[_n6]
+                        art[g6] = 3
+                        ende_x[g6], ende_y[g6] = px[_n6], py[_n6]
+                        aktiv[g6] = False
                 weiter = aktiv[gi]
                 if weiter.any():
                     g4 = gi[weiter]
                     if _bglatt is None:
                         _bv = np.nan_to_num(np.asarray(boden, np.float64), nan=float(feld.hoehe))
-                        _bp = np.lib.stride_tricks.sliding_window_view(np.pad(_bv, 20, mode="edge"), 41)
+                        _bp = np.lib.stride_tricks.sliding_window_view(np.pad(_bv, HOP_GLATT // 2, mode="edge"), HOP_GLATT // 2 * 2 + 1)
                         _bglatt = np.median(_bp, axis=1)
                     xs = np.clip(px[weiter].astype(np.int32), 12, W - 13)
-                    sl = (_bglatt[xs + 12] - _bglatt[xs - 12]) / 24.0
+                    sl = (_bglatt[xs + HOP_DX] - _bglatt[xs - HOP_DX]) / (2.0 * HOP_DX)
                     sl = np.nan_to_num(sl, nan=0.0)
                     nn = np.sqrt(1.0 + sl * sl)
                     nx_, ny_ = sl / nn, -1.0 / nn
+                    if HOP_KIPP > 0:
+                        _kp = np.radians(HOP_KIPP) * _HOP_RNG.standard_normal(len(nx_))
+                        _c, _s = np.cos(_kp), np.sin(_kp)
+                        nx_, ny_ = nx_ * _c - ny_ * _s, nx_ * _s + ny_ * _c
                     dot = vx[g4] * nx_ + vy[g4] * ny_
-                    vx[g4] = (vx[g4] - 2 * dot * nx_) * hop_e
-                    vy[g4] = (vy[g4] - 2 * dot * ny_) * hop_e
+                    if hop_et > 0:
+                        _vtx = vx[g4] - dot * nx_; _vty = vy[g4] - dot * ny_
+                        vx[g4] = _vtx * hop_et - dot * nx_ * hop_e
+                        vy[g4] = _vty * hop_et - dot * ny_ * hop_e
+                    else:
+                        vx[g4] = (vx[g4] - 2 * dot * nx_) * hop_e
+                        vy[g4] = (vy[g4] - 2 * dot * ny_) * hop_e
                     x[g4] = px[weiter]
                     y[g4] = py[weiter] - 2.0
                     hops[g4] -= 1
+                    hop_px[g4] = px[weiter]; hop_py[g4] = py[weiter]
                     if bahn_merken:
                         bahnen[g4, s, 0] = px[weiter]
                         bahnen[g4, s, 1] = py[weiter]
@@ -675,7 +725,7 @@ def simulieren(feld: Feld, k: Konstanten, winkel: np.ndarray, staerke: np.ndarra
         _bn += (_bb & 1).astype(np.int16)
         _bb >>= 1
     return Ergebnis(winkel, staerke, abpr, ende_x, ende_y, art, getroffen, abpr_vor, bahnen, bonus, ende_vx, p_zahl, mal, loch, kante, ab1_x,
-                    ich_x, ich_y, bonus_n=_bn, t_ende=t_ende, ende_vy=ende_vy, t_ab=t_ab,
+                    ich_x, ich_y, bonus_n=_bn, t_ende=t_ende, ende_vy=ende_vy, t_ab=t_ab, t_ab1=t_ab1,
                     apex_vor=apex_vor if apex_merken else None, apex_nach=apex_nach if apex_merken else None,
                     regen_z=regen_z if regen else None, regen_ich=regen_ich if regen else None,
                     regen_n=(np.array([bin(int(b_)).count("1") for b_ in regen_bits], np.int16) if regen else None))
@@ -1353,7 +1403,7 @@ def zielen(feld: Feld, k: Konstanten, wind: float, splash: float = 70.0, zeit_ma
            lock_r: float = 0.0, apex_g: float = 1.0, bumerang: bool = False, lock_x: float = 0.0,
            sicher_r: float = 0.0, durch_boden: bool = False, geld_px: float = 0.0,
            faecher: tuple = (), boden_hops: int = 0, hop_splash: float = 40.0,
-           hop_e: float = HOP_E, hop_knall: bool = True, hop_rand: bool = False,
+           hop_e: float = HOP_E, hop_knall: bool = True, hop_rand: bool = False, hop_et: float = 0.0,
            t_max: float = 0.0, nutzlast: bool = False, ab_nah_r: float = 0.0,
            feuerwerk: float = 0.0, pin_drift: float = 0.0, jet: bool = False,
            buendel45: float = 0.0, scheitel_pflicht: bool = False, lenk=None, sperr: tuple = (), hop_alle: bool = False, t_tanz: float = 0.0,
@@ -1365,7 +1415,7 @@ def zielen(feld: Feld, k: Konstanten, wind: float, splash: float = 70.0, zeit_ma
     import functools
     simulieren = functools.partial(_simulieren, lenk=lenk, sperr=sperr, hop_alle=hop_alle, max_zeit=(34.0 if hop_alle else 14.0), lock_r=lock_r, apex_g=apex_g, bumerang=bumerang, lock_x=lock_x,
                                    durch_boden=durch_boden, geld_px=geld_px,
-                                   boden_hops=boden_hops, hop_splash=hop_splash, hop_e=hop_e,
+                                   boden_hops=boden_hops, hop_splash=hop_splash, hop_e=hop_e, hop_et=hop_et,
                                    hop_knall=hop_knall, hop_rand=hop_rand,
                                    panzer_aus=(rollen in (2, 3, 4, 5, 6)), tunnel=bool(tunnel), treff_r=float(treff_r), regen=bool(regen),
                                    apex_merken=bool(nutzlast or feuerwerk > 0 or jet or scheitel_pflicht))
@@ -1380,6 +1430,19 @@ def zielen(feld: Feld, k: Konstanten, wind: float, splash: float = 70.0, zeit_ma
     faecher = tuple((float(fc[0]), float(fc[1]), float(fc[2]) if len(fc) > 2 else 0.0) for fc in faecher)
     if faecher and faecher[0] != (0.0, 1.0, 0.0):
         faecher = ((0.0, 1.0, 0.0),) + tuple(fc for fc in faecher if fc != (0.0, 1.0, 0.0))
+    if teil and PFLICHT_BANDE and TEIL_VOR_BANDE:
+        import dataclasses as _dct
+        _sim_roh = simulieren
+        _t_teil = float(teil[0][0])
+
+        def simulieren(feld_, k_, w_, s_, wind_, **kw_):
+            e_ = _sim_roh(feld_, k_, w_, s_, wind_, **kw_)
+            if (feld_.striche or feld_.kreise) and e_.t_ab1 is not None:
+                ef_ = _sim_roh(_dct.replace(feld_, striche=[], kreise=[]), k_, w_, s_, wind_, **{**kw_, "boden_hops": 0})
+                vor = (e_.abpraller > 0) & np.isfinite(e_.t_ab1) & (ef_.t_ende - np.nan_to_num(e_.t_ab1) < _t_teil)
+                if vor.any():
+                    e_.abpraller = np.where(vor, 0, e_.abpraller)
+            return e_
     _sim1 = simulieren
 
     def _kombi(P, Z, D):
@@ -1699,9 +1762,17 @@ def sicherer_schuss(feld: Feld, k: Konstanten, wind: float, schwerkraft: float =
             b = int(np.argmax(np.where(gut, de, -1)))
         return float(W.ravel()[b]), float(S.ravel()[b])
     b = int(np.argmax(np.where(drin, de, -1)))
-    if not drin[b] or de[b] < 130:
-        return None
-    return float(W.ravel()[b]), float(S.ravel()[b])
+    if drin[b] and de[b] >= 130:
+        return float(W.ravel()[b]), float(S.ravel()[b])
+    raus = (erg.ende_art == 3) & ~selbst
+    if raus.any():
+        b = int(np.argmax(raus))
+        return float(W.ravel()[b]), float(S.ravel()[b])
+    weg = ~selbst & ~np.isnan(de)
+    if weg.any():
+        b = int(np.argmax(np.where(weg, de, -1)))
+        return float(W.ravel()[b]), float(S.ravel()[b])
+    return None
 
 
 def bleibt_im_feld(feld: Feld, k: Konstanten, winkel: float, staerke: float, wind: float, schwerkraft: float = 1.0,
@@ -1840,3 +1911,56 @@ def kalibrieren(k: Konstanten, start: tuple[float, float], winkel: float, staerk
         n.k_w = (1 - a) * k.k_w + a * kw_neu
     n.schuesse = k.schuesse + 1
     return n, rest
+
+
+HOP_KIPP_ROBUST = 6.0
+
+
+def robust_huepfer(feld: Feld, k: Konstanten, wind: float, sk: dict, plan=None, ziel_vor: int | None = None,
+                   kipp: float = HOP_KIPP_ROBUST, n: int = 12, top: int = 40, bande: bool = True) -> dict | None:
+    global HOP_KIPP
+    if not len(feld.ziele):
+        return None
+    t0 = time.time()
+    G = np.asarray(feld.ziele, float)
+    W, S = np.meshgrid(np.arange(1.0, 180.0, 2.0), np.arange(20.0, 101.0, 3.0), indexing="ij")
+    W = W.ravel(); S = S.ravel()
+    alt = HOP_KIPP
+    try:
+        HOP_KIPP = 0.0
+        e = simulieren(feld, k, W, S, wind, **sk)
+        de = np.hypot(e.ende_x[:, None] - G[None, :, 0], e.ende_y[:, None] - G[None, :, 1]).min(axis=1)
+        ok = (de < 60.0) & (e.ende_art != 3) & (e.panzer != 99)
+        if bande:
+            ok &= e.abpraller > 0
+        kand = np.nonzero(ok)[0]
+        kand = kand[np.argsort(de[kand])][:top]
+        WW = list(W[kand]); SS = list(S[kand])
+        if plan is not None:
+            WW.append(float(plan[0])); SS.append(float(plan[1]))
+        if not WW:
+            return None
+        HOP_KIPP = float(kipp)
+        wa = np.repeat(np.asarray(WW, float), n); sa = np.repeat(np.asarray(SS, float), n)
+        e2 = simulieren(feld, k, wa, sa, wind, **sk)
+    finally:
+        HOP_KIPP = alt
+    d2 = np.hypot(e2.ende_x[:, None] - G[None, :, 0], e2.ende_y[:, None] - G[None, :, 1])
+    gut = (e2.ende_art != 3) & (e2.panzer != 99)
+    if bande:
+        gut &= e2.abpraller > 0
+    treff = (d2 < 45.0) & gut[:, None]
+    p = treff.reshape(len(WW), n, len(G)).mean(axis=1)
+    p_plan = None
+    if plan is not None:
+        p_plan = float(p[-1].max()) if ziel_vor is None else float(p[-1, ziel_vor])
+        p = p[:-1]; WW = WW[:-1]; SS = SS[:-1]
+    if not len(WW):
+        return {"p": 0.0, "p_plan": p_plan, "dauer": time.time() - t0}
+    i, gi = np.unravel_index(int(np.argmax(p)), p.shape)
+    r = {"p": float(p[i, gi]), "winkel": float(WW[i]), "staerke": float(SS[i]), "ziel": int(gi), "p_plan": p_plan}
+    if ziel_vor is not None and ziel_vor < p.shape[1]:
+        j = int(np.argmax(p[:, ziel_vor]))
+        r["p_vor"] = float(p[j, ziel_vor]); r["winkel_vor"] = float(WW[j]); r["staerke_vor"] = float(SS[j])
+    r["dauer"] = time.time() - t0
+    return r
